@@ -89,6 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "Luminora" },
       { name: "theme-color", content: "#9ECAD6" },
+      { name: "google-site-verification", content: "-WLIgzEB6G5_KvwopH8tX-388v124fBDxl-8fL3DkEQ" },
       { property: "og:title", content: "Luminora — VS Code Themes" },
       {
         property: "og:description",
