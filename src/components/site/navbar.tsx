@@ -1,8 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useFocusTrap } from "@/hooks/use-focus-trap";
-import { useTheme } from "./theme";
 
 const NAV_LINKS = [
   { to: "/", label: "Home" },
@@ -18,7 +17,6 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-  const { theme, toggleTheme, mounted } = useTheme();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const closeMenu = useCallback(() => setOpen(false), []);
   useFocusTrap(headerRef, open, closeMenu);
@@ -86,16 +84,6 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          {/* <button
-            type="button"
-            onClick={toggleTheme}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border/70 bg-background/60 text-foreground transition hover:bg-accent"
-            aria-label={
-              mounted && theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
-          >
-            {mounted && theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button> */}
           <Link
             to="/pricing"
             className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition hover:scale-[1.02] md:inline-flex"
