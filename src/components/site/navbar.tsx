@@ -86,7 +86,7 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
+          {/* <button
             type="button"
             onClick={toggleTheme}
             className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border/70 bg-background/60 text-foreground transition hover:bg-accent"
@@ -95,7 +95,7 @@ export function Navbar() {
             }
           >
             {mounted && theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
+          </button> */}
           <Link
             to="/pricing"
             className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition hover:scale-[1.02] md:inline-flex"
