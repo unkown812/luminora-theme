@@ -5,16 +5,21 @@ import { SectionHeading } from "@/components/site/section-heading";
 import { siteConfig } from "@/config/siteConfig";
 
 export const Route = createFileRoute("/pricing")({
-  head: () => ({
-    meta: [
-      { title: "Get Started — Luminora VS Code Themes" },
-      {
-        name: "description",
-        content:
-          "Get started with Luminora, a free Visual Studio Code theme pair. Install Luminora Light or Dark and enjoy a calm, consistent coding experience.",
-      },
-    ],
-  }),
+  head: () => {
+    const url = `${siteConfig.siteUrl}/pricing`;
+    return {
+      meta: [
+        { title: "Get Started — Luminora VS Code Themes" },
+        {
+          name: "description",
+          content:
+            "Get started with Luminora, a free Visual Studio Code theme pair. Install Luminora Light or Dark and enjoy a calm, consistent coding experience.",
+        },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: GetStartedPage,
 });
 

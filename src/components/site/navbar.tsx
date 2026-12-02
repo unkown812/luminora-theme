@@ -1,12 +1,14 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useFocusTrap } from "@/hooks/use-focus-trap";
 import { useTheme } from "./theme";
 
 const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/features", label: "Features" },
-  { to: "/gallery", label: "Gallery" },
+  { to: "/themes", label: "Themes" },
+  { to: "/comparisons", label: "Compare" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -15,8 +17,11 @@ const NAV_LINKS = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const { theme, toggleTheme, mounted } = useTheme();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const closeMenu = useCallback(() => setOpen(false), []);
+  useFocusTrap(headerRef, open, closeMenu);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -38,6 +43,7 @@ export function Navbar() {
 
   return (
     <header
+      ref={headerRef}
       className={`fixed inset-x-0 top-0 z-[60] transition-all duration-300 ${
         scrolled ? "lum-glass border-b border-border/60 shadow-sm" : "bg-transparent"
       }`}

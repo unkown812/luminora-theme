@@ -1,12 +1,18 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace https://example.com with the deployed site URL. -->
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- Update base URL to the deployed site URL (keep in sync with VITE_SITE_URL). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.com/</loc></url>
-  <url><loc>https://example.com/features</loc></url>
-  <url><loc>https://example.com/gallery</loc></url>
-  <url><loc>https://example.com/pricing</loc></url>
-  <url><loc>https://example.com/about</loc></url>
-  <url><loc>https://example.com/contact</loc></url>
-  <url><loc>https://example.com/themes</loc></url>
-  <url><loc>https://example.com/faq</loc></url>
+  <url><loc>https://luminora-theme.netlify.app/</loc></url>
+  <url><loc>https://luminora-theme.netlify.app/features</loc></url>
+  <url><loc>https://luminora-theme.netlify.app/gallery</loc></url>
+  <url><loc>https://luminora-theme.netlify.app/pricing</loc></url>
+  <url><loc>https://luminora-theme.netlify.app/about</loc></url>
+  <url><loc>https://luminora-theme.netlify.app/contact</loc></url>
+  <url><loc>https://luminora-theme.netlify.app/themes</loc></url>
+  <url><loc>https://luminora-theme.netlify.app/faq</loc></url>
+  <url><loc>https://luminora-theme.netlify.app/comparisons</loc></url>
+  <url><loc>https://luminora-theme.netlify.app/guides</loc></url>
+  <url><loc>https://luminora-theme.netlify.app/use-cases</loc></url>
 </urlset>
+
+
+

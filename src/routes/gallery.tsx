@@ -1,18 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
+import { siteConfig } from "@/config/siteConfig";
 
 export const Route = createFileRoute("/gallery")({
-  head: () => ({
-    meta: [
-      { title: "Gallery — Luminora VS Code Themes" },
-      {
-        name: "description",
-        content: "Explore Luminora color moods and visual inspiration in an illustrated gallery.",
-      },
-    ],
-  }),
+  head: () => {
+    const url = `${siteConfig.siteUrl}/gallery`;
+    return {
+      meta: [
+        { title: "Gallery — Luminora VS Code Themes" },
+        {
+          name: "description",
+          content:
+            "Explore Luminora color moods and visual inspiration in an illustrated gallery.",
+        },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: GalleryPage,
 });
 
@@ -123,7 +129,7 @@ function GalleryPage() {
               <Reveal key={item.caption} delay={i * 50} className="masonry-item">
                 <div className="group overflow-hidden rounded-[1.5rem] border border-border/50 bg-card text-left shadow-sm">
                   <div className="w-full overflow-hidden" style={{ height: item.tall ? 380 : 250 }}>
-                    <EditorIllustration variant={item.variant} tall={item.tall} />
+                    <EditorIllustration variant={item.variant} tall={item.tall ?? false} />
                   </div>
                   <div className="px-4 py-3">
                     <p className="text-sm text-muted-foreground">{item.caption}</p>

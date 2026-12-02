@@ -1,51 +1,340 @@
-# Luminora Website
+﻿<!-- markdownlint-disable MD033 MD041 -->
+<p align="center">
+  <img src="./assets/logo/project-logo.png" alt="Luminora logo" width="96" />
+</p>
 
-Marketing website for **Luminora**, a Visual Studio Code theme pair designed for readability, accessibility, and a calm coding experience.
+<h1 align="center">Luminora</h1>
 
-## Stack
+<p align="center">
+  <strong>A calm, readable Visual Studio Code theme pair â€” presented through a polished TanStack Start product website.</strong>
+</p>
 
-- TanStack Start (React 19, Vite 8, Nitro)
-- TypeScript
-- Tailwind CSS v4 + CSS custom properties (`src/styles.css`)
-- shadcn/ui primitives where useful
-- Lucide React icons
-- TanStack Router file-based routing
+<p align="center">
+  <a href="https://github.com/unkown812/luminora-theme"><img src="https://img.shields.io/github/stars/unkown812/luminora-theme?style=for-the-badge&logo=github&label=Stars" alt="GitHub stars" /></a>
+  <a href="https://github.com/unkown812/luminora-theme/issues"><img src="https://img.shields.io/github/issues/unkown812/luminora-theme?style=for-the-badge&logo=github&label=Issues" alt="GitHub issues" /></a>
+  <a href="https://github.com/unkown812/luminora-theme/commits/UI-furnish"><img src="https://img.shields.io/github/last-commit/unkown812/luminora-theme/UI-furnish?style=for-the-badge&logo=github&label=Last%20Commit" alt="Last commit" /></a>
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
+</p>
 
-## Development
+<p align="center">
+  <a href="https://luminora-theme.netlify.app"><img src="https://img.shields.io/badge/Live_Site-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white" alt="Live site" /></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=ukown812.luminora-theme"><img src="https://img.shields.io/badge/Install_on-Marketplace-748DAE?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Install on VS Code Marketplace" /></a>
+  <a href="#getting-started"><img src="https://img.shields.io/badge/Get_Started-Locally-9ECAD6?style=for-the-badge&logo=vite&logoColor=1f2937" alt="Get started locally" /></a>
+  <a href="./documents/CodebaseAudit.md"><img src="https://img.shields.io/badge/Audit-Report-F5CBCB?style=for-the-badge&logo=checkmarx&logoColor=1f2937" alt="Audit report" /></a>
+</p>
 
-```sh
-npm i
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Outfit&weight=600&size=22&duration=2800&pause=900&color=748DAE&center=true&vCenter=true&width=900&lines=Calm%2C+readable+VS+Code+themes;Consistent+Light+%26+Dark+syntax+language;Built+with+TanStack+Start+%2B+React+19+%2B+Tailwind+v4" alt="Animated project tagline" />
+</p>
+
+<p align="center">
+  <img src="./assets/banner/project-banner.svg" alt="Luminora project banner" width="92%" />
+</p>
+
+<p align="center">
+  <em>Luminora's product website showcases the theme's visual identity, design philosophy, installation flow, and calm coding experience.</em>
+</p>
+
+---
+
+<h2 align="center">Overview</h2>
+
+Luminora is a product website for a **Visual Studio Code theme pair** built around readability, accessibility-minded contrast, and a consistent syntax color language across **Light** and **Dark** modes. This repository contains the marketing/site experience â€” not just a static landing page, but a routed TanStack Start application with shared layout, theme support, responsive UI, and production-ready build tooling.
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <h3>ðŸŽ¨ Design-Driven</h3>
+      <p>Pastel Luminora palette, deliberate typography, and consistent visual language across pages.</p>
+    </td>
+    <td align="center" width="33%">
+      <h3>âš¡ Modern Stack</h3>
+      <p>TanStack Start, React 19, Vite 8, Nitro, TypeScript, and Tailwind CSS v4.</p>
+    </td>
+    <td align="center" width="33%">
+      <h3>âœ… Audited</h3>
+      <p>Includes a codebase audit report with fixes, validation results, and remaining deployment notes.</p>
+    </td>
+  </tr>
+</table>
+
+---
+
+<h2 align="center">Features</h2>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Product Experience</h3>
+      <ul>
+        <li><strong>Multi-page marketing site</strong> â€” Home, Features, Gallery, Themes, Pricing/Get Started, About, FAQ, Contact.</li>
+        <li><strong>Light/Dark theme support</strong> â€” persisted preference with pre-hydration theme script.</li>
+        <li><strong>Honest content</strong> â€” no fabricated testimonials, download counts, or unsupported claims.</li>
+        <li><strong>Illustrated visual fallbacks</strong> â€” inline SVG illustrations where real screenshots are unavailable.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Engineering Quality</h3>
+      <ul>
+        <li><strong>File-based routing</strong> with TanStack Router and per-route head metadata.</li>
+        <li><strong>Typed configuration</strong> via <code>src/config/siteConfig.ts</code> and public <code>VITE_*</code> env support.</li>
+        <li><strong>Accessibility-minded UI</strong> â€” semantic structure, labels, keyboard/focus considerations, reduced-motion support.</li>
+        <li><strong>Validation</strong> â€” TypeScript, Vitest, ESLint, and production build checks.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+---
+
+<h2 align="center">Technology Stack</h2>
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind,vitest,git,github&perline=7" alt="Technology stack icons" />
+</p>
+
+<table>
+  <tr>
+    <th align="left">Layer</th>
+    <th align="left">Technology</th>
+    <th align="left">Purpose</th>
+  </tr>
+  <tr>
+    <td>Framework</td>
+    <td>TanStack Start + TanStack Router</td>
+    <td>App shell, SSR, file-based routing, route head metadata</td>
+  </tr>
+  <tr>
+    <td>UI</td>
+    <td>React 19</td>
+    <td>Component-driven interface and interactions</td>
+  </tr>
+  <tr>
+    <td>Build</td>
+    <td>Vite 8 + Nitro</td>
+    <td>Fast dev/build pipeline and production output</td>
+  </tr>
+  <tr>
+    <td>Styling</td>
+    <td>Tailwind CSS v4 + CSS variables</td>
+    <td>Design tokens, responsive layout, theme styling</td>
+  </tr>
+  <tr>
+    <td>UI Primitives</td>
+    <td>shadcn/ui + Radix</td>
+    <td>Accessible UI primitives where useful</td>
+  </tr>
+  <tr>
+    <td>Icons</td>
+    <td>Lucide React</td>
+    <td>Consistent icon system</td>
+  </tr>
+  <tr>
+    <td>Testing</td>
+    <td>Vitest + Testing Library</td>
+    <td>Route/app behavior verification</td>
+  </tr>
+</table>
+
+> [!NOTE]
+> Badges and icons above reflect technologies actually used in this repository. No download counts, coverage percentages, or fabricated project metrics are included.
+
+---
+
+<h2 align="center">Architecture</h2>
+
+```mermaid
+flowchart TD
+    A["User Browser"] --> B["TanStack Router"]
+    B --> C["Root Shell (__root.tsx)"]
+    C --> D["ThemeProvider + SiteLayout"]
+    D --> E["Route Pages"]
+    E --> E1["Home / Features / Gallery"]
+    E --> E2["Themes / Pricing / About"]
+    E --> E3["FAQ / Contact"]
+    D --> F["Shared Site Components"]
+    F --> F1["Navbar / Footer"]
+    F --> F2["Reveal / StatCounter / Lightbox"]
+    F --> F3["Theme / Preloader / Cursor / CTA"]
+    E --> G["siteConfig.ts"]
+    G --> H["Public VITE_* Env Vars / Fallbacks"]
+    C --> I["server.ts + start.ts"]
+    I --> J["SSR Error Handling / CSRF Middleware"]
+```
+
+<h3 align="center">Route Map</h3>
+
+```mermaid
+flowchart LR
+    Home["/ Home"] --> Features["/features"]
+    Home --> Gallery["/gallery"]
+    Home --> Themes["/themes"]
+    Home --> Pricing["/pricing (Get Started)"]
+    Home --> About["/about"]
+    Home --> FAQ["/faq"]
+    Home --> Contact["/contact"]
+```
+
+---
+
+<h2 align="center">Project Structure</h2>
+
+```text
+.
+â”œâ”€â”€ assets/                     # README/showcase assets
+â”‚   â”œâ”€â”€ banner/
+â”‚   â””â”€â”€ logo/
+â”œâ”€â”€ documents/
+â”‚   â””â”€â”€ CodebaseAudit.md        # Audit report and validation summary
+â”œâ”€â”€ public/                     # Static public files (favicon, icons, robots, sitemap)
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ components/
+â”‚   â”‚   â”œâ”€â”€ site/               # Shared site components/layout
+â”‚   â”‚   â””â”€â”€ ui/                 # shadcn/ui primitives
+â”‚   â”œâ”€â”€ config/
+â”‚   â”‚   â””â”€â”€ siteConfig.ts       # Central public config + env fallbacks
+â”‚   â”œâ”€â”€ lib/                    # Utilities/error handling
+â”‚   â”œâ”€â”€ routes/                 # File-based TanStack routes
+â”‚   â”œâ”€â”€ styles.css              # Tailwind v4 + design tokens
+â”‚   â”œâ”€â”€ router.tsx
+â”‚   â”œâ”€â”€ server.ts
+â”‚   â””â”€â”€ start.ts
+â”œâ”€â”€ README.md
+â””â”€â”€ package.json
+```
+
+---
+
+<h2 align="center">Getting Started</h2>
+
+### Prerequisites
+
+- **Node.js** (LTS recommended)
+- **npm** (repository includes `package-lock.json`; `bun.lock` also exists)
+
+### Installation
+
+```bash
+npm install
+```
+
+### Run Development Server
+
+```bash
 npm run dev
 ```
 
-## Scripts
+### Production Build
 
-- `npm run dev` — start dev server
-- `npm run build` — production build
-- `npm run build:dev` — development-mode build
-- `npm run lint` — ESLint
-- `npm run format` — Prettier
-- `npm run test` — Vitest run
-- `npx vitest run src/test/app-routing.test.tsx` — single test file
-- `npx tsc --noEmit` — typecheck
+```bash
+npm run build
+```
 
-## Routes
+### Preview Build
 
-- `/` — Home
-- `/features` — Features
-- `/gallery` — Gallery
-- `/pricing` — Get Started / installation
-- `/about` — About
-- `/contact` — Contact
-- `/themes` — Theme details
-- `/faq` — FAQ
+```bash
+npm run preview
+```
 
-## Configuration
+---
 
-Edit `src/config/siteConfig.ts` for product links, hero asset, contact/newsletter endpoints, and placeholders. See `.env.example` for optional environment variables. Do not expose secrets in frontend code.
+<h2 align="center">Available Scripts</h2>
 
-## Notes
+| Command              | Description                          |
+| -------------------- | ------------------------------------ |
+| `npm run dev`        | Start Vite/TanStack Start dev server |
+| `npm run build`      | Create production build              |
+| `npm run build:dev`  | Create development-mode build        |
+| `npm run preview`    | Preview production build             |
+| `npm run lint`       | Run ESLint                           |
+| `npm run format`     | Format with Prettier                 |
+| `npm run test`       | Run Vitest once                      |
+| `npm run test:watch` | Run Vitest in watch mode             |
 
-- This repo is connected to Lovable. Follow the Lovable-managed rules in `AGENTS.md`.
-- `src/routeTree.gen.ts` is generated by TanStack Router; do not edit by hand.
-- Contact/newsletter forms require real endpoints before they can submit successfully.
+Additional checks:
+
+```bash
+npx tsc --noEmit
+npx vitest run src/test/app-routing.test.tsx
+```
+
+---
+
+<h2 align="center">Configuration</h2>
+
+Public configuration lives in `src/config/siteConfig.ts` and supports `VITE_*` environment variables (see `.env.example`).
+
+```bash
+# .env.example
+VITE_SITE_URL=https://example.com
+VITE_CONTACT_FORM_ENDPOINT=
+VITE_NEWSLETTER_ENDPOINT=
+VITE_GITHUB_URL=
+VITE_MARKETPLACE_URL=https://marketplace.visualstudio.com/items?itemName=ukown812.luminora-theme
+VITE_DOCS_URL=https://marketplace.visualstudio.com/items?itemName=ukown812.luminora-theme
+VITE_CONTACT_EMAIL=
+```
+
+> [!IMPORTANT]
+> Do not expose secrets in frontend code. Only public `VITE_*` values should be used in client-facing configuration.
+
+---
+
+<h2 align="center">Quality & Audit</h2>
+
+The repository includes a detailed audit report: **[documents/CodebaseAudit.md](./documents/CodebaseAudit.md)**.
+
+It documents:
+
+- Issues found during a codebase audit
+- Fixes applied
+- Validation results
+- Remaining deployment/config follow-ups
+
+Recent validation snapshot (from the audit):
+
+| Check                             | Status                                                         |
+| --------------------------------- | -------------------------------------------------------------- |
+| TypeScript (`npx tsc --noEmit`)   | PASS                                                           |
+| Tests (`npm run test`)            | PASS (1 file / 1 test)                                         |
+| Build (`npm run build`)           | PASS                                                           |
+| ESLint (modified files)           | PASS                                                           |
+| Repo-wide ESLint (`npm run lint`) | Pre-existing CRLF/Prettier formatting noise on untouched files |
+
+---
+
+<h2 align="center">Deployment Notes</h2>
+
+- Build output is generated in `.output/` (TanStack Start + Nitro).
+- Before deployment, replace placeholder domain values in `public/robots.txt` and `public/sitemap.xml`.
+- Configure real contact/newsletter endpoints before relying on form submissions.
+- Verify Lovable-managed `/__l5e` asset URLs resolve in the target environment, or replace with deployed static assets.
+- This project is Lovable-connected; follow `AGENTS.md` for platform-managed constraints.
+
+---
+
+<h2 align="center">Documentation</h2>
+
+- [AGENTS.md](./AGENTS.md) â€” Repository/agent instructions and Lovable constraints
+- [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) â€” Design system notes
+- [TECHNICAL_ARCHITECTURE.md](./TECHNICAL_ARCHITECTURE.md) â€” Architecture summary
+- [DEPLOYMENT.md](./DEPLOYMENT.md) â€” Deployment checklist
+- [PROJECT_DESCRIPTION.md](./PROJECT_DESCRIPTION.md) â€” Product overview
+- [documents/CodebaseAudit.md](./documents/CodebaseAudit.md) â€” Audit report
+
+---
+
+<h2 align="center">Community & Repository</h2>
+
+<p align="center">
+  <a href="https://github.com/unkown812/luminora-theme"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub repository" /></a>
+  <a href="https://github.com/unkown812/luminora-theme/issues"><img src="https://img.shields.io/badge/Report-Issue-F5CBCB?style=for-the-badge&logo=github&logoColor=1f2937" alt="Report issue" /></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=ukown812.luminora-theme"><img src="https://img.shields.io/badge/VS_Code-Marketplace-748DAE?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace" /></a>
+</p>
+
+<p align="center">
+  <sub>Built for a calmer coding experience. README visuals use real repository assets, Mermaid diagrams, and verified badge URLs; no fake metrics were added.</sub>
+</p>
+

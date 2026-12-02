@@ -3,18 +3,24 @@ import { Accessibility, Eye, Layers, Palette, RefreshCcw, Zap } from "lucide-rea
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
 import { StatCounter } from "@/components/site/stat-counter";
+import { siteConfig } from "@/config/siteConfig";
 
 export const Route = createFileRoute("/features")({
-  head: () => ({
-    meta: [
-      { title: "Features — Luminora VS Code Themes" },
-      {
-        name: "description",
-        content:
-          "Discover the features that make Luminora a calm, readable, and accessible VS Code theme pair.",
-      },
-    ],
-  }),
+  head: () => {
+    const url = `${siteConfig.siteUrl}/features`;
+    return {
+      meta: [
+        { title: "Features — Luminora VS Code Themes" },
+        {
+          name: "description",
+          content:
+            "Discover the features that make Luminora a calm, readable, and accessible VS Code theme pair.",
+        },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: FeaturesPage,
 });
 

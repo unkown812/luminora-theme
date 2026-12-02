@@ -2,18 +2,24 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Heart, Lightbulb, Palette, ShieldCheck } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
+import { siteConfig } from "@/config/siteConfig";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — Luminora VS Code Themes" },
-      {
-        name: "description",
-        content:
-          "Learn about Luminora’s design philosophy: consistent Light and Dark VS Code themes built for readability, accessibility, and calm focus.",
-      },
-    ],
-  }),
+  head: () => {
+    const url = `${siteConfig.siteUrl}/about`;
+    return {
+      meta: [
+        { title: "About — Luminora VS Code Themes" },
+        {
+          name: "description",
+          content:
+            "Learn about Luminora’s design philosophy: consistent Light and Dark VS Code themes built for readability, accessibility, and calm focus.",
+        },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: AboutPage,
 });
 

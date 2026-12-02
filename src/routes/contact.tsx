@@ -6,15 +6,20 @@ import { SectionHeading } from "@/components/site/section-heading";
 import { siteConfig } from "@/config/siteConfig";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — Luminora VS Code Themes" },
-      {
-        name: "description",
-        content: "Get in touch with the Luminora team for support, feedback, or team plans.",
-      },
-    ],
-  }),
+  head: () => {
+    const url = `${siteConfig.siteUrl}/contact`;
+    return {
+      meta: [
+        { title: "Contact — Luminora VS Code Themes" },
+        {
+          name: "description",
+          content: "Get in touch with the Luminora team for support, feedback, or theme questions.",
+        },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: ContactPage,
 });
 

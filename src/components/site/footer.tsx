@@ -6,14 +6,17 @@ import { siteConfig } from "@/config/siteConfig";
 const FOOTER_LINKS = {
   Product: [
     { label: "Features", to: "/features" },
-    { label: "Theme Gallery", to: "/gallery" },
-    { label: "Get Started", to: "/pricing" },
     { label: "Themes", to: "/themes" },
+    { label: "Comparisons", to: "/comparisons" },
+    { label: "Use Cases", to: "/use-cases" },
+    { label: "Get Started", to: "/pricing" },
   ],
-  Company: [
+  Resources: [
+    { label: "Guides", to: "/guides" },
+    { label: "Gallery", to: "/gallery" },
+    { label: "FAQ", to: "/faq" },
     { label: "About", to: "/about" },
     { label: "Contact", to: "/contact" },
-    { label: "FAQ", to: "/faq" },
   ],
 } as const;
 

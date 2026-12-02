@@ -7,25 +7,12 @@ import {
 } from "@/components/ui/accordion";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
-
-export const Route = createFileRoute("/faq")({
-  head: () => ({
-    meta: [
-      { title: "FAQ — Luminora VS Code Themes" },
-      {
-        name: "description",
-        content:
-          "Answers to common questions about Luminora VS Code themes, installation, accessibility, and customization.",
-      },
-    ],
-  }),
-  component: FAQPage,
-});
+import { siteConfig } from "@/config/siteConfig";
 
 const FAQS = [
   {
     q: "What is Luminora?",
-    a: "Luminora is a carefully crafted pair of Visual Studio Code themes — one Light, one Dark — designed for readability, accessibility, and a calm coding experience. Both themes share the same syntax color language so switching modes feels natural.",
+    a: "Luminora is a carefully crafted pair of Visual Studio Code themes — one Light, one Dark — designed for readability, accessibility-minded contrast, and a calm coding experience. Both themes share the same syntax color language so switching modes feels natural.",
   },
   {
     q: "How do I install the theme?",
@@ -36,8 +23,16 @@ const FAQS = [
     a: "Yes. That’s a core Luminora principle. Keywords, strings, functions, types, and other syntax roles keep the same color meaning across both modes, so your brain doesn’t need to remap colors when the lights change.",
   },
   {
+    q: "Is Luminora designed for readability?",
+    a: "Readability is a primary design goal. Luminora uses a calm pastel palette, balanced contrast, and consistent syntax roles to help code structure stay clear during long sessions.",
+  },
+  {
+    q: "How does Luminora compare to other VS Code themes?",
+    a: "Luminora focuses on calm readability and consistent Light/Dark syntax mapping. Other popular themes may prioritize different aesthetics, ecosystems, or contrast styles. See the Comparisons page for an honest, high-level comparison.",
+  },
+  {
     q: "Is Luminora accessible?",
-    a: "Accessibility is built into the design process. We tune contrast, avoid overly saturated combinations, and test syntax roles for clarity. If you find a contrast or readability issue, we want to hear about it on the Contact page.",
+    a: "Accessibility is considered throughout the design process. We tune contrast, avoid overly saturated combinations, and test syntax roles for clarity. If you find a contrast or readability issue, we want to hear about it on the Contact page.",
   },
   {
     q: "Can I use Luminora for commercial work?",
@@ -48,6 +43,35 @@ const FAQS = [
     a: "VS Code is our home base, but we’re exploring ports for other editors that support similar theming models. Join the newsletter in the footer to get updates when new platforms land.",
   },
 ];
+
+export const Route = createFileRoute("/faq")({
+  head: () => {
+    const url = `${siteConfig.siteUrl}/faq`;
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    };
+    return {
+      meta: [
+        { title: "FAQ — Luminora VS Code Themes" },
+        {
+          name: "description",
+          content:
+            "Answers to common questions about Luminora VS Code themes, installation, light/dark consistency, readability, and comparisons.",
+        },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(faqSchema) }],
+    };
+  },
+  component: FAQPage,
+});
 
 function FAQPage() {
   return (

@@ -1,5 +1,6 @@
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { useFocusTrap } from "@/hooks/use-focus-trap";
 
 export interface LightboxImage {
   src: string;
@@ -16,13 +17,15 @@ interface LightboxProps {
 
 /** Accessible image lightbox with keyboard navigation. */
 export function Lightbox({ images, index, onClose, onIndexChange }: LightboxProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const image = images[index];
   const prev = () => onIndexChange((index - 1 + images.length) % images.length);
   const next = () => onIndexChange((index + 1) % images.length);
 
+  useFocusTrap(containerRef, true, onClose);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
       if (e.key === "ArrowLeft") onIndexChange((index - 1 + images.length) % images.length);
       if (e.key === "ArrowRight") onIndexChange((index + 1) % images.length);
     };
@@ -32,12 +35,13 @@ export function Lightbox({ images, index, onClose, onIndexChange }: LightboxProp
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, [index, images.length, onClose, onIndexChange]);
+  }, [index, images.length, onIndexChange]);
 
   if (!image) return null;
 
   return (
     <div
+      ref={containerRef}
       className="fixed inset-0 z-[100] flex items-center justify-center bg-foreground/80 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"

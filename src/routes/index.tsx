@@ -7,22 +7,38 @@ import { StatCounter } from "@/components/site/stat-counter";
 import { siteConfig } from "@/config/siteConfig";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Luminora | Beautiful Light & Dark VS Code Themes" },
-      {
-        name: "description",
-        content:
-          "Discover Luminora, a carefully crafted Visual Studio Code theme with consistent Light and Dark modes, thoughtful syntax highlighting, and a calm visual experience.",
-      },
-      { property: "og:title", content: "Luminora | Beautiful Light & Dark VS Code Themes" },
-      {
-        property: "og:description",
-        content:
-          "A calm, accessible VS Code theme pair with a consistent syntax color language across Light and Dark modes.",
-      },
-    ],
-  }),
+  head: () => {
+    const softwareSchema = {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "Luminora",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Windows, macOS, Linux",
+      description: siteConfig.description,
+      url: siteConfig.siteUrl,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      downloadUrl: siteConfig.links.marketplace,
+    };
+    return {
+      meta: [
+        { title: "Luminora | Beautiful Light & Dark VS Code Themes" },
+        {
+          name: "description",
+          content:
+            "Discover Luminora, a carefully crafted Visual Studio Code theme with consistent Light and Dark modes, thoughtful syntax highlighting, and a calm visual experience.",
+        },
+        { property: "og:title", content: "Luminora | Beautiful Light & Dark VS Code Themes" },
+        {
+          property: "og:description",
+          content:
+            "A calm, accessible VS Code theme pair with a consistent syntax color language across Light and Dark modes.",
+        },
+        { property: "og:url", content: siteConfig.siteUrl },
+      ],
+      links: [{ rel: "canonical", href: siteConfig.siteUrl }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(softwareSchema) }],
+    };
+  },
   component: HomePage,
 });
 

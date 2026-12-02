@@ -1,5 +1,6 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
 
-# Replace with the deployed site URL.
-Sitemap: https://example.com/sitemap.xml
+# Keep in sync with VITE_SITE_URL / deployed domain.
+Sitemap: https://luminora-theme.netlify.app/sitemap.xml
+
