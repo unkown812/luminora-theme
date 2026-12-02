@@ -7,7 +7,6 @@ const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/features", label: "Features" },
   { to: "/gallery", label: "Gallery" },
-  { to: "/pricing", label: "Get Started" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -47,10 +46,15 @@ export function Navbar() {
         className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
         aria-label="Primary"
       >
-        <Link to="/" className="group inline-flex items-center gap-2" aria-label="Luminora home">
-          <span className="flex h-10 w-10 items-center justify-center transition-transform duration-300 group-hover:scale-105">
-            <img src="icon.png" alt="Luminora icon" />
-          </span>
+        <Link to="/" className="group inline-flex items-center gap-2.5" aria-label="Luminora home">
+          <img
+            src="/icon.png"
+            alt=""
+            aria-hidden="true"
+            width={40}
+            height={40}
+            className="h-10 w-10 transition-transform duration-300 group-hover:scale-105"
+          />
           <span className="font-display text-2xl font-semibold tracking-tight text-foreground">
             Luminora
           </span>

@@ -23,7 +23,6 @@ function AboutPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="About Luminora"
             title="A calmer canvas for your code"
             description="Luminora is a thoughtfully crafted Visual Studio Code theme pair designed for developers who care about readability, visual harmony, and long-session comfort."
           />
@@ -31,9 +30,12 @@ function AboutPage() {
           <div className="mt-14 grid gap-6 lg:grid-cols-2">
             <Reveal>
               <article className="h-full rounded-[2rem] border border-border/60 bg-card/80 p-8 shadow-sm">
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lum-blue/20 text-lum-indigo dark:text-lum-blue">
-                  <Heart size={22} />
-                </div>
+                <Heart
+                  size={24}
+                  strokeWidth={1.75}
+                  className="text-lum-indigo dark:text-lum-blue"
+                  aria-hidden="true"
+                />
                 <h2 className="mt-5 font-display text-2xl font-semibold text-foreground">
                   What is Luminora?
                 </h2>
@@ -46,9 +48,12 @@ function AboutPage() {
             </Reveal>
             <Reveal delay={100}>
               <article className="h-full rounded-[2rem] border border-border/60 bg-card/80 p-8 shadow-sm">
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lum-blush/40 text-lum-indigo dark:text-lum-blue">
-                  <Lightbulb size={22} />
-                </div>
+                <Lightbulb
+                  size={24}
+                  strokeWidth={1.75}
+                  className="text-lum-indigo dark:text-lum-blue"
+                  aria-hidden="true"
+                />
                 <h2 className="mt-5 font-display text-2xl font-semibold text-foreground">
                   Why two consistent themes?
                 </h2>
@@ -81,9 +86,12 @@ function AboutPage() {
             ].map((card, i) => (
               <Reveal key={card.title} delay={i * 80}>
                 <article className="h-full rounded-[1.75rem] border border-border/60 bg-card/70 p-7 shadow-sm">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lum-blue/20 text-lum-indigo dark:text-lum-blue">
-                    <card.icon size={22} />
-                  </div>
+                  <card.icon
+                    size={24}
+                    strokeWidth={1.75}
+                    className="text-lum-indigo dark:text-lum-blue"
+                    aria-hidden="true"
+                  />
                   <h3 className="mt-5 font-display text-xl font-semibold text-foreground">
                     {card.title}
                   </h3>
@@ -95,10 +103,7 @@ function AboutPage() {
 
           <Reveal className="mt-12">
             <div className="rounded-[2rem] border border-border/60 bg-card/80 p-8 sm:p-10">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-lum-indigo dark:text-lum-blue">
-                Creator
-              </p>
-              <h2 className="mt-3 font-display text-2xl font-semibold text-foreground sm:text-3xl">
+              <h2 className="font-display text-2xl font-semibold text-foreground text-balance sm:text-3xl">
                 Crafted with care by independent developers
               </h2>
               <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">

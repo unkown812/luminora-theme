@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
-import { Lightbox, type LightboxImage } from "@/components/site/lightbox";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -10,111 +9,131 @@ export const Route = createFileRoute("/gallery")({
       { title: "Gallery — Luminora VS Code Themes" },
       {
         name: "description",
-        content:
-          "Explore Luminora theme screenshots, color moods, and workspace inspiration in a visual gallery.",
+        content: "Explore Luminora color moods and visual inspiration in an illustrated gallery.",
       },
     ],
   }),
   component: GalleryPage,
 });
 
-const IMAGES: (LightboxImage & { tall?: boolean })[] = [
-  {
-    src: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200&h=1500&fit=crop",
-    alt: "Laptop displaying code in a warm workspace",
-    caption: "Calm focus, day or night.",
-    tall: true,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=800&fit=crop",
-    alt: "Close-up of colorful syntax highlighting",
-    caption: "Syntax that speaks clearly.",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1200&h=900&fit=crop",
-    alt: "Code editor screen with dark theme",
-    caption: "Dark mode, soft contrast.",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1200&h=1400&fit=crop",
-    alt: "Programming setup with code on monitor",
-    caption: "A workspace with breathing room.",
-    tall: true,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?w=1200&h=800&fit=crop",
-    alt: "Developer working with code on screen",
-    caption: "Color you can live in.",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=900&fit=crop",
-    alt: "Clean desk with laptop and code",
-    caption: "Minimal desk, maximal clarity.",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1618477247222-acbdb0e159b3?w=1200&h=1400&fit=crop",
-    alt: "Developer workspace with ambient lighting",
-    caption: "Ambient light, ambient palette.",
-    tall: true,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1484417894907-623942c8ee29?w=1200&h=800&fit=crop",
-    alt: "Monitor showing source code",
-    caption: "Readable at every glance.",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=1200&h=900&fit=crop",
-    alt: "Code on screen with blue tones",
-    caption: "Blue tones, easy eyes.",
-  },
+type GalleryItem = {
+  caption: string;
+  tall?: boolean;
+  variant: number;
+};
+
+const ITEMS: GalleryItem[] = [
+  { caption: "Calm focus, day or night.", tall: true, variant: 1 },
+  { caption: "Clarity in the details.", variant: 2 },
+  { caption: "A quieter dark workspace.", variant: 3 },
+  { caption: "A workspace with breathing room.", tall: true, variant: 4 },
+  { caption: "Comfort for long sessions.", variant: 5 },
+  { caption: "Minimal desk, maximal clarity.", variant: 6 },
+  { caption: "Ambient light, ambient palette.", tall: true, variant: 7 },
+  { caption: "Readable at every glance.", variant: 8 },
+  { caption: "Blue tones, easy eyes.", variant: 9 },
 ];
 
-function GalleryPage() {
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+function EditorIllustration({ variant, tall }: { variant: number; tall?: boolean }) {
+  const h = tall ? 380 : 250;
+  const dark = variant % 2 === 0;
+  const bg = dark ? "oklch(0.26 0.03 255)" : "oklch(0.995 0.006 20)";
+  const text = dark ? "oklch(0.96 0.015 20 / 35%)" : "oklch(0.5 0.035 255 / 30%)";
+  const accentA = "oklch(0.81 0.045 215)";
+  const accentB = "oklch(0.63 0.055 258)";
+  const accentC = "oklch(0.88 0.045 18)";
+  const xOffset = (variant % 3) * 12;
+  return (
+    <svg
+      viewBox={`0 0 400 ${h}`}
+      className="h-full w-full"
+      role="img"
+      aria-label="Illustration representing a calm coding workspace mood"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <linearGradient id={`g-bg-${variant}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor={dark ? "oklch(0.28 0.04 255)" : "oklch(0.955 0.025 18)"} />
+          <stop offset="50%" stopColor={dark ? "oklch(0.32 0.035 258)" : "oklch(0.93 0.03 215)"} />
+          <stop offset="100%" stopColor={dark ? "oklch(0.25 0.03 230)" : "oklch(0.91 0.04 18)"} />
+        </linearGradient>
+      </defs>
+      <rect width="400" height={h} fill={`url(#g-bg-${variant})`} />
+      <rect
+        x="24"
+        y="24"
+        width="352"
+        height={h - 48}
+        rx="16"
+        fill={bg}
+        stroke={dark ? "oklch(1 0 0 / 12%)" : "oklch(0.89 0.03 215 / 60%)"}
+      />
+      <rect
+        x="24"
+        y="24"
+        width="352"
+        height="36"
+        rx="16"
+        fill={dark ? "oklch(0.32 0.035 255)" : "oklch(0.93 0.03 215)"}
+        opacity="0.6"
+      />
+      <circle cx="48" cy="42" r="4.5" fill={accentB} opacity="0.75" />
+      <circle cx="64" cy="42" r="4.5" fill={accentA} opacity="0.75" />
+      <circle cx="80" cy="42" r="4.5" fill={accentC} opacity="0.75" />
+      <rect x={44 + xOffset} y="80" width="110" height="8" rx="4" fill={accentB} opacity="0.65" />
+      <rect x="44" y="102" width="280" height="6" rx="3" fill={text} />
+      <rect x="44" y="120" width="230" height="6" rx="3" fill={text} />
+      <rect x="44" y="146" width="84" height="8" rx="4" fill={accentA} opacity="0.75" />
+      <rect x="138" y="147" width="190" height="6" rx="3" fill={text} />
+      <rect x="44" y="172" width="210" height="6" rx="3" fill={text} />
+      <rect x="44" y="190" width="160" height="6" rx="3" fill={text} />
+      {tall && (
+        <>
+          <rect x="44" y="216" width="130" height="8" rx="4" fill={accentC} opacity="0.65" />
+          <rect x="44" y="238" width="260" height="6" rx="3" fill={text} />
+          <rect x="44" y="256" width="200" height="6" rx="3" fill={text} />
+          <rect x="44" y="282" width="170" height="6" rx="3" fill={text} />
+        </>
+      )}
+      <rect
+        x="280"
+        y={h - 90}
+        width="76"
+        height="46"
+        rx="10"
+        fill={dark ? "oklch(0.32 0.035 255 / 60%)" : "oklch(0.93 0.03 215 / 60%)"}
+      />
+      <rect x="292" y={h - 76} width="28" height="4" rx="2" fill={accentA} opacity="0.8" />
+      <rect x="292" y={h - 66} width="52" height="4" rx="2" fill={text} />
+    </svg>
+  );
+}
 
+function GalleryPage() {
   return (
     <div className="pb-20 sm:pb-28">
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Gallery"
             title="Moments in Luminora"
-            description="A visual peek at the moods, workspaces, and color stories behind the theme. Click any image to view it up close."
+            description="Illustrated glimpses of the calm, colorful mood behind the theme."
           />
           <div className="masonry mt-14">
-            {IMAGES.map((img, i) => (
-              <Reveal key={img.src} delay={i * 50} className="masonry-item">
-                <button
-                  type="button"
-                  onClick={() => setLightboxIndex(i)}
-                  className="group block w-full overflow-hidden rounded-[1.5rem] border border-border/50 bg-card text-left shadow-sm"
-                  aria-label={`Open image: ${img.alt}`}
-                >
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    loading="lazy"
-                    className="w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                    style={{ height: img.tall ? 380 : 250 }}
-                  />
-                  <div className="px-4 py-3">
-                    <p className="text-sm text-muted-foreground">{img.caption}</p>
+            {ITEMS.map((item, i) => (
+              <Reveal key={item.caption} delay={i * 50} className="masonry-item">
+                <div className="group overflow-hidden rounded-[1.5rem] border border-border/50 bg-card text-left shadow-sm">
+                  <div className="w-full overflow-hidden" style={{ height: item.tall ? 380 : 250 }}>
+                    <EditorIllustration variant={item.variant} tall={item.tall} />
                   </div>
-                </button>
+                  <div className="px-4 py-3">
+                    <p className="text-sm text-muted-foreground">{item.caption}</p>
+                  </div>
+                </div>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
-
-      {lightboxIndex !== null && (
-        <Lightbox
-          images={IMAGES}
-          index={lightboxIndex}
-          onClose={() => setLightboxIndex(null)}
-          onIndexChange={setLightboxIndex}
-        />
-      )}
     </div>
   );
 }

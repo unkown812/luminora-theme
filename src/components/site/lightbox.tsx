@@ -23,8 +23,8 @@ export function Lightbox({ images, index, onClose, onIndexChange }: LightboxProp
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft") prev();
-      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") onIndexChange((index - 1 + images.length) % images.length);
+      if (e.key === "ArrowRight") onIndexChange((index + 1) % images.length);
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
@@ -32,7 +32,7 @@ export function Lightbox({ images, index, onClose, onIndexChange }: LightboxProp
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  });
+  }, [index, images.length, onClose, onIndexChange]);
 
   if (!image) return null;
 

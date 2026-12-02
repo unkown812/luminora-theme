@@ -57,7 +57,6 @@ function FeaturesPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Features"
             title="The details that make it feel right"
             description="Luminora's magic is in the small, careful choices — the ones you feel after an hour of coding, not just in a screenshot."
           />
@@ -65,9 +64,12 @@ function FeaturesPage() {
             {FEATURES.map((f, i) => (
               <Reveal key={f.title} delay={i * 80}>
                 <article className="h-full rounded-[1.75rem] border border-border/60 bg-card/75 p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-lum-blue/30 to-lum-blush/40 text-lum-indigo dark:text-lum-blue">
-                    <f.icon size={22} />
-                  </div>
+                  <f.icon
+                    size={24}
+                    strokeWidth={1.75}
+                    className="text-lum-indigo dark:text-lum-blue"
+                    aria-hidden="true"
+                  />
                   <h3 className="mt-5 font-display text-xl font-semibold text-foreground">
                     {f.title}
                   </h3>
@@ -80,12 +82,11 @@ function FeaturesPage() {
       </section>
 
       <section className="py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
           {[
-            { value: 120, suffix: "+", label: "Token scopes tuned" },
-            { value: 2, suffix: " modes", label: "One color language" },
-            { value: 0, suffix: "", label: "Jarring neon" },
-            { value: 100, suffix: "%", label: "Calm vibes" },
+            { value: 2, suffix: "", label: "Theme modes" },
+            { value: 1, suffix: "", label: "Shared syntax language" },
+            { value: 0, prefix: "$", suffix: "", label: "To install" },
           ].map((s) => (
             <Reveal key={s.label}>
               <StatCounter {...s} />

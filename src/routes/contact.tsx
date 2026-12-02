@@ -52,7 +52,9 @@ function ContactPage() {
     if (!endpoint) {
       setStatus("error");
       setStatusMessage(
-        "Form submission endpoint is not configured. Add a real endpoint in src/config/siteConfig.ts before collecting messages.",
+        siteConfig.contact.email
+          ? `The contact form isn’t available right now. Please email us at ${siteConfig.contact.email}.`
+          : "The contact form isn’t available right now. Please try again later.",
       );
       return;
     }
@@ -92,7 +94,6 @@ function ContactPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Contact"
             title="Say hello to Luminora"
             description="Have a question, feedback, or a team request? We'd love to hear from you. We read every message."
           />
@@ -110,7 +111,7 @@ function ContactPage() {
                   {
                     icon: Mail,
                     label: "Email",
-                    value: siteConfig.contact.email || "Configure in src/config/siteConfig.ts",
+                    value: siteConfig.contact.email || "Email not available yet",
                   },
                   {
                     icon: MessageSquare,
@@ -119,12 +120,15 @@ function ContactPage() {
                       ? "VS Code Marketplace listing"
                       : "Configure marketplace link",
                   },
-                  { icon: MapPin, label: "Base", value: "Remote, everywhere developers are" },
+                  { icon: MapPin, label: "Based", value: "Remote" },
                 ].map((item) => (
-                  <div key={item.label} className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-lum-blue/20 text-lum-indigo dark:text-lum-blue">
-                      <item.icon size={18} />
-                    </div>
+                  <div key={item.label} className="flex items-start gap-3">
+                    <item.icon
+                      size={18}
+                      strokeWidth={1.75}
+                      className="mt-0.5 shrink-0 text-lum-indigo dark:text-lum-blue"
+                      aria-hidden="true"
+                    />
                     <div>
                       <p className="text-sm font-semibold text-foreground">{item.label}</p>
                       <p className="text-sm text-muted-foreground">{item.value}</p>

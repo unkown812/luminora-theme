@@ -35,9 +35,7 @@ export function Footer() {
     const endpoint = siteConfig.newsletter.endpoint;
     if (!endpoint) {
       setStatus("error");
-      setMessage(
-        "Newsletter endpoint is not configured. Add a real endpoint in src/config/siteConfig.ts.",
-      );
+      setMessage("Newsletter signups aren’t available yet. Please check back soon.");
       return;
     }
 
@@ -69,10 +67,15 @@ export function Footer() {
     <footer className="relative border-t border-border/60 bg-gradient-to-b from-background to-lum-rose/20 dark:to-lum-indigo/10">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_1fr_1fr_1.2fr] lg:px-8">
         <div>
-          <Link to="/" className="inline-flex items-center gap-2">
-            <span className="flex h-10 w-10 items-center justify-center transition-transform duration-300 group-hover:scale-105">
-            <img src="icon.png" alt="Luminora icon" />
-            </span>
+          <Link to="/" className="group inline-flex items-center gap-2.5">
+            <img
+              src="/icon.png"
+              alt=""
+              aria-hidden="true"
+              width={40}
+              height={40}
+              className="h-10 w-10 transition-transform duration-300 group-hover:scale-105"
+            />
             <span className="font-display text-2xl font-semibold">Luminora</span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">

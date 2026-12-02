@@ -50,7 +50,6 @@ function GetStartedPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Get Started"
             title="Bring Luminora to your editor"
             description="Luminora is available as a Visual Studio Code theme. Start with the free theme, choose Light or Dark, and keep the same calm syntax language."
           />
@@ -83,9 +82,12 @@ function GetStartedPage() {
                       key={feature}
                       className="flex items-start gap-3 text-sm text-muted-foreground"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lum-blue/20 text-lum-indigo dark:text-lum-blue">
-                        <Check size={12} />
-                      </span>
+                      <Check
+                        size={16}
+                        strokeWidth={2}
+                        className="mt-0.5 shrink-0 text-lum-indigo dark:text-lum-blue"
+                        aria-hidden="true"
+                      />
                       {feature}
                     </li>
                   ))}
@@ -102,7 +104,7 @@ function GetStartedPage() {
                     </a>
                   ) : (
                     <div className="rounded-2xl border border-dashed border-border px-4 py-3 text-sm text-muted-foreground">
-                      Marketplace URL placeholder — add it in <code>src/config/siteConfig.ts</code>.
+                      Marketplace listing coming soon.
                     </div>
                   )}
                   {github ? (
@@ -116,8 +118,7 @@ function GetStartedPage() {
                     </a>
                   ) : (
                     <div className="rounded-2xl border border-dashed border-border px-4 py-3 text-sm text-muted-foreground">
-                      GitHub URL placeholder — add a verified repository link in{" "}
-                      <code>src/config/siteConfig.ts</code>.
+                      Source repository link coming soon.
                     </div>
                   )}
                 </div>
@@ -136,9 +137,12 @@ function GetStartedPage() {
                 <ol className="mt-8 space-y-5">
                   {INSTALL_STEPS.map((step, i) => (
                     <li key={step.title} className="flex gap-4">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-lum-blue/20 text-lum-indigo dark:text-lum-blue">
-                        <step.icon size={18} />
-                      </div>
+                      <step.icon
+                        size={20}
+                        strokeWidth={1.75}
+                        className="mt-0.5 shrink-0 text-lum-indigo dark:text-lum-blue"
+                        aria-hidden="true"
+                      />
                       <div>
                         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                           Step {i + 1}

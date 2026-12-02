@@ -17,13 +17,63 @@ export const Route = createFileRoute("/themes")({
   component: ThemesPage,
 });
 
+function ThemeIllustration({ variant }: { variant: "light" | "dark" }) {
+  const dark = variant === "dark";
+  const panel = dark ? "oklch(0.27 0.03 255)" : "oklch(0.995 0.006 20)";
+  const chrome = dark ? "oklch(0.32 0.035 255)" : "oklch(0.93 0.03 215)";
+  const text = dark ? "oklch(0.96 0.015 20 / 30%)" : "oklch(0.5 0.035 255 / 28%)";
+  const blue = "oklch(0.81 0.045 215)";
+  const indigo = dark ? "oklch(0.72 0.06 258)" : "oklch(0.63 0.055 258)";
+  const blush = "oklch(0.88 0.045 18)";
+  return (
+    <svg
+      viewBox="0 0 600 400"
+      className="h-full w-full"
+      role="img"
+      aria-label={`${dark ? "Dark" : "Light"} theme illustration`}
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <linearGradient id={`theme-bg-${variant}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor={dark ? "oklch(0.25 0.03 255)" : "oklch(0.955 0.025 18)"} />
+          <stop offset="100%" stopColor={dark ? "oklch(0.3 0.04 258)" : "oklch(0.93 0.03 215)"} />
+        </linearGradient>
+      </defs>
+      <rect width="600" height="400" fill={`url(#theme-bg-${variant})`} />
+      <rect
+        x="40"
+        y="36"
+        width="520"
+        height="328"
+        rx="18"
+        fill={panel}
+        stroke={dark ? "oklch(1 0 0 / 12%)" : "oklch(0.89 0.03 215 / 60%)"}
+      />
+      <rect x="40" y="36" width="520" height="44" rx="18" fill={chrome} opacity="0.65" />
+      <circle cx="68" cy="58" r="5" fill={indigo} opacity="0.8" />
+      <circle cx="86" cy="58" r="5" fill={blue} opacity="0.8" />
+      <circle cx="104" cy="58" r="5" fill={blush} opacity="0.8" />
+      <rect x="70" y="110" width="140" height="10" rx="5" fill={indigo} opacity="0.7" />
+      <rect x="70" y="136" width="360" height="7" rx="3.5" fill={text} />
+      <rect x="70" y="156" width="300" height="7" rx="3.5" fill={text} />
+      <rect x="70" y="188" width="100" height="10" rx="5" fill={blue} opacity="0.75" />
+      <rect x="180" y="190" width="250" height="7" rx="3.5" fill={text} />
+      <rect x="70" y="220" width="280" height="7" rx="3.5" fill={text} />
+      <rect x="70" y="240" width="220" height="7" rx="3.5" fill={text} />
+      <rect x="70" y="272" width="120" height="10" rx="5" fill={blush} opacity="0.7" />
+      <rect x="70" y="296" width="320" height="7" rx="3.5" fill={text} />
+      <rect x="70" y="316" width="260" height="7" rx="3.5" fill={text} />
+    </svg>
+  );
+}
+
 const THEMES = [
   {
     name: "Luminora Light",
     icon: Sun,
+    variant: "light" as const,
     description:
       "Airy, warm, and crisp. Perfect for daytime coding, bright offices, and anyone who loves a clean canvas.",
-    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&h=800&fit=crop",
     points: [
       "Soft rose background warmth",
       "Indigo anchors for structure",
@@ -34,9 +84,9 @@ const THEMES = [
   {
     name: "Luminora Dark",
     icon: Moon,
+    variant: "dark" as const,
     description:
       "Deep, calm, and luminous. Built for late-night flow states without the harsh neon glare.",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=800&fit=crop",
     points: [
       "Rich indigo-slate base",
       "Pastel syntax that glows softly",
@@ -52,7 +102,6 @@ function ThemesPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="The Themes"
             title="Two moods, one language"
             description="Luminora Light and Dark are designed as a pair. Switch modes whenever you want — your syntax colors keep their meaning."
           />
@@ -63,17 +112,15 @@ function ThemesPage() {
                   className={`grid overflow-hidden rounded-[2rem] border border-border/60 bg-card/80 shadow-sm lg:grid-cols-2 ${i % 2 === 1 ? "lg:[direction:rtl]" : ""}`}
                 >
                   <div className="min-h-[280px] lg:[direction:ltr]">
-                    <img
-                      src={theme.image}
-                      alt={`${theme.name} preview`}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                    />
+                    <ThemeIllustration variant={theme.variant} />
                   </div>
                   <div className="p-8 sm:p-10 lg:p-12 lg:[direction:ltr]">
-                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lum-blue/20 text-lum-indigo dark:text-lum-blue">
-                      <theme.icon size={22} />
-                    </div>
+                    <theme.icon
+                      size={24}
+                      strokeWidth={1.75}
+                      className="text-lum-indigo dark:text-lum-blue"
+                      aria-hidden="true"
+                    />
                     <h3 className="mt-5 font-display text-3xl font-semibold text-foreground">
                       {theme.name}
                     </h3>
@@ -84,11 +131,14 @@ function ThemesPage() {
                       {theme.points.map((point) => (
                         <li
                           key={point}
-                          className="flex items-center gap-3 text-sm text-muted-foreground"
+                          className="flex items-start gap-3 text-sm text-muted-foreground"
                         >
-                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-lum-blue/20 text-lum-indigo dark:text-lum-blue">
-                            <Check size={12} />
-                          </span>
+                          <Check
+                            size={16}
+                            strokeWidth={2}
+                            className="mt-0.5 shrink-0 text-lum-indigo dark:text-lum-blue"
+                            aria-hidden="true"
+                          />
                           {point}
                         </li>
                       ))}

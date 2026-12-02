@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "Can I use Luminora for commercial work?",
-    a: "Absolutely. The Solo plan is free for individual and commercial use. Team and Studio plans add support and onboarding options for organizations.",
+    a: "Yes. Luminora is free to install and use from the Visual Studio Code Marketplace. Review the listing for the most current license and distribution details.",
   },
   {
     q: "Will Luminora support more editors?",
@@ -55,7 +55,6 @@ function FAQPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="FAQ"
             title="Questions, calmly answered"
             description="Everything you need to know before bringing Luminora into your editor."
           />

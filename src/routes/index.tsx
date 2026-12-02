@@ -49,37 +49,95 @@ const PRINCIPLES = [
   },
 ];
 
+function MoodIllustration({ tall, variant }: { tall: boolean; variant: number }) {
+  const h = tall ? 360 : 240;
+  const dark = variant % 2 === 0;
+  const bg = dark ? "oklch(0.27 0.03 255)" : "oklch(0.995 0.006 20)";
+  const text = dark ? "oklch(0.96 0.015 20 / 32%)" : "oklch(0.5 0.035 255 / 28%)";
+  return (
+    <svg
+      viewBox={`0 0 400 ${h}`}
+      className="h-full w-full"
+      role="img"
+      aria-label="Illustrated Luminora workspace mood"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <linearGradient id={`home-mood-${variant}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor={dark ? "oklch(0.28 0.04 255)" : "oklch(0.955 0.025 18)"} />
+          <stop offset="100%" stopColor={dark ? "oklch(0.32 0.035 258)" : "oklch(0.93 0.03 215)"} />
+        </linearGradient>
+      </defs>
+      <rect width="400" height={h} fill={`url(#home-mood-${variant})`} />
+      <rect
+        x="24"
+        y="24"
+        width="352"
+        height={h - 48}
+        rx="16"
+        fill={bg}
+        stroke={dark ? "oklch(1 0 0 / 12%)" : "oklch(0.89 0.03 215 / 60%)"}
+      />
+      <rect
+        x="24"
+        y="24"
+        width="352"
+        height="34"
+        rx="16"
+        fill={dark ? "oklch(0.32 0.035 255)" : "oklch(0.93 0.03 215)"}
+        opacity="0.6"
+      />
+      <circle cx="46" cy="41" r="4.5" fill="oklch(0.63 0.055 258)" opacity="0.75" />
+      <circle cx="62" cy="41" r="4.5" fill="oklch(0.81 0.045 215)" opacity="0.75" />
+      <circle cx="78" cy="41" r="4.5" fill="oklch(0.88 0.045 18)" opacity="0.75" />
+      <rect
+        x="44"
+        y="78"
+        width="110"
+        height="8"
+        rx="4"
+        fill="oklch(0.63 0.055 258)"
+        opacity="0.65"
+      />
+      <rect x="44" y="100" width="270" height="6" rx="3" fill={text} />
+      <rect x="44" y="118" width="220" height="6" rx="3" fill={text} />
+      <rect
+        x="44"
+        y="144"
+        width="86"
+        height="8"
+        rx="4"
+        fill="oklch(0.81 0.045 215)"
+        opacity="0.75"
+      />
+      <rect x="140" y="145" width="180" height="6" rx="3" fill={text} />
+      {tall && (
+        <>
+          <rect x="44" y="172" width="200" height="6" rx="3" fill={text} />
+          <rect x="44" y="190" width="160" height="6" rx="3" fill={text} />
+          <rect
+            x="44"
+            y="216"
+            width="120"
+            height="8"
+            rx="4"
+            fill="oklch(0.88 0.045 18)"
+            opacity="0.65"
+          />
+          <rect x="44" y="238" width="240" height="6" rx="3" fill={text} />
+        </>
+      )}
+    </svg>
+  );
+}
+
 const MASONRY_PREVIEW = [
-  {
-    src: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&h=1000&fit=crop",
-    alt: "Code editor on a laptop in a calm workspace",
-    tall: true,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800&h=560&fit=crop",
-    alt: "Colorful code syntax on a screen",
-    tall: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=800&h=900&fit=crop",
-    alt: "Developer workspace with code displayed",
-    tall: true,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=560&fit=crop",
-    alt: "Close up of code in an editor",
-    tall: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?w=800&h=920&fit=crop",
-    alt: "Developer coding with colorful syntax highlighting",
-    tall: true,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=560&fit=crop",
-    alt: "Laptop and desk setup for programming",
-    tall: false,
-  },
+  { tall: true, variant: 1 },
+  { tall: false, variant: 2 },
+  { tall: true, variant: 3 },
+  { tall: false, variant: 4 },
+  { tall: true, variant: 5 },
+  { tall: false, variant: 6 },
 ];
 
 function HomePage() {
@@ -114,16 +172,9 @@ function HomePage() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:px-8">
           <div className="text-center lg:text-left">
             <Reveal>
-              <p className="mb-5 inline-flex rounded-full border border-lum-blue/40 bg-background/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.24em] text-lum-indigo backdrop-blur-sm dark:text-lum-blue">
-                VS Code Themes
-              </p>
-            </Reveal>
-            <Reveal delay={80}>
               <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
                 Make every line feel
-                <span className="block bg-gradient-to-r from-lum-indigo via-lum-blue to-lum-blush bg-clip-text text-transparent">
-                  a little lighter.
-                </span>
+                <span className="block text-lum-indigo dark:text-lum-blue">a little lighter.</span>
               </h1>
             </Reveal>
             <Reveal delay={160}>
@@ -190,12 +241,11 @@ function HomePage() {
         className="border-y border-border/50 bg-card/40 py-16 sm:py-20"
         aria-label="Product principles"
       >
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
           {[
-            { value: 2, suffix: "", label: "Harmonized Themes" },
-            { value: 1, suffix: "", label: "Shared Syntax Language" },
-            { value: 6, suffix: "+", label: "Core Design Principles" },
-            { value: 100, suffix: "%", label: "Calm-Focused Intent" },
+            { value: 2, suffix: "", label: "Harmonized themes" },
+            { value: 1, suffix: "", label: "Shared syntax language" },
+            { value: 0, prefix: "$", suffix: "", label: "To get started" },
           ].map((stat) => (
             <Reveal key={stat.label}>
               <StatCounter {...stat} />
@@ -207,7 +257,6 @@ function HomePage() {
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Why Luminora"
             title="Designed to feel good, hour after hour"
             description="Every color choice has a job: guide your eyes, reduce fatigue, and keep syntax meaningful whether you're debugging at noon or shipping at midnight."
           />
@@ -215,9 +264,12 @@ function HomePage() {
             {PRINCIPLES.map((f, i) => (
               <Reveal key={f.title} delay={i * 90}>
                 <article className="group h-full rounded-[1.75rem] border border-border/60 bg-card/70 p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-lum-blue/30 to-lum-blush/40 text-lum-indigo dark:text-lum-blue">
-                    <f.icon size={22} />
-                  </div>
+                  <f.icon
+                    size={24}
+                    strokeWidth={1.75}
+                    className="text-lum-indigo dark:text-lum-blue"
+                    aria-hidden="true"
+                  />
                   <h3 className="mt-5 font-display text-xl font-semibold text-foreground">
                     {f.title}
                   </h3>
@@ -232,21 +284,16 @@ function HomePage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="The Vibe"
             title="A workspace that feels like you"
             description="Luminora isn't just syntax colors — it's the mood of your whole development flow. Here's a glimpse of the calm."
           />
           <div className="masonry mt-14">
-            {MASONRY_PREVIEW.map((img, i) => (
-              <Reveal key={img.src} delay={i * 70} className="masonry-item">
+            {MASONRY_PREVIEW.map((item, i) => (
+              <Reveal key={item.variant} delay={i * 70} className="masonry-item">
                 <figure className="group overflow-hidden rounded-[1.5rem] border border-border/50 bg-card shadow-sm">
-                  <img
-                    src={img.src}
-                    alt={img.alt}
-                    loading="lazy"
-                    className="w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                    style={{ height: img.tall ? 360 : 240 }}
-                  />
+                  <div style={{ height: item.tall ? 360 : 240 }}>
+                    <MoodIllustration tall={item.tall} variant={item.variant} />
+                  </div>
                 </figure>
               </Reveal>
             ))}
@@ -265,7 +312,6 @@ function HomePage() {
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Design philosophy"
             title="A calmer canvas for your code"
             description="Luminora is built around consistency, readability, and a gentle visual rhythm. It’s meant to support focus, not compete for it."
           />
@@ -286,13 +332,10 @@ function HomePage() {
             ].map((item, i) => (
               <Reveal key={item.title} delay={i * 90}>
                 <article className="h-full rounded-[1.75rem] border border-border/60 bg-card/70 p-8 shadow-sm">
-                  <p className="font-display text-2xl font-semibold text-lum-indigo dark:text-lum-blue">
-                    0{i + 1}
-                  </p>
-                  <h3 className="mt-4 font-display text-2xl font-semibold text-foreground">
+                  <h3 className="font-display text-2xl font-semibold text-foreground text-balance">
                     {item.title}
                   </h3>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">{item.text}</p>
+                  <p className="mt-4 leading-relaxed text-muted-foreground">{item.text}</p>
                 </article>
               </Reveal>
             ))}
@@ -314,10 +357,7 @@ function HomePage() {
               />
               <div className="relative grid gap-8 lg:grid-cols-2 lg:items-center">
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/80">
-                    Ready for calmer code?
-                  </p>
-                  <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">
+                  <h2 className="font-display text-3xl font-semibold text-balance sm:text-4xl lg:text-5xl">
                     Your editor deserves a little Luminora.
                   </h2>
                   <p className="mt-4 max-w-xl text-white/85">
