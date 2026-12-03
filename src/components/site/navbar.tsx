@@ -12,7 +12,6 @@ const NAV_LINKS = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
-/** Fixed top navigation with responsive mobile menu and theme toggle. */
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -42,7 +41,7 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      className={`fixed inset-x-0 top-0 z-[60] transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-60 transition-all duration-300 ${
         scrolled ? "lum-glass border-b border-border/60 shadow-sm" : "bg-transparent"
       }`}
     >
@@ -103,7 +102,6 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile menu */}
       <div
         id="mobile-nav"
         className={`lum-glass border-t border-border/50 lg:hidden ${open ? "block" : "hidden"}`}
