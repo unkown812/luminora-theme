@@ -25,11 +25,13 @@ export const Route = createFileRoute("/about")({
             "Why Luminora pairs Light and Dark around one shared syntax language — and the readability principles behind it.",
         },
         { property: "og:url", content: url },
+        { property: "og:image", content: `${siteConfig.siteUrl}/og-image.png` },
         { name: "twitter:title", content: "About Luminora — Consistent VS Code Theme Pair" },
         {
           name: "twitter:description",
           content: "The design philosophy behind Luminora's calm, readable Light/Dark theme pair.",
         },
+        { name: "twitter:image", content: `${siteConfig.siteUrl}/og-image.png` },
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -43,7 +45,7 @@ function AboutPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            level={1}
+            as="h1"
             title="A calmer canvas for your code"
             description="Luminora is a thoughtfully crafted Visual Studio Code theme pair designed for developers who care about readability, visual harmony, and long-session comfort."
           />

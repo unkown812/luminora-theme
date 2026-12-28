@@ -6,7 +6,7 @@
 <h1 align="center">Luminora</h1>
 
 <p align="center">
-  <strong>A calm, readable Visual Studio Code theme pair â€” presented through a polished TanStack Start product website.</strong>
+  <strong>A calm, readable Visual Studio Code theme pair — presented through a polished TanStack Start product website.</strong>
 </p>
 
 <p align="center">
@@ -41,20 +41,20 @@
 
 <h2 align="center">Overview</h2>
 
-Luminora is a product website for a **Visual Studio Code theme pair** built around readability, accessibility-minded contrast, and a consistent syntax color language across **Light** and **Dark** modes. This repository contains the marketing/site experience â€” not just a static landing page, but a routed TanStack Start application with shared layout, theme support, responsive UI, and production-ready build tooling.
+Luminora is a product website for a **Visual Studio Code theme pair** built around readability, accessibility-minded contrast, and a consistent syntax color language across **Light** and **Dark** modes. This repository contains the marketing/site experience — not just a static landing page, but a routed TanStack Start application with shared layout, theme support, responsive UI, and production-ready build tooling.
 
 <table>
   <tr>
     <td align="center" width="33%">
-      <h3>ðŸŽ¨ Design-Driven</h3>
+      <h3>🎨 Design-Driven</h3>
       <p>Pastel Luminora palette, deliberate typography, and consistent visual language across pages.</p>
     </td>
     <td align="center" width="33%">
-      <h3>âš¡ Modern Stack</h3>
+      <h3>⚡ Modern Stack</h3>
       <p>TanStack Start, React 19, Vite 8, Nitro, TypeScript, and Tailwind CSS v4.</p>
     </td>
     <td align="center" width="33%">
-      <h3>âœ… Audited</h3>
+      <h3>✅ Audited</h3>
       <p>Includes a codebase audit report with fixes, validation results, and remaining deployment notes.</p>
     </td>
   </tr>
@@ -69,10 +69,10 @@ Luminora is a product website for a **Visual Studio Code theme pair** built arou
     <td width="50%" valign="top">
       <h3>Product Experience</h3>
       <ul>
-        <li><strong>Multi-page marketing site</strong> â€” Home, Features, Gallery, Themes, Pricing/Get Started, About, FAQ, Contact.</li>
-        <li><strong>Light/Dark theme support</strong> â€” persisted preference with pre-hydration theme script.</li>
-        <li><strong>Honest content</strong> â€” no fabricated testimonials, download counts, or unsupported claims.</li>
-        <li><strong>Illustrated visual fallbacks</strong> â€” inline SVG illustrations where real screenshots are unavailable.</li>
+        <li><strong>Multi-page marketing site</strong> — Home, Features, Themes, Comparisons, Gallery, Guides, Use cases, Pricing/Get Started, About, FAQ, Contact.</li>
+        <li><strong>Light &amp; Dark VS Code theme pair</strong> — Luminora Light and Luminora Dark share one syntax color language (the website itself uses a fixed light editorial design).</li>
+        <li><strong>Honest content</strong> — no fabricated testimonials, download counts, or unsupported claims.</li>
+        <li><strong>Illustrated visual fallbacks</strong> — inline SVG illustrations where real screenshots are unavailable.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -80,8 +80,8 @@ Luminora is a product website for a **Visual Studio Code theme pair** built arou
       <ul>
         <li><strong>File-based routing</strong> with TanStack Router and per-route head metadata.</li>
         <li><strong>Typed configuration</strong> via <code>src/config/siteConfig.ts</code> and public <code>VITE_*</code> env support.</li>
-        <li><strong>Accessibility-minded UI</strong> â€” semantic structure, labels, keyboard/focus considerations, reduced-motion support.</li>
-        <li><strong>Validation</strong> â€” TypeScript, Vitest, ESLint, and production build checks.</li>
+        <li><strong>Accessibility-minded UI</strong> — semantic structure, labels, keyboard/focus considerations, reduced-motion support.</li>
+        <li><strong>Validation</strong> — TypeScript, Vitest, ESLint, and production build checks.</li>
       </ul>
     </td>
   </tr>
@@ -234,6 +234,9 @@ flowchart LR
     Home --> About["/about"]
     Home --> FAQ["/faq"]
     Home --> Contact["/contact"]
+    Home --> Comparisons["/comparisons"]
+    Home --> Guides["/guides"]
+    Home --> UseCases["/use-cases"]
 ```
 
 ---
@@ -242,26 +245,26 @@ flowchart LR
 
 ```text
 .
-â”œâ”€â”€ assets/                     # README/showcase assets
-â”‚   â”œâ”€â”€ banner/
-â”‚   â””â”€â”€ logo/
-â”œâ”€â”€ documents/
-â”‚   â””â”€â”€ CodebaseAudit.md        # Audit report and validation summary
-â”œâ”€â”€ public/                     # Static public files (favicon, icons, robots, sitemap)
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ components/
-â”‚   â”‚   â”œâ”€â”€ site/               # Shared site components/layout
-â”‚   â”‚   â””â”€â”€ ui/                 # shadcn/ui primitives
-â”‚   â”œâ”€â”€ config/
-â”‚   â”‚   â””â”€â”€ siteConfig.ts       # Central public config + env fallbacks
-â”‚   â”œâ”€â”€ lib/                    # Utilities/error handling
-â”‚   â”œâ”€â”€ routes/                 # File-based TanStack routes
-â”‚   â”œâ”€â”€ styles.css              # Tailwind v4 + design tokens
-â”‚   â”œâ”€â”€ router.tsx
-â”‚   â”œâ”€â”€ server.ts
-â”‚   â””â”€â”€ start.ts
-â”œâ”€â”€ README.md
-â””â”€â”€ package.json
+├── assets/                     # README/showcase assets
+│   ├── banner/
+│   └── logo/
+├── documents/
+│   └── CodebaseAudit.md        # Audit report and validation summary
+├── public/                     # Static public files (favicon, icons, robots, sitemap)
+├── src/
+│   ├── components/
+│   │   ├── site/               # Shared site components/layout
+│   │   └── ui/                 # shadcn/ui primitives
+│   ├── config/
+│   │   └── siteConfig.ts       # Central public config + env fallbacks
+│   ├── lib/                    # Utilities/error handling
+│   ├── routes/                 # File-based TanStack routes
+│   ├── styles.css              # Tailwind v4 + design tokens
+│   ├── router.tsx
+│   ├── server.ts
+│   └── start.ts
+├── README.md
+└── package.json
 ```
 
 ---
@@ -354,34 +357,32 @@ It documents:
 
 Recent validation snapshot (from the audit):
 
-| Check                             | Status                                                         |
-| --------------------------------- | -------------------------------------------------------------- |
-| TypeScript (`npx tsc --noEmit`)   | PASS                                                           |
-| Tests (`npm run test`)            | PASS (1 file / 1 test)                                         |
-| Build (`npm run build`)           | PASS                                                           |
-| ESLint (modified files)           | PASS                                                           |
-| Repo-wide ESLint (`npm run lint`) | Pre-existing CRLF/Prettier formatting noise on untouched files |
+| Check                           | Status                                                            |
+| ------------------------------- | ----------------------------------------------------------------- |
+| TypeScript (`npx tsc --noEmit`) | PASS                                                              |
+| Tests (`npm run test`)          | PASS (2 files / 16 tests)                                         |
+| Build (`npm run build`)         | PASS                                                              |
+| ESLint (`npm run lint`)         | PASS — 0 errors (6 pre-existing react-refresh warnings in shadcn) |
 
 ---
 
 <h2 align="center">Deployment Notes</h2>
 
-- Build output is generated in `.output/` (TanStack Start + Nitro).
-- Before deployment, replace placeholder domain values in `public/robots.txt` and `public/sitemap.xml`.
+- Build output: `.output/` with the default preset; on Netlify (`NITRO_PRESET=netlify` in `netlify.toml`) static assets go to `dist/` and the server function to `.netlify/functions-internal/`.
+- Keep `VITE_SITE_URL`, `public/robots.txt`, and `public/sitemap.xml` on the deployed domain (`https://luminora-theme.netlify.app`).
 - Configure real contact/newsletter endpoints before relying on form submissions.
-- Verify Lovable-managed `/__l5e` asset URLs resolve in the target environment, or replace with deployed static assets.
 - This project is Lovable-connected; follow `AGENTS.md` for platform-managed constraints.
 
 ---
 
 <h2 align="center">Documentation</h2>
 
-- [AGENTS.md](./AGENTS.md) â€” Repository/agent instructions and Lovable constraints
-- [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) â€” Design system notes
-- [TECHNICAL_ARCHITECTURE.md](./TECHNICAL_ARCHITECTURE.md) â€” Architecture summary
-- [DEPLOYMENT.md](./DEPLOYMENT.md) â€” Deployment checklist
-- [PROJECT_DESCRIPTION.md](./PROJECT_DESCRIPTION.md) â€” Product overview
-- [documents/CodebaseAudit.md](./documents/CodebaseAudit.md) â€” Audit report
+- [AGENTS.md](./AGENTS.md) — Repository/agent instructions and Lovable constraints
+- [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) — Design system notes
+- [TECHNICAL_ARCHITECTURE.md](./TECHNICAL_ARCHITECTURE.md) — Architecture summary
+- [DEPLOYMENT.md](./DEPLOYMENT.md) — Deployment checklist
+- [PROJECT_DESCRIPTION.md](./PROJECT_DESCRIPTION.md) — Product overview
+- [documents/CodebaseAudit.md](./documents/CodebaseAudit.md) — Audit report
 
 ---
 
@@ -396,4 +397,3 @@ Recent validation snapshot (from the audit):
 <p align="center">
   <sub>Built for a calmer coding experience. README visuals use real repository assets, Mermaid diagrams, and verified badge URLs; no fake metrics were added.</sub>
 </p>
-

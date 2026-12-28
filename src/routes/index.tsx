@@ -1,9 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Eye, MoonStar, Palette, Sparkles } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowRight, ArrowUpRight, Moon, Sun } from "lucide-react";
+import { useState } from "react";
 import { Reveal } from "@/components/site/reveal";
-import { SectionHeading } from "@/components/site/section-heading";
-import { StatCounter } from "@/components/site/stat-counter";
 import { siteConfig } from "@/config/siteConfig";
 
 export const Route = createFileRoute("/")({
@@ -34,19 +32,30 @@ export const Route = createFileRoute("/")({
     };
     return {
       meta: [
-        { title: "Luminora | Beautiful Light & Dark VS Code Themes" },
+        { title: "Luminora — Calm, Readable Light & Dark VS Code Themes" },
         {
           name: "description",
           content:
-            "Discover Luminora, a carefully crafted Visual Studio Code theme with consistent Light and Dark modes, thoughtful syntax highlighting, and a calm visual experience.",
+            "Discover Luminora, a carefully crafted Visual Studio Code theme pair with consistent Light and Dark modes, thoughtful syntax highlighting, and a calm visual experience.",
         },
-        { property: "og:title", content: "Luminora | Beautiful Light & Dark VS Code Themes" },
+        { property: "og:title", content: "Luminora — Calm, Readable Light & Dark VS Code Themes" },
         {
           property: "og:description",
           content:
             "A calm, accessible VS Code theme pair with a consistent syntax color language across Light and Dark modes.",
         },
         { property: "og:url", content: siteConfig.siteUrl },
+        { property: "og:image", content: `${siteConfig.siteUrl}/og-image.png` },
+        {
+          name: "twitter:title",
+          content: "Luminora — Calm, Readable Light & Dark VS Code Themes",
+        },
+        {
+          name: "twitter:description",
+          content:
+            "A calm, accessible VS Code theme pair with a consistent syntax color language across Light and Dark modes.",
+        },
+        { name: "twitter:image", content: `${siteConfig.siteUrl}/og-image.png` },
       ],
       links: [{ rel: "canonical", href: siteConfig.siteUrl }],
       scripts: [{ type: "application/ld+json", children: JSON.stringify(softwareSchema) }],
@@ -55,394 +64,541 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const PRINCIPLES = [
-  {
-    icon: Eye,
-    title: "Readability first",
-    text: "Syntax roles are tuned for fast scanning, so structure is clear without visual noise.",
-  },
-  {
-    icon: Palette,
-    title: "Consistent color language",
-    text: "Light and Dark share the same syntax mapping, so switching modes never means relearning your editor.",
-  },
-  {
-    icon: MoonStar,
-    title: "Calm by design",
-    text: "Pastel-inspired colors and balanced contrast create a comfortable workspace for long sessions.",
-  },
-  {
-    icon: Sparkles,
-    title: "Accessibility minded",
-    text: "Color choices prioritize clarity and contrast, with an accessibility-first design philosophy.",
-  },
-];
+function EditorShowcase() {
+  const [mode, setMode] = useState<"light" | "dark">("light");
+  const isDark = mode === "dark";
 
-function MoodIllustration({ tall, variant }: { tall: boolean; variant: number }) {
-  const h = tall ? 360 : 240;
-  const dark = variant % 2 === 0;
-  const bg = dark ? "oklch(0.27 0.03 255)" : "oklch(0.995 0.006 20)";
-  const text = dark ? "oklch(0.96 0.015 20 / 32%)" : "oklch(0.5 0.035 255 / 28%)";
   return (
-    <svg
-      viewBox={`0 0 400 ${h}`}
-      className="h-full w-full"
-      role="img"
-      aria-label="Illustrated Luminora workspace mood"
-      preserveAspectRatio="xMidYMid slice"
-    >
-      <defs>
-        <linearGradient id={`home-mood-${variant}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor={dark ? "oklch(0.28 0.04 255)" : "oklch(0.955 0.025 18)"} />
-          <stop offset="100%" stopColor={dark ? "oklch(0.32 0.035 258)" : "oklch(0.93 0.03 215)"} />
-        </linearGradient>
-      </defs>
-      <rect width="400" height={h} fill={`url(#home-mood-${variant})`} />
-      <rect
-        x="24"
-        y="24"
-        width="352"
-        height={h - 48}
-        rx="16"
-        fill={bg}
-        stroke={dark ? "oklch(1 0 0 / 12%)" : "oklch(0.89 0.03 215 / 60%)"}
-      />
-      <rect
-        x="24"
-        y="24"
-        width="352"
-        height="34"
-        rx="16"
-        fill={dark ? "oklch(0.32 0.035 255)" : "oklch(0.93 0.03 215)"}
-        opacity="0.6"
-      />
-      <circle cx="46" cy="41" r="4.5" fill="oklch(0.63 0.055 258)" opacity="0.75" />
-      <circle cx="62" cy="41" r="4.5" fill="oklch(0.81 0.045 215)" opacity="0.75" />
-      <circle cx="78" cy="41" r="4.5" fill="oklch(0.88 0.045 18)" opacity="0.75" />
-      <rect
-        x="44"
-        y="78"
-        width="110"
-        height="8"
-        rx="4"
-        fill="oklch(0.63 0.055 258)"
-        opacity="0.65"
-      />
-      <rect x="44" y="100" width="270" height="6" rx="3" fill={text} />
-      <rect x="44" y="118" width="220" height="6" rx="3" fill={text} />
-      <rect
-        x="44"
-        y="144"
-        width="86"
-        height="8"
-        rx="4"
-        fill="oklch(0.81 0.045 215)"
-        opacity="0.75"
-      />
-      <rect x="140" y="145" width="180" height="6" rx="3" fill={text} />
-      {tall && (
-        <>
-          <rect x="44" y="172" width="200" height="6" rx="3" fill={text} />
-          <rect x="44" y="190" width="160" height="6" rx="3" fill={text} />
-          <rect
-            x="44"
-            y="216"
-            width="120"
-            height="8"
-            rx="4"
-            fill="oklch(0.88 0.045 18)"
-            opacity="0.65"
-          />
-          <rect x="44" y="238" width="240" height="6" rx="3" fill={text} />
-        </>
-      )}
-    </svg>
+    <div className="mx-auto mt-14 max-w-[1040px]">
+      <div
+        className={`overflow-hidden rounded-[20px] border transition-colors duration-300 ${
+          isDark
+            ? "border-white/10 bg-[#181c28] text-[#eef1f8] shadow-[0_24px_60px_rgba(20,29,51,0.28)]"
+            : "border-hairline bg-surface text-ink shadow-[0_24px_60px_rgba(0,0,0,0.06)]"
+        }`}
+      >
+        {/* Window Titlebar */}
+        <div
+          className={`flex items-center justify-between border-b px-5 py-3.5 ${
+            isDark ? "border-white/10 bg-[#141824]" : "border-hairline bg-canvas-soft"
+          }`}
+        >
+          <div className="flex items-center gap-2">
+            <span className="h-3 w-3 rounded-full bg-[#fc7a9b]/80" />
+            <span className="h-3 w-3 rounded-full bg-[#f7bd2f]/80" />
+            <span className="h-3 w-3 rounded-full bg-[#9ecad6]" />
+            <span
+              className={`ml-3 text-[13px] font-medium ${
+                isDark ? "text-white/60" : "text-ink-muted"
+              }`}
+            >
+              theme-preview.tsx — Luminora {isDark ? "Dark" : "Light"}
+            </span>
+          </div>
+
+          {/* Interactive Light / Dark Switcher */}
+          <div
+            className={`inline-flex items-center rounded-full p-1 ${
+              isDark ? "bg-white/10" : "bg-canvas"
+            }`}
+            role="group"
+            aria-label="Preview theme mode"
+          >
+            <button
+              type="button"
+              aria-pressed={!isDark}
+              onClick={() => setMode("light")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-medium transition ${
+                !isDark ? "bg-ink text-white shadow-sm" : "text-white/70 hover:text-white"
+              }`}
+            >
+              <Sun size={13} aria-hidden="true" />
+              Light
+            </button>
+            <button
+              type="button"
+              aria-pressed={isDark}
+              onClick={() => setMode("dark")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-medium transition ${
+                isDark ? "bg-white text-ink shadow-sm" : "text-ink-muted hover:text-ink"
+              }`}
+            >
+              <Moon size={13} aria-hidden="true" />
+              Dark
+            </button>
+          </div>
+        </div>
+
+        {/* Editor Body */}
+        <div className="grid md:grid-cols-[210px_1fr]">
+          {/* Sidebar */}
+          <aside
+            className={`hidden border-r p-4 text-[13px] md:block ${
+              isDark
+                ? "border-white/10 bg-[#151926] text-white/60"
+                : "border-hairline bg-canvas-soft/70 text-ink-muted"
+            }`}
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] opacity-70">
+              Explorer
+            </p>
+            <ul className="mt-3 space-y-1.5 font-mono text-[12px]">
+              <li className={isDark ? "text-white/90" : "text-ink font-medium"}>src/</li>
+              <li
+                className={`rounded-md px-2 py-1 ${
+                  isDark ? "bg-white/10 text-[#9ecad6]" : "bg-[#dceefe]/60 text-ink font-medium"
+                }`}
+              >
+                theme-preview.tsx
+              </li>
+              <li className="px-2 py-0.5 opacity-75">tokens.json</li>
+              <li className="px-2 py-0.5 opacity-75">palette.css</li>
+              <li className="px-2 py-0.5 opacity-75">README.md</li>
+            </ul>
+          </aside>
+
+          {/* Code Canvas */}
+          <div className="overflow-x-auto p-6 font-mono text-[13.5px] leading-[1.75] sm:p-8">
+            <pre className="m-0">
+              <code>
+                <span className={isDark ? "text-[#9ecad6]" : "text-[#587498]"}>import</span>{" "}
+                <span className={isDark ? "text-[#eef1f8]" : "text-[#212123]"}>
+                  {"{ createTheme }"}
+                </span>{" "}
+                <span className={isDark ? "text-[#9ecad6]" : "text-[#587498]"}>from</span>{" "}
+                <span className={isDark ? "text-[#f5cbcb]" : "text-[#b05b6d]"}>
+                  &quot;@luminora/core&quot;
+                </span>
+                ;{"\n\n"}
+                <span className={isDark ? "text-white/40" : "text-ink-muted/60"}>
+                  {"// Consistent syntax roles across Light and Dark modes"}
+                </span>
+                {"\n"}
+                <span className={isDark ? "text-[#9ecad6]" : "text-[#587498]"}>
+                  export const
+                </span>{" "}
+                <span className={isDark ? "text-[#b47eee]" : "text-[#748dae]"}>luminora</span> ={" "}
+                <span className={isDark ? "text-[#9ecad6]" : "text-[#587498]"}>createTheme</span>(
+                {"{\n"}
+                {"  "}
+                <span className={isDark ? "text-[#eef1f8]" : "text-[#212123]"}>variant</span>:{" "}
+                <span className={isDark ? "text-[#f5cbcb]" : "text-[#b05b6d]"}>
+                  &quot;{mode}&quot;
+                </span>
+                ,{"\n"}
+                {"  "}
+                <span className={isDark ? "text-[#eef1f8]" : "text-[#212123]"}>
+                  readability
+                </span>:{" "}
+                <span className={isDark ? "text-[#f5cbcb]" : "text-[#b05b6d]"}>
+                  &quot;accessibility-minded&quot;
+                </span>
+                ,{"\n"}
+                {"  "}
+                <span className={isDark ? "text-[#eef1f8]" : "text-[#212123]"}>tokens</span>:{" "}
+                {"{\n"}
+                {"    "}
+                <span className={isDark ? "text-[#eef1f8]" : "text-[#212123]"}>keyword</span>:{" "}
+                <span className={isDark ? "text-[#9ecad6]" : "text-[#587498]"}>
+                  &quot;#748DAE&quot;
+                </span>
+                ,{"\n"}
+                {"    "}
+                <span className={isDark ? "text-[#eef1f8]" : "text-[#212123]"}>string</span>:{" "}
+                <span className={isDark ? "text-[#f5cbcb]" : "text-[#b05b6d]"}>
+                  &quot;#F5CBCB&quot;
+                </span>
+                ,{"\n"}
+                {"    "}
+                <span className={isDark ? "text-[#eef1f8]" : "text-[#212123]"}>accent</span>:{" "}
+                <span className={isDark ? "text-[#b47eee]" : "text-[#748dae]"}>
+                  &quot;#9ECAD6&quot;
+                </span>
+                ,{"\n"}
+                {"  }\n});"}
+              </code>
+            </pre>
+          </div>
+        </div>
+
+        {/* Status Bar */}
+        <div
+          className={`flex items-center justify-between border-t px-5 py-2 text-[12px] ${
+            isDark
+              ? "border-white/10 bg-[#141824] text-white/55"
+              : "border-hairline bg-canvas-soft text-ink-muted"
+          }`}
+        >
+          <span>Luminora {isDark ? "Dark" : "Light"} · UTF-8 · TypeScript React</span>
+          <span>VS Code Color Theme</span>
+        </div>
+      </div>
+    </div>
   );
 }
 
-const MASONRY_PREVIEW = [
-  { tall: true, variant: 1 },
-  { tall: false, variant: 2 },
-  { tall: true, variant: 3 },
-  { tall: false, variant: 4 },
-  { tall: true, variant: 5 },
-  { tall: false, variant: 6 },
-];
-
 function HomePage() {
-  const [scrollY, setScrollY] = useState(0);
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    const onScroll = () => setScrollY(window.scrollY);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
     <>
-      {/* HERO: supplied brand visual as the central anchor, with ambient pastel layers */}
-      <section
-        className="relative overflow-hidden pb-16 pt-10 sm:pb-24 sm:pt-16 lg:pb-28"
-        aria-label="Hero"
-      >
-        <div className="absolute inset-0 lum-gradient-soft" aria-hidden="true" />
+      {/* HERO: Soft grey canvas with subtle sunlit radial wash, Newsreader 76px display, single halo CTA */}
+      <section className="relative overflow-hidden bg-canvas pb-20 pt-14 sm:pb-28 sm:pt-20">
         <div
-          className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-lum-blue/25 blur-3xl"
-          style={{ transform: `translateY(${scrollY * 0.12}px)` }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-[560px]"
+          style={{
+            background:
+              "radial-gradient(52% 60% at 50% 18%, rgba(255, 217, 140, 0.42) 0%, rgba(252, 122, 155, 0.14) 48%, rgba(245, 245, 245, 0) 80%)",
+          }}
           aria-hidden="true"
         />
-        <div
-          className="absolute -right-16 top-10 h-80 w-80 rounded-full bg-lum-blush/35 blur-3xl"
-          style={{ transform: `translateY(${scrollY * -0.08}px)` }}
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:px-8">
-          <div className="text-center lg:text-left">
+
+        <div className="relative mx-auto max-w-[1200px] px-6 sm:px-8">
+          <div className="mx-auto max-w-[820px] text-center">
             <Reveal>
-              <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-                Make every line feel
-                <span className="block text-lum-indigo dark:text-lum-blue">a little lighter.</span>
+              <h1 className="font-display text-[44px] font-medium leading-[1.02] tracking-[-1.5px] text-ink sm:text-[64px] lg:text-[76px] lg:leading-[76px]">
+                Code in calm,
+                <br />
+                readable light.
               </h1>
             </Reveal>
-            <Reveal delay={160}>
-              <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl lg:mx-0">
-                Meet Luminora, a thoughtfully crafted VS Code theme designed for readability, visual
-                harmony, and a calmer coding experience.
+
+            <Reveal delay={100}>
+              <p className="mx-auto mt-6 max-w-[640px] text-[18px] leading-[28px] text-ink-muted sm:text-[24px] sm:leading-[32px]">
+                Luminora is a carefully crafted Visual Studio Code theme pair — consistent syntax
+                colors across Light and Dark modes.
               </p>
             </Reveal>
-            <Reveal
-              delay={240}
-              className="mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start"
-            >
+
+            <Reveal delay={180} className="mt-9 flex flex-wrap items-center justify-center gap-5">
+              <span className="sketch-halo">
+                <Link
+                  to="/pricing"
+                  className="sketch-pill inline-flex h-[47px] items-center gap-2 rounded-[24px] px-6 text-[16px] font-semibold"
+                >
+                  Get started for free
+                </Link>
+              </span>
               <Link
                 to="/themes"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-lum-indigo/20 transition hover:-translate-y-0.5 hover:shadow-xl"
+                className="inline-flex items-center gap-1.5 text-[16px] font-medium text-ink underline decoration-black/20 underline-offset-4 transition hover:decoration-black/60"
               >
-                Explore Themes <ArrowRight size={16} />
+                Explore Light &amp; Dark <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/70 px-7 py-3.5 text-sm font-semibold text-foreground backdrop-blur-sm transition hover:bg-accent"
-              >
-                Discover Luminora
-              </Link>
-            </Reveal>
-            <Reveal
-              delay={320}
-              className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground lg:justify-start"
-            >
-              {[
-                "Accessible contrast",
-                "Light & Dark harmony",
-                "No eye strain claims, just care",
-              ].map((item) => (
-                <span key={item} className="inline-flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-lum-indigo dark:text-lum-blue" /> {item}
-                </span>
-              ))}
             </Reveal>
           </div>
 
-          <Reveal delay={120} className="relative">
-            <div
-              className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-lum-blue/25 via-lum-rose/30 to-lum-blush/25 blur-2xl"
-              aria-hidden="true"
-            />
-            <div className="relative overflow-hidden rounded-[2rem] border border-border/60 bg-card/60 p-3 shadow-2xl shadow-lum-indigo/10 backdrop-blur-sm">
-              <img
-                src={siteConfig.heroImage.src}
-                alt={siteConfig.heroImage.alt}
-                className="h-auto w-full rounded-[1.5rem] object-contain"
-                width={1200}
-                height={630}
-                loading="eager"
-                fetchPriority="high"
-              />
-            </div>
+          {/* Promo Strip */}
+          <Reveal delay={240}>
+            <Link
+              to="/themes"
+              className="mx-auto mt-12 flex max-w-[792px] items-center justify-between gap-4 rounded-[20px] bg-surface px-7 py-4 shadow-[0_2px_10px_rgba(0,0,0,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)]"
+            >
+              <div className="flex items-center gap-4">
+                <img
+                  src="/icon.png"
+                  alt=""
+                  aria-hidden="true"
+                  width={36}
+                  height={36}
+                  className="h-9 w-9 rounded-xl"
+                />
+                <p className="text-[16px] font-semibold leading-6 text-ink sm:text-[17px]">
+                  Two moods, one syntax language:{" "}
+                  <span className="font-normal text-ink-muted">
+                    Switch between Light and Dark without relearning your editor.
+                  </span>
+                </p>
+              </div>
+              <ArrowRight size={18} className="shrink-0 text-ink-muted" aria-hidden="true" />
+            </Link>
+          </Reveal>
+
+          {/* Authentic Interactive VS Code Preview */}
+          <Reveal delay={280}>
+            <EditorShowcase />
           </Reveal>
         </div>
       </section>
 
-      {/* Honest product metrics/principles - no fabricated user stats */}
-      <section
-        className="border-y border-border/50 bg-card/40 py-16 sm:py-20"
-        aria-label="Product principles"
-      >
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
-          {[
-            { value: 2, suffix: "", label: "Harmonized themes" },
-            { value: 1, suffix: "", label: "Shared syntax language" },
-            { value: 0, prefix: "$", suffix: "", label: "To get started" },
-          ].map((stat) => (
-            <Reveal key={stat.label}>
-              <StatCounter {...stat} />
+      {/* CHAPTER 1: DESIGN (Peach Capsule) */}
+      <section className="bg-canvas py-20 sm:py-24">
+        <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
+          <Reveal>
+            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+              <div className="max-w-[620px]">
+                <span
+                  className="inline-flex h-[29px] items-center rounded-full px-3 text-[12px] font-semibold uppercase tracking-[0.06em] text-black/65"
+                  style={{
+                    background: "linear-gradient(90deg, #f7e5c6 0%, #f5d3b3 100%)",
+                  }}
+                >
+                  Design
+                </span>
+                <h2 className="mt-4 font-display text-[40px] font-medium leading-[1.04] tracking-[-1.2px] text-ink sm:text-[56px] sm:leading-[58px]">
+                  Every color has a job.
+                </h2>
+                <p className="mt-4 text-[18px] leading-[28px] text-ink-muted sm:text-[20px]">
+                  Syntax roles are tuned for fast scanning, so structure stands out and visual noise
+                  fades into the background.
+                </p>
+              </div>
+              <Link
+                to="/features"
+                className="sketch-pill inline-flex h-[47px] shrink-0 items-center gap-2 self-start rounded-[24px] px-6 text-[16px] font-semibold md:self-end"
+              >
+                Explore features
+              </Link>
+            </div>
+          </Reveal>
+
+          {/* Bento Row 1 */}
+          <div className="mt-10 grid gap-6 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <article className="sketch-bento flex h-full flex-col justify-between overflow-hidden px-8 pt-8">
+                <div>
+                  <h3 className="text-[22px] font-semibold leading-6 text-ink">
+                    Readability first
+                  </h3>
+                  <p className="mt-2 max-w-md text-[16px] leading-6 text-ink-muted">
+                    Calm pastel accents highlight keywords, strings, and types without harsh neon
+                    glare.
+                  </p>
+                </div>
+                <div className="mt-8 overflow-hidden rounded-t-[16px] border border-b-0 border-hairline bg-canvas-soft p-6 font-mono text-[13px] leading-7">
+                  <div className="text-[#587498]">
+                    function <span className="text-ink font-semibold">renderToken</span>(role:
+                    SyntaxRole) {"{"}
+                  </div>
+                  <div className="pl-5 text-ink-muted">
+                    return <span className="text-[#b05b6d]">&quot;balanced-contrast&quot;</span>;
+                  </div>
+                  <div className="text-[#587498]">{"}"}</div>
+                </div>
+              </article>
             </Reveal>
-          ))}
+
+            <Reveal delay={80} className="lg:col-span-5">
+              <article className="sketch-bento-dark relative flex h-full min-h-[290px] flex-col justify-between overflow-hidden px-8 pt-8">
+                <div>
+                  <h3 className="text-[22px] font-semibold leading-6 text-white">
+                    Quiet editor chrome
+                  </h3>
+                  <p className="mt-2 text-[16px] leading-6 text-white/70">
+                    Sidebars, tabs, and panels share one visual system so nothing competes with your
+                    code.
+                  </p>
+                </div>
+                <div className="mt-8 flex items-end justify-between pb-6">
+                  <div className="flex gap-2">
+                    <span className="h-8 w-8 rounded-lg bg-[#9ecad6]" title="#9ECAD6" />
+                    <span className="h-8 w-8 rounded-lg bg-[#748dae]" title="#748DAE" />
+                    <span className="h-8 w-8 rounded-lg bg-[#f5cbcb]" title="#F5CBCB" />
+                    <span className="h-8 w-8 rounded-lg bg-[#ffeaea]" title="#FFEAEA" />
+                  </div>
+                  <Link
+                    to="/themes"
+                    aria-label="Inspect theme colors"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition hover:scale-105"
+                  >
+                    <ArrowUpRight size={18} />
+                  </Link>
+                </div>
+              </article>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="Designed to feel good, hour after hour"
-            description="Every color choice has a job: guide your eyes, reduce fatigue, and keep syntax meaningful whether you're debugging at noon or shipping at midnight."
-          />
-          <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            {PRINCIPLES.map((f, i) => (
-              <Reveal key={f.title} delay={i * 90}>
-                <article className="group h-full rounded-[1.75rem] border border-border/60 bg-card/70 p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                  <f.icon
-                    size={24}
-                    strokeWidth={1.75}
-                    className="text-lum-indigo dark:text-lum-blue"
-                    aria-hidden="true"
-                  />
-                  <h3 className="mt-5 font-display text-xl font-semibold text-foreground">
-                    {f.title}
+      {/* CHAPTER 2: SYNTAX (Mint Capsule) */}
+      <section className="bg-canvas py-20 sm:py-24">
+        <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
+          <Reveal>
+            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+              <div className="max-w-[620px]">
+                <span
+                  className="inline-flex h-[29px] items-center rounded-full px-3 text-[12px] font-semibold uppercase tracking-[0.06em] text-black/65"
+                  style={{
+                    background: "linear-gradient(90deg, #b9e8de 0%, #9cdbd0 100%)",
+                  }}
+                >
+                  Syntax
+                </span>
+                <h2 className="mt-4 font-display text-[40px] font-medium leading-[1.04] tracking-[-1.2px] text-ink sm:text-[56px] sm:leading-[58px]">
+                  Two moods, one language.
+                </h2>
+                <p className="mt-4 text-[18px] leading-[28px] text-ink-muted sm:text-[20px]">
+                  Luminora Light and Luminora Dark share the exact same semantic token mapping —
+                  switch with the time of day without breaking flow.
+                </p>
+              </div>
+              <Link
+                to="/comparisons"
+                className="sketch-pill inline-flex h-[47px] shrink-0 items-center gap-2 self-start rounded-[24px] px-6 text-[16px] font-semibold md:self-end"
+              >
+                Compare modes
+              </Link>
+            </div>
+          </Reveal>
+
+          {/* Bento Row 2 */}
+          <div className="mt-10 grid gap-6 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <article className="sketch-bento-midnight flex h-full min-h-[300px] flex-col justify-end overflow-hidden px-8 pb-8 pt-10">
+                <div className="mb-auto rounded-xl border border-white/10 bg-white/5 p-4 font-mono text-[12.5px] leading-6 text-white/80">
+                  <span className="text-[#9ecad6]">const</span> mode ={" "}
+                  <span className="text-[#f5cbcb]">&quot;Luminora Dark&quot;</span>;
+                </div>
+                <div className="mt-8">
+                  <h3 className="text-[22px] font-semibold leading-6 text-white">
+                    Luminous night mode
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
+                  <p className="mt-2 text-[16px] leading-6 text-white/75">
+                    Deep indigo-slate surfaces that keep syntax crisp in dim rooms.
+                  </p>
+                </div>
+              </article>
+            </Reveal>
+
+            <Reveal delay={80} className="lg:col-span-7">
+              <article className="sketch-bento flex h-full flex-col justify-between overflow-hidden px-8 pt-8">
+                <div>
+                  <h3 className="text-[22px] font-semibold leading-6 text-ink">
+                    Muscle memory intact
+                  </h3>
+                  <p className="mt-2 max-w-lg text-[16px] leading-6 text-ink-muted">
+                    Keywords, strings, functions, and comments keep their visual hierarchy whether
+                    you&apos;re in bright daylight or late-night focus.
+                  </p>
+                </div>
+                <div className="mt-8 grid grid-cols-2 gap-3 rounded-t-[16px] border border-b-0 border-hairline bg-canvas-soft p-5">
+                  <div className="rounded-xl bg-surface p-4 shadow-xs">
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+                      Daylight
+                    </p>
+                    <p className="mt-1 font-display text-[20px] font-medium text-ink">
+                      Luminora Light
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-[#141d33] p-4 text-white">
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-white/60">
+                      Nighttime
+                    </p>
+                    <p className="mt-1 font-display text-[20px] font-medium text-white">
+                      Luminora Dark
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* CHAPTER 3: ACCESSIBILITY (Sky Capsule) */}
+      <section className="bg-canvas py-20 sm:py-24">
+        <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
+          <Reveal>
+            <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+              <div className="max-w-[620px]">
+                <span
+                  className="inline-flex h-[29px] items-center rounded-full px-3 text-[12px] font-semibold uppercase tracking-[0.06em] text-black/65"
+                  style={{
+                    background: "linear-gradient(90deg, #dceefe 0%, #c4e1fc 100%)",
+                  }}
+                >
+                  Accessibility
+                </span>
+                <h2 className="mt-4 font-display text-[40px] font-medium leading-[1.04] tracking-[-1.2px] text-ink sm:text-[56px] sm:leading-[58px]">
+                  Designed for long sessions.
+                </h2>
+                <p className="mt-4 text-[18px] leading-[28px] text-ink-muted sm:text-[20px]">
+                  Free to install, zero setup rituals, and thoughtfully balanced contrast for
+                  comfortable reading hour after hour.
+                </p>
+              </div>
+              <Link
+                to="/guides"
+                className="sketch-pill inline-flex h-[47px] shrink-0 items-center gap-2 self-start rounded-[24px] px-6 text-[16px] font-semibold md:self-end"
+              >
+                Read the guide
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                title: "Accessible contrast",
+                text: "Token colors are chosen to keep text legible and distinct without harsh saturation.",
+              },
+              {
+                title: "Lightweight install",
+                text: "Install directly from the Visual Studio Code Marketplace in seconds — no extra plugins required.",
+              },
+              {
+                title: "Honest by design",
+                text: "Built around clarity and calm craft, with zero gimmicks or visual clutter.",
+              },
+            ].map((card, idx) => (
+              <Reveal key={card.title} delay={idx * 70}>
+                <article className="sketch-bento h-full p-8">
+                  <h3 className="text-[22px] font-semibold leading-6 text-ink">{card.title}</h3>
+                  <p className="mt-3 text-[16px] leading-6 text-ink-muted">{card.text}</p>
                 </article>
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-12 text-center">
-            <p className="text-sm leading-relaxed text-muted-foreground">
+        </div>
+      </section>
+
+      {/* CLOSING CTA: Rounded app tile + Newsreader 56px + Sunset Halo */}
+      <section className="bg-canvas pb-28 pt-16 text-center">
+        <div className="mx-auto max-w-[720px] px-6 sm:px-8">
+          <Reveal>
+            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-[22px] bg-surface p-3 shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+              <img
+                src="/icon.png"
+                alt="Luminora icon"
+                width={56}
+                height={56}
+                className="h-14 w-14 rounded-xl"
+              />
+            </div>
+            <h2 className="mt-8 font-display text-[40px] font-medium leading-[1.05] tracking-[-1.2px] text-ink sm:text-[56px] sm:leading-[56px]">
+              Your editor deserves a little Luminora.
+            </h2>
+            <p className="mt-5 text-[18px] leading-[28px] text-ink-muted sm:text-[20px]">
+              Install Luminora for free on Visual Studio Code and bring calm consistency to every
+              file you open.
+            </p>
+            <div className="mt-9 flex justify-center">
+              <span className="sketch-halo-sunset">
+                <Link
+                  to="/pricing"
+                  className="sketch-pill inline-flex h-[47px] items-center gap-2 rounded-[24px] px-7 text-[16px] font-semibold"
+                >
+                  Get started for free
+                </Link>
+              </span>
+            </div>
+            <p className="mt-8 text-[15px] leading-6 text-ink-muted">
               New to Luminora?{" "}
-              <Link
-                to="/comparisons"
-                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
-              >
+              <Link to="/comparisons" className="font-medium text-ink underline underline-offset-4">
                 Compare it with Catppuccin, Dracula, and more
               </Link>
               , read the{" "}
-              <Link
-                to="/guides"
-                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
-              >
+              <Link to="/guides" className="font-medium text-ink underline underline-offset-4">
                 readability and auto-switching guides
               </Link>
               , see{" "}
-              <Link
-                to="/use-cases"
-                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
-              >
+              <Link to="/use-cases" className="font-medium text-ink underline underline-offset-4">
                 where a theme pair fits
               </Link>
               , or start with the{" "}
-              <Link
-                to="/faq"
-                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
-              >
+              <Link to="/faq" className="font-medium text-ink underline underline-offset-4">
                 FAQ
               </Link>
               .
             </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="lum-gradient-soft py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="A workspace that feels like you"
-            description="Luminora isn't just syntax colors — it's the mood of your whole development flow. Here's a glimpse of the calm."
-          />
-          <div className="masonry mt-14">
-            {MASONRY_PREVIEW.map((item, i) => (
-              <Reveal key={item.variant} delay={i * 70} className="masonry-item">
-                <figure className="group overflow-hidden rounded-[1.5rem] border border-border/50 bg-card shadow-sm">
-                  <div style={{ height: item.tall ? 360 : 240 }}>
-                    <MoodIllustration tall={item.tall} variant={item.variant} />
-                  </div>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal className="mt-10 text-center">
-            <Link
-              to="/gallery"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5"
-            >
-              View full gallery <ArrowRight size={16} />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="A calmer canvas for your code"
-            description="Luminora is built around consistency, readability, and a gentle visual rhythm. It’s meant to support focus, not compete for it."
-          />
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
-            {[
-              {
-                title: "Thoughtful syntax highlighting",
-                text: "Color roles are chosen to communicate structure and meaning, helping you scan code with confidence.",
-              },
-              {
-                title: "Light and Dark harmony",
-                text: "Both modes preserve the same syntax color language, so your mental model stays intact when the environment changes.",
-              },
-              {
-                title: "Comfort for long sessions",
-                text: "The palette favors calm, balanced tones to make extended coding sessions feel more comfortable.",
-              },
-            ].map((item, i) => (
-              <Reveal key={item.title} delay={i * 90}>
-                <article className="h-full rounded-[1.75rem] border border-border/60 bg-card/70 p-8 shadow-sm">
-                  <h3 className="font-display text-2xl font-semibold text-foreground text-balance">
-                    {item.title}
-                  </h3>
-                  <p className="mt-4 leading-relaxed text-muted-foreground">{item.text}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="pb-20 sm:pb-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-lum-indigo to-lum-blue p-8 text-white sm:p-12 lg:p-16">
-              <div
-                className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10 blur-2xl"
-                aria-hidden="true"
-              />
-              <div
-                className="absolute -bottom-10 left-10 h-40 w-40 rounded-full bg-lum-blush/20 blur-2xl"
-                aria-hidden="true"
-              />
-              <div className="relative grid gap-8 lg:grid-cols-2 lg:items-center">
-                <div>
-                  <h2 className="font-display text-3xl font-semibold text-balance sm:text-4xl lg:text-5xl">
-                    Your editor deserves a little Luminora.
-                  </h2>
-                  <p className="mt-4 max-w-xl text-white/85">
-                    Install the theme, pick your mood, and keep the same beautiful syntax language
-                    all day long.
-                  </p>
-                </div>
-                <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-                  <Link
-                    to="/pricing"
-                    className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-lum-indigo transition hover:scale-[1.02]"
-                  >
-                    Get Started
-                  </Link>
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center justify-center rounded-full border border-white/40 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
-                  >
-                    Contact
-                  </Link>
-                </div>
-              </div>
-            </div>
           </Reveal>
         </div>
       </section>

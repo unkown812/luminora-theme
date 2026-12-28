@@ -1,162 +1,69 @@
-# Luminora — Production Marketing & Promotional Asset Kit
+# Luminora — Production Marketing Assets & Delivery Report
 
 ## 1. Project Overview
-
-**Product:** Luminora — Visual Studio Code Theme Pair (`Luminora Light` & `Luminora Dark`)  
-**Canonical Live Website:** [https://luminora-theme.netlify.app](https://luminora-theme.netlify.app)  
-**Core Value Proposition:** A carefully crafted Visual Studio Code theme pair designed for readability, accessibility-minded contrast, and a calm coding experience — preserving the exact same syntax color language across Light and Dark modes.
-
-All promotional assets in this directory were generated directly from the live Luminora web application and official brand assets (`assets/logo/project-logo.png`, `src/styles.css` design tokens, and verified live screenshots). No product capabilities, metrics, testimonials, or integrations were fabricated.
-
----
+- **Product:** Luminora (`ukown812.luminora-theme`)
+- **Category:** Visual Studio Code Theme Pair (Light & Dark)
+- **Value Proposition:** Calm, readability-first, accessibility-minded syntax highlighting that preserves the exact same semantic color language across Light and Dark modes.
+- **Canonical Website:** `https://luminora-theme.netlify.app`
+- **Marketplace Listing:** `https://marketplace.visualstudio.com/items?itemName=ukown812.luminora-theme`
 
 ## 2. Visual Direction Used
+The website and all promotional assets follow the quiet studio design language defined in `sketch/DESIGN.md`:
+- **Typography:** `Newsreader` (500 medium serif with tight negative tracking, open-source Reckless substitute) paired with `Inter` for UI copy, navigation, buttons, and capsules.
+- **Palette & Surfaces:** Soft grey (`#f5f5f5`), off-white (`#fafafa`), white (`#ffffff`), midnight (`#141d33`), and ink (`#212123` / `#5c5c5c`), accented by glossy `#151515` pill buttons, pastel gradient halos (`#fc7a9b → #b47eee` and `#f7bd2f → #f8a57e`), sunlit `#ffd98c` radial washes, and tinted chapter capsules.
+- **Authenticity:** Every screenshot and mockup embeds real captures of the redesigned Luminora web application and interactive Light/Dark editor preview. Zero fabricated metrics, testimonials, or unverified claims.
 
-- **Brand Palette:** Luminora pastel system — Soft Blue (`#9ECAD6`), Muted Indigo (`#748DAE`), Blush Pink (`#F5CBCB`), Light Rose (`#FFEAEA`), paired with high-contrast Light (`#1F2633` on `#FDF8F8`) and Dark (`#F7F4F4` on `#161A26`–`#1E2436`) editorial surfaces.
-- **Typography:** `Fraunces` (editorial display serif, matching the site's fallback for `TAN Mon Cheri`) and `Outfit` (clean geometric sans-serif for UI/body copy).
-- **Composition:** Editorial split layouts, generous whitespace, realistic macOS browser and smartphone frames, subtle layered shadows, and authentic Light/Dark code preview captures.
+## 3. Complete Asset Inventory
 
----
+### A. Real Application Screenshots (`marketing-assets/screenshots/`)
+- [x] `screenshots/desktop/home-light.png` (`1440×900`) — Redesigned Home hero & interactive editor showcase
+- [x] `screenshots/desktop/home-full.png` (`1440×fullPage`) — Full-page Home capture (hero, 3 chapters, bento cards, closing CTA, footer)
+- [x] `screenshots/desktop/features.png` (`1440×900`) — Features page with announcement ribbon and hairline feature grid
+- [x] `screenshots/desktop/themes.png` (`1440×900`) — Themes comparison cards (Luminora Light & Luminora Dark)
+- [x] `screenshots/desktop/pricing-get-started.png` (`1440×900`) — Sunlit Get Started panel & 4-step install guide
+- [x] `screenshots/mobile/home-mobile.png` (`390×844`) — Mobile Home responsive view
+- [x] `screenshots/mobile/themes-mobile.png` (`390×844`) — Mobile Themes responsive view
+- [x] `screenshots/features/editor-showcase-light.png` — Isolated capture of interactive Luminora Light editor preview
+- [x] `screenshots/features/editor-showcase-dark.png` — Isolated capture of interactive Luminora Dark editor preview
 
-## 3. Complete Asset Inventory & Dimensions
+### B. Promotional Banners (`marketing-assets/banners/`, `1920×1080`)
+- [x] `banners/launch/product-launch-banner.png` (`1920×1080`) — Main Product Launch Banner
+- [x] `banners/overview/product-overview-banner.png` (`1920×1080`) — Product Overview Banner
+- [x] `banners/features/feature-showcase-banner.png` (`1920×1080`) — Feature Showcase Banner
+- [x] `banners/features/problem-solution-banner.png` (`1920×1080`) — Problem-Solution Banner
+- [x] `banners/features/key-benefits-banner.png` (`1920×1080`) — Key Benefits Banner
+- [x] `banners/features/cta-banner.png` (`1920×1080`) — Closing Call-to-Action Banner
 
-### A. Authentic Application Screenshots (`screenshots/`)
+### C. Platform-Specific Social Assets (`marketing-assets/social/`)
+- [x] `social/linkedin/linkedin-launch-post.png` (`1200×627`) — LinkedIn Landscape Post
+- [x] `social/linkedin/linkedin-cover-banner.png` (`1584×396`) — LinkedIn Company/Profile Cover Banner
+- [x] `social/instagram/instagram-product-showcase.png` (`1080×1080`) — Instagram Square Post
+- [x] `social/instagram/instagram-portrait.png` (`1080×1350`) — Instagram Portrait Post
+- [x] `social/instagram/instagram-story.png` (`1080×1920`) — Instagram Vertical Story
+- [x] `social/x/x-launch-post.png` (`1600×900`) — X (Twitter) Landscape Post
+- [x] `social/facebook/facebook-post.png` (`1200×630`) — Facebook Landscape Post
 
-| File | Viewport / Scope | Dimensions (px) | Mode |
-|---|---|---|---|
-| `screenshots/desktop/home-light.png` | Homepage Hero | 2880 × 1800 | Light |
-| `screenshots/desktop/home-full-light.png` | Homepage Full Page | 2880 × 9182 | Light |
-| `screenshots/desktop/home-dark.png` | Homepage Hero | 2880 × 1800 | Dark |
-| `screenshots/desktop/themes-light.png` | `/themes` | 2880 × 1800 | Light |
-| `screenshots/desktop/themes-dark.png` | `/themes` | 2880 × 1800 | Dark |
-| `screenshots/desktop/features-light.png` | `/features` | 2880 × 1800 | Light |
-| `screenshots/desktop/features-dark.png` | `/features` | 2880 × 1800 | Dark |
-| `screenshots/desktop/gallery-light.png` | `/gallery` | 2880 × 1800 | Light |
-| `screenshots/desktop/pricing-get-started.png` | `/pricing` | 2880 × 1800 | Light |
-| `screenshots/desktop/comparisons.png` | `/comparisons` | 2880 × 1800 | Light |
-| `screenshots/desktop/about.png` | `/about` | 2880 × 1800 | Light |
-| `screenshots/mobile/home-mobile-light.png` | Homepage Mobile | 780 × 1688 | Light |
-| `screenshots/mobile/home-mobile-dark.png` | Homepage Mobile | 780 × 1688 | Dark |
-| `screenshots/mobile/themes-mobile.png` | `/themes` Mobile | 780 × 1688 | Light |
-| `screenshots/mobile/features-mobile.png` | `/features` Mobile | 780 × 1688 | Light |
-| `screenshots/mobile/pricing-mobile.png` | `/pricing` Mobile | 780 × 1688 | Light |
-| `screenshots/features/code-preview-light.png` | Interactive Editor Preview | 2080 × 898 | Light |
-| `screenshots/features/code-preview-dark.png` | Interactive Editor Preview | 2080 × 898 | Dark |
-| `screenshots/features/luminora-light-card.png` | Luminora Light Card | 1104 × 1018 | Light |
-| `screenshots/features/luminora-dark-card.png` | Luminora Dark Card | 1104 × 1018 | Light |
-| `screenshots/features/features-grid.png` | Features Section | 2880 × 1076 | Light |
-| `screenshots/features/comparison-table.png` | Comparison Table | 2332 × 640 | Light |
-| `screenshots/features/get-started-card.png` | Get Started Card | 880 × 1006 | Light |
+### D. Product Mockups & Platform Galleries (`marketing-assets/mockups/`)
+- [x] `mockups/desktop/desktop-browser-mockup.png` (`1600×1000`) — Desktop browser frame mockup
+- [x] `mockups/desktop/product-hunt-gallery.png` (`1270×760`) — Product Hunt Gallery image
+- [x] `mockups/desktop/github-readme-banner.png` (`1280×640`) — GitHub README social/hero banner
+- [x] `mockups/mobile/mobile-product-preview.png` (`1200×1200`) — Smartphone frame mockup
 
-### B. Promotional Banners (`banners/`)
+### E. Feature Cards (`marketing-assets/feature-cards/`, `1080×1080`)
+- [x] `feature-cards/card-readability.png` (`1080×1080`)
+- [x] `feature-cards/card-light-dark-pair.png` (`1080×1080`)
+- [x] `feature-cards/card-accessibility.png` (`1080×1080`)
 
-| File | Purpose | Dimensions (px) |
-|---|---|---|
-| `banners/launch/product-launch-banner.png` | Main Product Launch Banner | 1920 × 1080 |
-| `banners/launch/website-hero-banner.png` | Website Hero Banner | 1920 × 1080 |
-| `banners/launch/call-to-action-banner.png` | Call-to-Action Banner (with QR) | 1600 × 900 |
-| `banners/launch/social-announcement-banner.png` | Social Media Announcement Banner | 1600 × 900 |
-| `banners/launch/product-hunt-gallery.png` | Product Hunt Gallery | 1270 × 760 |
-| `banners/overview/product-overview-banner.png` | Product Overview Banner | 1600 × 900 |
-| `banners/overview/problem-solution-banner.png` | Problem–Solution Banner | 1600 × 900 |
-| `banners/overview/key-benefits-banner.png` | Key Benefits Banner | 1600 × 900 |
-| `banners/overview/github-readme-banner.png` | GitHub README Banner | 1280 × 640 |
-| `banners/features/feature-showcase-banner.png` | Feature Showcase Banner | 1600 × 900 |
-| `banners/features/technology-innovation-banner.png` | Color System & Innovation Banner | 1600 × 900 |
+### F. QR Codes (`marketing-assets/qr-codes/`)
+- [x] `qr-codes/luminora-website-qr.svg` — Resolves to `https://luminora-theme.netlify.app`
+- [x] `qr-codes/luminora-marketplace-qr.svg` — Resolves to `https://marketplace.visualstudio.com/items?itemName=ukown812.luminora-theme`
 
-### C. Platform-Specific Social Assets (`social/`)
+## 4. Verified Public URLs & CTA Destinations
+- **Canonical Website:** `https://luminora-theme.netlify.app`
+- **VS Code Marketplace:** `https://marketplace.visualstudio.com/items?itemName=ukown812.luminora-theme`
+- **Primary CTAs:** "Get started for free", "Explore Light & Dark", "Install from Marketplace"
 
-| File | Platform & Format | Dimensions (px) |
-|---|---|---|
-| `social/linkedin/linkedin-launch-post.png` | LinkedIn Post (Landscape) | 1200 × 627 |
-| `social/linkedin/linkedin-cover-banner.png` | LinkedIn Cover Banner | 1584 × 396 |
-| `social/instagram/instagram-product-showcase.png` | Instagram Post (Square) | 1080 × 1080 |
-| `social/instagram/instagram-portrait-themes.png` | Instagram Portrait | 1080 × 1350 |
-| `social/instagram/instagram-story-launch.png` | Instagram Story (Vertical) | 1080 × 1920 |
-| `social/x/x-launch-post.png` | X (Twitter) Post (Landscape) | 1600 × 900 |
-| `social/facebook/facebook-launch-post.png` | Facebook Post (Landscape) | 1200 × 630 |
-
-### D. Feature Cards (`feature-cards/`)
-
-| File | Feature Focus | Dimensions (px) |
-|---|---|---|
-| `feature-cards/card-light-dark-harmony.png` | Light & Dark Harmony | 1200 × 900 |
-| `feature-cards/card-consistent-syntax.png` | Unified Syntax Language | 1200 × 900 |
-| `feature-cards/card-readability-accessibility.png` | Readability & Accessibility | 1200 × 900 |
-| `feature-cards/card-honest-comparison.png` | Transparent Comparison | 1200 × 900 |
-
-### E. Product Mockups (`mockups/`)
-
-| File | Mockup Type | Dimensions (px) |
-|---|---|---|
-| `mockups/desktop/desktop-browser-light.png` | Desktop Browser (Light) | 1600 × 1000 |
-| `mockups/desktop/desktop-browser-dark.png` | Desktop Browser (Dark Themes) | 1600 × 1000 |
-| `mockups/desktop/dual-theme-presentation.png` | Dual Light & Dark Editor Presentation | 1600 × 1000 |
-| `mockups/mobile/mobile-smartphone-showcase.png` | Dual Smartphone Showcase | 1200 × 1000 |
-| `mockups/mobile/mobile-product-preview.png` | Mobile Product Preview (Square) | 1080 × 1080 |
-
-### F. QR Codes & Exports (`qr-codes/`, `exports/`)
-
-- `qr-codes/luminora-website-qr.png` (396 × 396) — resolves to `https://luminora-theme.netlify.app`
-- `qr-codes/luminora-website-qr.svg` — vector QR code resolving to `https://luminora-theme.netlify.app`
-- `exports/luminora-marketing-kit.pdf` — 5-page printable portfolio/campaign PDF
-- `exports/webp/*.webp` — WebP-optimized exports of primary launch, overview, LinkedIn, Instagram, and X assets
-- `exports/html-sources/*.html` — Editable HTML/CSS source templates for key banners and social posts
-
----
-
-## 4. Platform Recommendations
-
-- **LinkedIn:** Use `linkedin-launch-post.png` (1200×627) for feed announcements and `linkedin-cover-banner.png` (1584×396) for profile/company headers (left safe zone accommodates profile avatar overlap).
-- **Instagram:** Use `instagram-product-showcase.png` (1080×1080) or `instagram-portrait-themes.png` (1080×1350) for feed posts, and `instagram-story-launch.png` (1080×1920) for Stories (top/bottom 250px safe zones respected).
-- **X (Twitter) & Facebook:** Use `x-launch-post.png` (1600×900) and `facebook-launch-post.png` (1200×630).
-- **GitHub & Product Hunt:** Use `github-readme-banner.png` (1280×640) and `product-hunt-gallery.png` (1270×760).
-
----
-
-## 5. Verified Live URLs & CTA Destinations
-
-| Destination | URL | Verification Status | Used In Assets |
-|---|---|---|---|
-| Live Product Website | `https://luminora-theme.netlify.app` | **Verified (HTTP 200)** | Yes (All CTAs, URLs, QR codes) |
-| VS Code Marketplace | `https://marketplace.visualstudio.com/items?itemName=ukown812.luminora-theme` | **404 Not Found** | Excluded from CTAs |
-| GitHub Repository | `https://github.com/unkown812/luminora-theme` | **404 Not Found / Private** | Excluded from CTAs |
-
-**Primary CTAs used:** `Explore Themes`, `Try Live Preview`, `Visit Website`, `Get Started Free`, `Discover Features`, `Try It Live`.
-
----
-
-## 6. Screenshot Coverage
-
-- Public routes captured: `/`, `/themes`, `/features`, `/gallery`, `/pricing`, `/comparisons`, `/about`.
-- Viewports covered: Desktop (`1440×900` @ 2x) and Mobile (`390×844` @ 2x).
-- Interactive states covered: Live Light & Dark VS Code theme previewer (`code-preview-light.png` & `code-preview-dark.png`).
-
----
-
-## 7. Security Validation Summary
-
-- Automated regex scan across all generated `.html`, `.svg`, and `.md` files in `marketing-assets/` found **0 matches** for `localhost`, `127.0.0.1`, `VITE_*`, `LOVABLE_API_KEY`, `.env`, API keys, tokens, or private paths.
-- Visual inspection of rendered screenshots and promotional graphics confirmed no dev tools, browser consoles, debugging overlays, test credentials, or personal user data are exposed.
-- QR code destination verified to point strictly to `https://luminora-theme.netlify.app`.
-
----
-
-## 8. Known Limitations
-
-- The VS Code Marketplace and GitHub repository URLs configured in `src/config/siteConfig.ts` / `README.md` returned HTTP 404 during verification, so they were intentionally omitted from promotional CTA links and QR codes.
-- `marketing-assets/` is isolated from `src/` so production application code and routing remain untouched.
-
----
-
-## 9. Generation Checklist
-
-- [x] Authentic desktop & mobile screenshots (Light & Dark modes)
-- [x] Interactive Light & Dark code preview captures
-- [x] 11 promotional & web banners (Launch, Overview, Features, Problem-Solution, Benefits, Innovation, CTA, Social, GitHub, Product Hunt, Hero)
-- [x] 7 platform-specific social graphics (LinkedIn, Instagram, X, Facebook)
-- [x] 4 product feature cards
-- [x] 5 desktop & mobile device mockups
-- [x] Verified QR codes (PNG + SVG)
-- [x] WebP, PDF, and editable HTML source exports
-- [x] Visual & security QA completed
+## 5. Security & Disclosure Validation Summary
+- All screenshots were captured from the public frontend routes with zero developer tools, zero console overlays, and zero localhost URLs exposed in exported promotional graphics.
+- No API keys, tokens, `.env` values, internal endpoints, or personal/user data appear in any generated image, SVG, or markdown file.
+- No fabricated download counts, user ratings, or unverified claims are included.

@@ -23,11 +23,13 @@ export const Route = createFileRoute("/contact")({
             "Send theme support questions or readability/contrast feedback to the Luminora team.",
         },
         { property: "og:url", content: url },
+        { property: "og:image", content: `${siteConfig.siteUrl}/og-image.png` },
         { name: "twitter:title", content: "Contact Luminora" },
         {
           name: "twitter:description",
           content: "Theme support and readability feedback for the Luminora VS Code theme pair.",
         },
+        { name: "twitter:image", content: `${siteConfig.siteUrl}/og-image.png` },
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -83,6 +85,7 @@ function ContactPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
+        signal: AbortSignal.timeout(10_000),
       });
       if (!res.ok) throw new Error("Submission failed");
       setStatus("success");
@@ -111,7 +114,7 @@ function ContactPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            level={1}
+            as="h1"
             title="Say hello to Luminora"
             description="Have a question, feedback, or a team request? We'd love to hear from you. We read every message."
           />
@@ -276,7 +279,8 @@ function ContactPage() {
                       disabled={status === "submitting"}
                       className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 disabled:opacity-60"
                     >
-                      {status === "submitting" ? "Sending..." : "Send message"} <Send size={16} />
+                      {status === "submitting" ? "Sending..." : "Send message"}{" "}
+                      <Send size={16} aria-hidden="true" />
                     </button>
                   </form>
                 )}

@@ -31,12 +31,14 @@ export const Route = createFileRoute("/guides")({
           content: "Practical guides for choosing readable, consistent VS Code themes.",
         },
         { property: "og:url", content: url },
+        { property: "og:image", content: `${siteConfig.siteUrl}/og-image.png` },
         { name: "twitter:title", content: "VS Code Theme Guides — Luminora" },
         {
           name: "twitter:description",
           content:
             "Choosing readable themes, checking WCAG AA contrast, auto Light/Dark switching, and fixing picker problems.",
         },
+        { name: "twitter:image", content: `${siteConfig.siteUrl}/og-image.png` },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
@@ -73,7 +75,7 @@ function GuidesPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            level={1}
+            as="h1"
             title="Guides for choosing a calm, readable VS Code theme"
             description="Practical, product-agnostic advice for evaluating VS Code themes — with notes on how Luminora approaches each concern."
           />

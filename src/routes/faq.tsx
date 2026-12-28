@@ -102,12 +102,14 @@ export const Route = createFileRoute("/faq")({
             "Installation, automatic Light/Dark switching, readability and contrast, the palette, and troubleshooting.",
         },
         { property: "og:url", content: url },
+        { property: "og:image", content: `${siteConfig.siteUrl}/og-image.png` },
         { name: "twitter:title", content: "Luminora FAQ — VS Code Theme Pair" },
         {
           name: "twitter:description",
           content:
             "Install steps, auto Light/Dark switching settings, palette colors, and picker troubleshooting.",
         },
+        { name: "twitter:image", content: `${siteConfig.siteUrl}/og-image.png` },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [{ type: "application/ld+json", children: JSON.stringify(faqSchema) }],
@@ -122,7 +124,7 @@ function FAQPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            level={1}
+            as="h1"
             title="Questions, calmly answered"
             description="Everything you need to know before bringing Luminora into your editor."
           />

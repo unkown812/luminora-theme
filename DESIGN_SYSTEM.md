@@ -2,30 +2,30 @@
 
 ## Brand direction
 
-Pastel, calm, playful, modern, accessible, developer-focused. Abstract gradients, soft surfaces, rounded cards, and strong display typography.
+Pastel, calm, playful, modern, accessible, developer-focused. Abstract gradients, soft surfaces, rounded cards, and strong display typography. The site layout follows the Sketch-analysis tokens in `DESIGN.md` (Newsreader display serif + Inter on soft grey canvases).
 
-## Color tokens (oklch)
+## Color tokens
 
-Defined in `src/styles.css`:
+Defined in `src/styles.css` as Tailwind v4 `@theme inline` mappings over CSS custom properties:
 
-- `--lum-blue` — soft blue (#9ECAD6 target)
-- `--lum-indigo` — muted indigo (#748DAE target)
-- `--lum-blush` — blush pink (#F5CBCB target)
-- `--lum-rose` — light rose (#FFEAEA target)
+- `--color-lum-blue` — soft blue (`#9ecad6`)
+- `--color-lum-indigo` — muted indigo (`#748dae`)
+- `--color-lum-blush` — blush pink (`#f5cbcb`)
+- `--color-lum-rose` — light rose (`#ffeaea`)
 
-Semantic tokens (`--background`, `--foreground`, `--primary`, etc.) are mapped for light/dark modes and Tailwind utilities via `@theme inline`.
+Semantic tokens (`--background`, `--foreground`, `--primary`, etc.) plus Sketch-studio tokens (`--canvas`, `--surface`, `--ink`, `--hairline`, halo colors) are defined for the light editorial theme, with a `.dark` token set reserved for a future site dark mode (no site theme toggle exists today — Light/Dark refers to the VS Code themes being showcased).
 
 ## Typography
 
-- Display: `TAN Mon Cheri`, fallback `Fraunces`, Georgia, serif
-- Body/UI: `Outfit`, system sans-serif
-- Fonts loaded via `<link>` in `src/routes/__root.tsx` (Google Fonts for Fraunces/Outfit). TAN Mon Cheri is referenced as primary display; provide/localize font file if available.
+- Display: `Newsreader` (editorial serif), Georgia fallback
+- Body/UI: `Inter`, system sans-serif
+- Fonts loaded via `<link>` in `src/routes/__root.tsx` (Google Fonts for Newsreader/Inter)
 
 ## Components/patterns
 
-- Fixed glass nav, fat footer
+- Fixed nav, fat footer
 - Rounded cards (`rounded-[1.75rem]` / `2rem`)
-- Gradient/ambient backgrounds (`.lum-gradient`, `.lum-gradient-soft`)
+- Gradient/ambient backgrounds (`.lum-gradient-soft`)
 - Scroll reveal (`.reveal` + IntersectionObserver)
 - Masonry grid (`.masonry`)
 - Accessible controls: focus-visible rings, labels, aria attributes, reduced-motion support
@@ -33,7 +33,7 @@ Semantic tokens (`--background`, `--foreground`, `--primary`, etc.) are mapped f
 ## Accessibility
 
 - Semantic HTML landmarks
-- Keyboard-accessible nav, dialog/lightbox, accordion
+- Keyboard-accessible nav, accordion
 - Visible focus styles
 - `prefers-reduced-motion` fallback
 - No fake success states for unconfigured forms

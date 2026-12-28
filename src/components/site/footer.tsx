@@ -1,26 +1,28 @@
 import { Link } from "@tanstack/react-router";
-import { Github, Mail, Send } from "lucide-react";
+import { Github } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { siteConfig } from "@/config/siteConfig";
 
-const FOOTER_LINKS = {
+const FOOTER_COLUMNS = {
   Product: [
     { label: "Features", to: "/features" },
     { label: "Themes", to: "/themes" },
-    { label: "Comparisons", to: "/comparisons" },
-    { label: "Use Cases", to: "/use-cases" },
-    { label: "Get Started", to: "/pricing" },
+    { label: "Compare", to: "/comparisons" },
+    { label: "Get started", to: "/pricing" },
   ],
   Resources: [
+    { label: "Use cases", to: "/use-cases" },
     { label: "Guides", to: "/guides" },
     { label: "Gallery", to: "/gallery" },
     { label: "FAQ", to: "/faq" },
+  ],
+  Company: [
     { label: "About", to: "/about" },
     { label: "Contact", to: "/contact" },
   ],
 } as const;
 
-/** Footer with newsletter signup, navigation, and configured social/contact links. */
+/** Sketch-inspired off-white studio footer with newsletter signup and quiet link columns. */
 export function Footer() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "error" | "success" | "submitting">("idle");
@@ -49,6 +51,7 @@ export function Footer() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
+        signal: AbortSignal.timeout(10_000),
       });
       if (!res.ok) throw new Error("Newsletter submission failed");
       setStatus("success");
@@ -60,146 +63,124 @@ export function Footer() {
     }
   };
 
-  const socialLinks = [
-    siteConfig.social.github
-      ? { label: "GitHub", href: siteConfig.social.github, icon: Github }
-      : null,
-  ].filter(Boolean) as Array<{ label: string; href: string; icon: typeof Github }>;
-
   return (
-    <footer className="relative border-t border-border/60 bg-gradient-to-b from-background to-lum-rose/20 dark:to-lum-indigo/10">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_1fr_1fr_1.2fr] lg:px-8">
-        <div>
-          <Link to="/" className="group inline-flex items-center gap-2.5">
-            <img
-              src="/icon.png"
-              alt=""
-              aria-hidden="true"
-              width={40}
-              height={40}
-              className="h-10 w-10 transition-transform duration-300 group-hover:scale-105"
-            />
-            <span className="font-display text-2xl font-semibold">Luminora</span>
-          </Link>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            VS Code themes crafted for readability, accessibility, and a calm coding experience.
-            Same syntax language, two beautiful moods.
-          </p>
-          {socialLinks.length > 0 && (
-            <div className="mt-6 flex gap-3">
-              {socialLinks.map(({ label, href, icon: Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label={label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/70 bg-background/70 text-muted-foreground transition hover:-translate-y-0.5 hover:text-foreground"
-                >
-                  <Icon size={18} />
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {Object.entries(FOOTER_LINKS).map(([title, links]) => (
-          <div key={title}>
-            <h3 className="font-display text-lg font-semibold text-foreground">{title}</h3>
-            <ul className="mt-4 space-y-3">
-              {links.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    to={link.to}
-                    className="text-sm text-muted-foreground transition hover:text-foreground"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+    <footer className="border-t border-hairline bg-canvas-soft text-ink-muted">
+      <div className="mx-auto max-w-[1200px] px-6 py-16 sm:px-8 lg:py-20">
+        {/* Top Newsletter Row */}
+        <div className="flex flex-col justify-between gap-8 border-b border-hairline pb-14 lg:flex-row lg:items-center">
+          <div className="max-w-md">
+            <h3 className="text-[17px] font-semibold leading-6 text-ink">
+              Stay up to date with Luminora
+            </h3>
+            <p className="mt-1.5 text-[15px] leading-6 text-ink-soft">
+              Release notes, syntax refinements, and new editor themes — only when there’s something
+              worth sharing.
+            </p>
           </div>
-        ))}
-
-        <div>
-          <h3 className="font-display text-lg font-semibold text-foreground">Stay in the glow</h3>
-          <p className="mt-4 text-sm text-muted-foreground">
-            Get theme updates and release notes. Configure a newsletter endpoint before collecting
-            subscriptions.
-          </p>
-          <form onSubmit={onNewsletterSubmit} className="mt-4 space-y-3" noValidate>
-            <label htmlFor="footer-email" className="sr-only">
-              Email address
-            </label>
-            <div className="flex gap-2">
-              <div className="relative flex-1">
-                <Mail
-                  size={16}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-                />
-                <input
-                  id="footer-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="w-full rounded-full border border-input bg-background/80 py-2.5 pl-9 pr-3 text-sm outline-none ring-ring transition focus:ring-2"
-                  autoComplete="email"
-                />
-              </div>
+          <div className="w-full max-w-md">
+            <form
+              onSubmit={onNewsletterSubmit}
+              className="flex flex-col gap-3 sm:flex-row"
+              noValidate
+            >
+              <label htmlFor="footer-email" className="sr-only">
+                Email address
+              </label>
+              <input
+                id="footer-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email address"
+                className="h-12 flex-1 rounded-[16px] border border-hairline bg-field px-3.5 text-[16px] text-ink placeholder:text-ink-muted outline-none transition focus:border-ink"
+                autoComplete="email"
+              />
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="inline-flex items-center justify-center rounded-full bg-primary px-4 text-primary-foreground transition hover:scale-[1.02] disabled:opacity-60"
-                aria-label="Subscribe to newsletter"
+                className="sketch-pill inline-flex h-12 items-center justify-center rounded-[24px] px-6 text-[16px] font-semibold disabled:opacity-60"
               >
-                <Send size={16} />
+                Sign up
               </button>
-            </div>
+            </form>
             {status !== "idle" && (
               <p
-                className={`text-xs ${status === "error" ? "text-destructive" : "text-lum-indigo dark:text-lum-blue"}`}
                 role="status"
+                aria-live="polite"
+                className={`mt-2 text-[13px] ${status === "error" ? "text-destructive" : "text-ink"}`}
               >
                 {message}
               </p>
             )}
-          </form>
-          <div className="mt-6 rounded-2xl border border-border/60 bg-background/60 p-4 text-sm text-muted-foreground">
-            <p className="font-medium text-foreground">Resources</p>
-            <ul className="mt-3 space-y-2">
-              {siteConfig.links.documentation && (
-                <li>
-                  <a
-                    href={siteConfig.links.documentation}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="transition hover:text-foreground"
-                  >
-                    Documentation
-                  </a>
-                </li>
-              )}
-              {siteConfig.links.marketplace && (
-                <li>
-                  <a
-                    href={siteConfig.links.marketplace}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="transition hover:text-foreground"
-                  >
-                    Marketplace
-                  </a>
-                </li>
-              )}
-            </ul>
           </div>
         </div>
-      </div>
-      <div className="border-t border-border/60">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} Luminora. Designed for calm, readable code.</p>
-          <p>Built with care for the VS Code community.</p>
+
+        {/* Link Columns */}
+        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <Link to="/" className="inline-flex items-center gap-2.5">
+              <img
+                src="/icon.png"
+                alt=""
+                aria-hidden="true"
+                width={28}
+                height={28}
+                className="h-7 w-7 rounded-lg"
+              />
+              <span className="font-display text-xl font-medium tracking-[-0.02em] text-ink">
+                Luminora
+              </span>
+            </Link>
+            <p className="mt-4 max-w-xs text-[15px] leading-6 text-ink-muted">
+              A calm, accessibility-minded Visual Studio Code theme pair with one shared syntax
+              language across Light and Dark modes.
+            </p>
+          </div>
+
+          {Object.entries(FOOTER_COLUMNS).map(([title, links]) => (
+            <div key={title}>
+              <h4 className="text-[15px] font-semibold text-ink">{title}</h4>
+              <ul className="mt-4 space-y-2.5">
+                {links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.to}
+                      className="text-[15px] leading-6 text-ink-muted transition-colors hover:text-ink"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom Copyright */}
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-hairline pt-8 text-[13px] text-ink-muted sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} Luminora Theme. Designed for Visual Studio Code.</p>
+          <div className="flex items-center gap-5">
+            <a
+              href={siteConfig.links.marketplace}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="transition-colors hover:text-ink"
+            >
+              VS Code Marketplace
+            </a>
+            {siteConfig.social.github && (
+              <a
+                href={siteConfig.social.github}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label="GitHub"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+              >
+                <Github size={15} />
+                <span>GitHub</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </footer>

@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 .output
+.netlify
 .vinxi
 .tanstack/**
 .nitro
@@ -19,6 +20,14 @@ dist-ssr
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+
+# Env files (public placeholders live in .env.example)
+.env
+.env.*
+!.env.example
+
+# Generated video/marketing output
+brag-output/
 
 # Editor directories and files
 .vscode/*

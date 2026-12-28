@@ -26,11 +26,13 @@ export const Route = createFileRoute("/gallery")({
             "Illustrated Luminora workspace moods: airy Light surfaces and a quieter Dark editor.",
         },
         { property: "og:url", content: url },
+        { property: "og:image", content: `${siteConfig.siteUrl}/og-image.png` },
         { name: "twitter:title", content: "Luminora Gallery — Pastel VS Code Theme Moods" },
         {
           name: "twitter:description",
           content: "Illustrated Light/Dark workspace moods behind the Luminora VS Code theme pair.",
         },
+        { name: "twitter:image", content: `${siteConfig.siteUrl}/og-image.png` },
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -69,8 +71,8 @@ function EditorIllustration({ variant, tall }: { variant: number; tall?: boolean
     <svg
       viewBox={`0 0 400 ${h}`}
       className="h-full w-full"
-      role="img"
-      aria-label="Illustration representing a calm coding workspace mood"
+      aria-hidden="true"
+      focusable="false"
       preserveAspectRatio="xMidYMid slice"
     >
       <defs>
@@ -137,7 +139,7 @@ function GalleryPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            level={1}
+            as="h1"
             title="Moments in Luminora"
             description="Illustrated glimpses of the calm, colorful mood behind the theme."
           />

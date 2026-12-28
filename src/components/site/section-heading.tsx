@@ -1,29 +1,35 @@
 import { Reveal } from "./reveal";
 
 interface SectionHeadingProps {
+  eyebrow?: string;
   title: string;
   description?: string;
   align?: "left" | "center";
-  /** Use `level={1}` for the page's primary heading so each route has exactly one `<h1>`. */
-  level?: 1 | 2;
+  /** Heading level. Pass "h1" when this is the page's sole title. */
+  as?: "h1" | "h2";
 }
 
-/** Consistent section heading with title and supporting copy. */
+/** Editorial Newsreader display heading with Inter body copy. */
 export function SectionHeading({
+  eyebrow,
   title,
   description,
   align = "center",
-  level = 2,
+  as: HeadingTag = "h2",
 }: SectionHeadingProps) {
-  const center = align === "center";
-  const Heading = level === 1 ? "h1" : "h2";
+  const centered = align === "center";
   return (
-    <Reveal className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <Heading className="font-display text-3xl font-semibold tracking-tight text-foreground text-balance sm:text-4xl lg:text-5xl">
+    <Reveal className={centered ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}>
+      {eyebrow && (
+        <p className="mb-4 inline-flex items-center rounded-full bg-chip-fill px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+          {eyebrow}
+        </p>
+      )}
+      <HeadingTag className="font-display text-4xl font-medium leading-[1.08] tracking-[-1px] text-ink sm:text-[48px] sm:leading-[52px]">
         {title}
-      </Heading>
+      </HeadingTag>
       {description && (
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
+        <p className="mt-5 text-[18px] leading-[28px] text-ink-muted sm:text-[20px]">
           {description}
         </p>
       )}

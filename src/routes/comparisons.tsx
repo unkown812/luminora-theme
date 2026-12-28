@@ -25,6 +25,8 @@ export const Route = createFileRoute("/comparisons")({
             "An honest comparison of Luminora against popular VS Code themes, focused on light/dark consistency, readability, and palette style.",
         },
         { property: "og:url", content: url },
+        { property: "og:image", content: `${siteConfig.siteUrl}/og-image.png` },
+        { name: "twitter:image", content: `${siteConfig.siteUrl}/og-image.png` },
         { name: "twitter:title", content: "Luminora vs Popular VS Code Themes" },
         {
           name: "twitter:description",
@@ -128,7 +130,7 @@ function ComparisonsPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            level={1}
+            as="h1"
             title="Compare Luminora with popular VS Code themes"
             description="An honest, high-level comparison to help you choose a theme that fits your workflow. Luminora focuses on calm readability and a consistent syntax color language across Light and Dark modes."
           />

@@ -1,30 +1,26 @@
 import { useRouterState } from "@tanstack/react-router";
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode } from "react";
 import { Navbar } from "./navbar";
 import { Footer } from "./footer";
-import { Preloader } from "./preloader";
-import { CustomCursor } from "./custom-cursor";
 import { BackToTop } from "./back-to-top";
-import { StickyCTA } from "./sticky-cta";
-import { useScrollReveal } from "./reveal";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
-/** Shared site chrome: nav, footer, global UI effects, and route-change reveal. */
+/** Shared site chrome: nav, footer, and route-change reveal. */
 export function SiteLayout({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useScrollReveal(pathname);
 
-  // Ensure new pages start at top unless hash navigation is used.
-  useEffect(() => {
-    if (!window.location.hash) window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [pathname]);
+  // Scroll position is owned by the router (scrollRestoration: true in
+  // src/router.tsx): new navigations go to top, back/forward restore.
+  // A manual scroll-to-top here would break back-button restoration.
+
+  const isPricing = pathname === "/pricing";
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Preloader />
-      <CustomCursor />
+    <div className={`min-h-screen text-ink ${isPricing ? "bg-surface" : "bg-canvas"}`}>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-full focus:bg-[#151515] focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
@@ -33,7 +29,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
-      <StickyCTA />
       <BackToTop />
     </div>
   );
