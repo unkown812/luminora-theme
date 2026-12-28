@@ -9,13 +9,27 @@ export const Route = createFileRoute("/about")({
     const url = `${siteConfig.siteUrl}/about`;
     return {
       meta: [
-        { title: "About — Luminora VS Code Themes" },
+        { title: "About Luminora — Why a Consistent Light/Dark VS Code Theme Pair?" },
         {
           name: "description",
           content:
-            "Learn about Luminora’s design philosophy: consistent Light and Dark VS Code themes built for readability, accessibility, and calm focus.",
+            "Learn about Luminora’s design philosophy: a pastel VS Code theme pair that keeps one syntax color language across Light and Dark, designed for readability and calm focus.",
+        },
+        {
+          property: "og:title",
+          content: "About Luminora — A Calmer Canvas for Your Code",
+        },
+        {
+          property: "og:description",
+          content:
+            "Why Luminora pairs Light and Dark around one shared syntax language — and the readability principles behind it.",
         },
         { property: "og:url", content: url },
+        { name: "twitter:title", content: "About Luminora — Consistent VS Code Theme Pair" },
+        {
+          name: "twitter:description",
+          content: "The design philosophy behind Luminora's calm, readable Light/Dark theme pair.",
+        },
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -29,6 +43,7 @@ function AboutPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            level={1}
             title="A calmer canvas for your code"
             description="Luminora is a thoughtfully crafted Visual Studio Code theme pair designed for developers who care about readability, visual harmony, and long-session comfort."
           />
@@ -129,6 +144,18 @@ function AboutPage() {
                   className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-accent"
                 >
                   See the gallery
+                </Link>
+                <Link
+                  to="/comparisons"
+                  className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-accent"
+                >
+                  Compare themes
+                </Link>
+                <Link
+                  to="/faq"
+                  className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-accent"
+                >
+                  Read the FAQ
                 </Link>
               </div>
             </div>

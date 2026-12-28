@@ -10,12 +10,24 @@ export const Route = createFileRoute("/contact")({
     const url = `${siteConfig.siteUrl}/contact`;
     return {
       meta: [
-        { title: "Contact — Luminora VS Code Themes" },
+        { title: "Contact Luminora — Theme Support, Contrast Feedback & Questions" },
         {
           name: "description",
-          content: "Get in touch with the Luminora team for support, feedback, or theme questions.",
+          content:
+            "Get in touch with the Luminora team for support, readability or contrast feedback, and theme questions. Include your editor, OS, and screenshots when reporting contrast issues.",
+        },
+        { property: "og:title", content: "Contact Luminora — Support & Feedback" },
+        {
+          property: "og:description",
+          content:
+            "Send theme support questions or readability/contrast feedback to the Luminora team.",
         },
         { property: "og:url", content: url },
+        { name: "twitter:title", content: "Contact Luminora" },
+        {
+          name: "twitter:description",
+          content: "Theme support and readability feedback for the Luminora VS Code theme pair.",
+        },
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -99,6 +111,7 @@ function ContactPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            level={1}
             title="Say hello to Luminora"
             description="Have a question, feedback, or a team request? We'd love to hear from you. We read every message."
           />

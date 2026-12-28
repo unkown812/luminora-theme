@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Accessibility, Eye, Layers, Palette, RefreshCcw, Zap } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
@@ -10,13 +10,31 @@ export const Route = createFileRoute("/features")({
     const url = `${siteConfig.siteUrl}/features`;
     return {
       meta: [
-        { title: "Features — Luminora VS Code Themes" },
+        {
+          title:
+            "Luminora Features — Readable Light & Dark VS Code Theme Pair with WCAG AA Design Principles",
+        },
         {
           name: "description",
           content:
-            "Discover the features that make Luminora a calm, readable, and accessible VS Code theme pair.",
+            "Features of Luminora, a free VS Code theme pair: one shared syntax color language across Light and Dark, readability-tuned tokens, complete workbench theming, and contrast designed around WCAG AA principles.",
+        },
+        {
+          property: "og:title",
+          content: "Luminora Features — Readable Light & Dark VS Code Theme Pair",
+        },
+        {
+          property: "og:description",
+          content:
+            "One shared syntax language across Light and Dark, readability-tuned tokens, and WCAG AA contrast design principles.",
         },
         { property: "og:url", content: url },
+        { name: "twitter:title", content: "Luminora Features — Readable VS Code Theme Pair" },
+        {
+          name: "twitter:description",
+          content:
+            "Consistent Light/Dark syntax mapping, complete workbench theming, and accessibility-minded contrast.",
+        },
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -38,7 +56,7 @@ const FEATURES = [
   {
     icon: Accessibility,
     title: "Accessibility minded",
-    text: "Contrast and color roles are balanced to support a wider range of visual needs.",
+    text: "Designed around WCAG AA principles — a minimum 4.5:1 text-contrast target, comfortable comment visibility, and balanced saturation across both modes.",
   },
   {
     icon: Layers,
@@ -63,6 +81,7 @@ function FeaturesPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            level={1}
             title="The details that make it feel right"
             description="Luminora's magic is in the small, careful choices — the ones you feel after an hour of coding, not just in a screenshot."
           />
@@ -84,6 +103,44 @@ function FeaturesPage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="pb-4 pt-2">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="text-center">
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              See the pair in{" "}
+              <Link
+                to="/themes"
+                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+              >
+                Light and Dark
+              </Link>
+              , check contrast with the{" "}
+              <Link
+                to="/guides"
+                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+              >
+                readability guide
+              </Link>
+              ,{" "}
+              <Link
+                to="/comparisons"
+                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+              >
+                compare against popular themes
+              </Link>
+              , or browse the{" "}
+              <Link
+                to="/faq"
+                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+              >
+                FAQ
+              </Link>
+              .
+            </p>
+          </Reveal>
         </div>
       </section>
 

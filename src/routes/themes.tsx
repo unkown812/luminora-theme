@@ -9,13 +9,31 @@ export const Route = createFileRoute("/themes")({
     const url = `${siteConfig.siteUrl}/themes`;
     return {
       meta: [
-        { title: "Themes — Luminora VS Code Themes" },
+        {
+          title:
+            "Luminora Light & Dark — a Consistent, Pastel VS Code Theme Pair (Free on Marketplace)",
+        },
         {
           name: "description",
           content:
-            "Explore Luminora Light and Dark — two VS Code themes with the same syntax color language and calm readability.",
+            "Explore Luminora Light for bright rooms and Luminora Dark for night coding — two pastel VS Code themes that share one syntax color language, plus the published Luminora palette.",
+        },
+        {
+          property: "og:title",
+          content: "Luminora Light & Dark — One Consistent VS Code Theme Pair",
+        },
+        {
+          property: "og:description",
+          content:
+            "Two moods, one syntax language. Light for bright rooms, Dark for night — same token meaning in both.",
         },
         { property: "og:url", content: url },
+        { name: "twitter:title", content: "Luminora Light & Dark — Consistent VS Code Theme Pair" },
+        {
+          name: "twitter:description",
+          content:
+            "A pastel Light/Dark VS Code theme pair with one shared syntax color language, free on the Marketplace.",
+        },
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -108,6 +126,7 @@ function ThemesPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            level={1}
             title="Two moods, one language"
             description="Luminora Light and Dark are designed as a pair. Switch modes whenever you want — your syntax colors keep their meaning."
           />
@@ -154,13 +173,123 @@ function ThemesPage() {
               </Reveal>
             ))}
           </div>
+          <Reveal className="mt-14">
+            <article className="rounded-[2rem] border border-border/60 bg-card/80 p-8 shadow-sm sm:p-10">
+              <h2 className="font-display text-2xl font-semibold text-foreground sm:text-3xl">
+                The Luminora palette, as published
+              </h2>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                Five named colors carry the whole pair. Cream is the Light editor background and the
+                Dark foreground text; Deep Purple reverses those roles — one reason the syntax
+                language stays recognizable when you switch. From these published values, that main
+                editor pair computes to about 4.9:1 contrast (WCAG formula), above the 4.5:1 AA
+                minimum for normal text. Shipped syntax tokens use adjusted variants of these
+                colors, so judge the installed theme in your own lighting. Our{" "}
+                <Link
+                  to="/guides"
+                  className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+                >
+                  readability guide
+                </Link>{" "}
+                shows how to check comments-first.
+              </p>
+              <div className="mt-8 overflow-x-auto">
+                <table className="w-full min-w-[640px] text-left text-sm">
+                  <caption className="sr-only">
+                    Luminora palette colors and their roles in Light and Dark modes
+                  </caption>
+                  <thead>
+                    <tr className="border-b border-border/60 text-foreground">
+                      <th className="px-3 py-3 font-semibold">Color</th>
+                      <th className="px-3 py-3 font-semibold">Hex</th>
+                      <th className="px-3 py-3 font-semibold">In Luminora Light</th>
+                      <th className="px-3 py-3 font-semibold">In Luminora Dark</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      {
+                        name: "Periwinkle",
+                        hex: "#A2B4EB",
+                        light: "Comments, accents",
+                        dark: "Keywords, comments, accents",
+                      },
+                      {
+                        name: "Aqua",
+                        hex: "#B1E3E0",
+                        light: "Strings (adjusted)",
+                        dark: "Strings, numbers",
+                      },
+                      {
+                        name: "Cream",
+                        hex: "#F5ECCB",
+                        light: "Editor background",
+                        dark: "Foreground text",
+                      },
+                      {
+                        name: "Rose",
+                        hex: "#B564B4",
+                        light: "Status bar, badges",
+                        dark: "Status bar, badges",
+                      },
+                      {
+                        name: "Deep Purple",
+                        hex: "#844EA6",
+                        light: "Foreground text",
+                        dark: "Editor background",
+                      },
+                    ].map((row) => (
+                      <tr key={row.name} className="border-b border-border/40 last:border-0">
+                        <th scope="row" className="px-3 py-3 font-medium text-foreground">
+                          <span className="inline-flex items-center gap-2.5">
+                            <span
+                              aria-hidden="true"
+                              className="inline-block h-4 w-4 rounded-full border border-border/60"
+                              style={{ backgroundColor: row.hex }}
+                            />
+                            {row.name}
+                          </span>
+                        </th>
+                        <td className="px-3 py-3 font-mono text-xs text-muted-foreground">
+                          {row.hex}
+                        </td>
+                        <td className="px-3 py-3 text-muted-foreground">{row.light}</td>
+                        <td className="px-3 py-3 text-muted-foreground">{row.dark}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                Palette values as published on the VS Code Marketplace listing for Luminora. Switch
+                modes with your OS color scheme using VS Code’s{" "}
+                <code className="font-mono text-[0.85em]">window.autoDetectColorScheme</code>{" "}
+                setting — see the Use Cases page.
+              </p>
+            </article>
+          </Reveal>
+
           <Reveal className="mt-12 text-center">
-            <Link
-              to="/pricing"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5"
-            >
-              Get both themes <ArrowRight size={16} />
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link
+                to="/pricing"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5"
+              >
+                Get both themes <ArrowRight size={16} />
+              </Link>
+              <Link
+                to="/comparisons"
+                className="inline-flex items-center rounded-full border border-border px-7 py-3.5 text-sm font-semibold text-foreground transition hover:bg-accent"
+              >
+                Compare with other themes
+              </Link>
+              <Link
+                to="/faq"
+                className="inline-flex items-center rounded-full border border-border px-7 py-3.5 text-sm font-semibold text-foreground transition hover:bg-accent"
+              >
+                Read the FAQ
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>

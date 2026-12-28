@@ -42,6 +42,34 @@ const FAQS = [
     q: "Will Luminora support more editors?",
     a: "VS Code is our home base, but we’re exploring ports for other editors that support similar theming models. Join the newsletter in the footer to get updates when new platforms land.",
   },
+  {
+    q: "Can Luminora switch automatically between Light and Dark?",
+    a: 'Yes — that is exactly what a theme pair is for. In VS Code settings.json, set "window.autoDetectColorScheme": true, "workbench.preferredLightColorTheme": "Luminora Light", and "workbench.preferredDarkColorTheme": "Luminora Dark". VS Code then follows your operating system’s light/dark appearance and picks the matching Luminora variant, keeping the same syntax meanings in both modes.',
+  },
+  {
+    q: "Why doesn’t Luminora appear in the Color Theme picker?",
+    a: "Installing a theme makes it available; it does not activate it automatically. Check that the Luminora extension is installed and enabled in the Extensions view, then open “Preferences: Color Theme” (Ctrl+K Ctrl+T on Windows/Linux, Cmd+K Cmd+T on macOS) — not the file-icon or product-icon picker. If it is still missing, reload VS Code, check that a workspace .vscode/settings.json is not overriding workbench.colorTheme, and remember that profiles and remote windows (WSL, SSH, dev containers) can have separate extension hosts. See the troubleshooting guide on the Guides page.",
+  },
+  {
+    q: "Does Luminora meet WCAG AA contrast guidelines?",
+    a: "Luminora’s Marketplace listing states that the theme is built to satisfy WCAG AA guidelines wherever possible, with a minimum 4.5:1 text-contrast design principle, comfortable comment visibility, and balanced saturation. From the published palette values, the main editor foreground/background pair — Cream #F5ECCB with Deep Purple #844EA6 — computes to about 4.9:1 using the WCAG contrast formula. Shipped token colors include adjusted variants, so always judge readability in your own editor, font, and lighting.",
+  },
+  {
+    q: "What colors make up the Luminora palette?",
+    a: "The published palette has five named colors: Periwinkle #A2B4EB, Aqua #B1E3E0, Cream #F5ECCB, Rose #B564B4, and Deep Purple #844EA6. Cream is the Light editor background and the Dark foreground text; Deep Purple is the Light foreground text and the Dark editor background. The full palette table with each color’s role in both modes is on the Themes page.",
+  },
+  {
+    q: "Is Luminora a good light theme for bright rooms?",
+    a: "Luminora Light uses a warm Cream background instead of stark white, which suits daylight and brightly lit rooms. Light themes need darker, more saturated syntax colors to stay readable on light surfaces — comment contrast is where many popular light themes fall short in independent testing — so check comments, strings, and errors in your usual brightness before committing. Try it alongside your current light theme for a day.",
+  },
+  {
+    q: "What is a VS Code theme pair?",
+    a: "A theme pair is a Light theme and a Dark theme designed together as one system, rather than two unrelated palettes. Luminora Light and Luminora Dark share the same semantic syntax mapping, so keywords, strings, types, functions, and comments keep their meaning when you switch modes — manually, or automatically with your OS color scheme.",
+  },
+  {
+    q: "How is Luminora different from Catppuccin?",
+    a: "Catppuccin offers four coordinated flavors (Latte, Frappé, Macchiato, Mocha), a configurable accent color, and ports for many apps. Luminora is a focused pastel pair — one Light and one Dark variant built around a single shared syntax language and WCAG AA contrast design principles. If you want many brightness steps and a whole-app palette system, Catppuccin may fit better; if you want one calm pair that stays consistent day and night, try Luminora. See the Comparisons page for an honest side-by-side.",
+  },
 ];
 
 export const Route = createFileRoute("/faq")({
@@ -58,13 +86,28 @@ export const Route = createFileRoute("/faq")({
     };
     return {
       meta: [
-        { title: "FAQ — Luminora VS Code Themes" },
+        {
+          title:
+            "Luminora FAQ — Install, Automatic Light/Dark Switching, Readability & Troubleshooting",
+        },
         {
           name: "description",
           content:
-            "Answers to common questions about Luminora VS Code themes, installation, light/dark consistency, readability, and comparisons.",
+            "Answers about Luminora VS Code themes: how to install, how to auto-switch between Light and Dark with your OS, WCAG AA design principles, the palette, and fixes when a theme does not appear in the picker.",
+        },
+        { property: "og:title", content: "Luminora FAQ — VS Code Theme Pair Questions Answered" },
+        {
+          property: "og:description",
+          content:
+            "Installation, automatic Light/Dark switching, readability and contrast, the palette, and troubleshooting.",
         },
         { property: "og:url", content: url },
+        { name: "twitter:title", content: "Luminora FAQ — VS Code Theme Pair" },
+        {
+          name: "twitter:description",
+          content:
+            "Install steps, auto Light/Dark switching settings, palette colors, and picker troubleshooting.",
+        },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [{ type: "application/ld+json", children: JSON.stringify(faqSchema) }],
@@ -79,6 +122,7 @@ function FAQPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            level={1}
             title="Questions, calmly answered"
             description="Everything you need to know before bringing Luminora into your editor."
           />
@@ -98,12 +142,26 @@ function FAQPage() {
           </Reveal>
           <Reveal className="mt-10 text-center">
             <p className="text-muted-foreground">
-              Still curious?{" "}
+              Still curious? Read the{" "}
+              <Link
+                to="/guides"
+                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+              >
+                theme guides
+              </Link>
+              , compare Luminora with{" "}
+              <Link
+                to="/comparisons"
+                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+              >
+                popular VS Code themes
+              </Link>
+              , or{" "}
               <Link
                 to="/contact"
                 className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
               >
-                Send us a message
+                send us a message
               </Link>
               .
             </p>

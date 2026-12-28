@@ -10,14 +10,27 @@ export const Route = createFileRoute("/")({
   head: () => {
     const softwareSchema = {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "Luminora",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "Windows, macOS, Linux",
-      description: siteConfig.description,
-      url: siteConfig.siteUrl,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      downloadUrl: siteConfig.links.marketplace,
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": `${siteConfig.siteUrl}/#website`,
+          name: "Luminora",
+          url: siteConfig.siteUrl,
+          description: siteConfig.description,
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": `${siteConfig.siteUrl}/#software`,
+          name: "Luminora",
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "Windows, macOS, Linux",
+          description: siteConfig.description,
+          url: siteConfig.siteUrl,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          downloadUrl: siteConfig.links.marketplace,
+          isPartOf: { "@id": `${siteConfig.siteUrl}/#website` },
+        },
+      ],
     };
     return {
       meta: [
@@ -294,6 +307,39 @@ function HomePage() {
               </Reveal>
             ))}
           </div>
+          <Reveal className="mt-12 text-center">
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              New to Luminora?{" "}
+              <Link
+                to="/comparisons"
+                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+              >
+                Compare it with Catppuccin, Dracula, and more
+              </Link>
+              , read the{" "}
+              <Link
+                to="/guides"
+                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+              >
+                readability and auto-switching guides
+              </Link>
+              , see{" "}
+              <Link
+                to="/use-cases"
+                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+              >
+                where a theme pair fits
+              </Link>
+              , or start with the{" "}
+              <Link
+                to="/faq"
+                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+              >
+                FAQ
+              </Link>
+              .
+            </p>
+          </Reveal>
         </div>
       </section>
 

@@ -9,15 +9,65 @@ export const Route = createFileRoute("/pricing")({
     const url = `${siteConfig.siteUrl}/pricing`;
     return {
       meta: [
-        { title: "Get Started — Luminora VS Code Themes" },
+        { title: "Install Luminora Free — Light & Dark VS Code Theme (Get Started)" },
         {
           name: "description",
           content:
-            "Get started with Luminora, a free Visual Studio Code theme pair. Install Luminora Light or Dark and enjoy a calm, consistent coding experience.",
+            "Install Luminora free from the VS Code Marketplace: open Extensions, search Luminora, install, then pick Luminora Light or Dark with Preferences: Color Theme.",
+        },
+        { property: "og:title", content: "Install Luminora Free — VS Code Theme Pair" },
+        {
+          property: "og:description",
+          content:
+            "Free on the Marketplace. Four quick steps to a calm, consistent Light/Dark VS Code theme.",
         },
         { property: "og:url", content: url },
+        { name: "twitter:title", content: "Install Luminora Free — Light & Dark VS Code Theme" },
+        {
+          name: "twitter:description",
+          content:
+            "Free on the VS Code Marketplace. Install in under a minute, choose Light or Dark.",
+        },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            name: "How to install the Luminora theme in Visual Studio Code",
+            description:
+              "Install Luminora Light or Luminora Dark from the VS Code Marketplace and select it with Preferences: Color Theme.",
+            step: [
+              {
+                "@type": "HowToStep",
+                position: 1,
+                name: "Open Extensions",
+                text: "In Visual Studio Code, open the Extensions view from the sidebar or press Ctrl+Shift+X / Cmd+Shift+X.",
+              },
+              {
+                "@type": "HowToStep",
+                position: 2,
+                name: "Search for Luminora",
+                text: "Type “Luminora” in the Extensions search field and locate the Luminora Theme listing.",
+              },
+              {
+                "@type": "HowToStep",
+                position: 3,
+                name: "Install the theme",
+                text: "Click Install. Installing makes the theme available; it does not activate it automatically.",
+              },
+              {
+                "@type": "HowToStep",
+                position: 4,
+                name: "Select a variant",
+                text: "Open the Command Palette and choose “Preferences: Color Theme”, then select Luminora Light or Luminora Dark.",
+              },
+            ],
+          }),
+        },
+      ],
     };
   },
   component: GetStartedPage,
@@ -55,6 +105,7 @@ function GetStartedPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            level={1}
             title="Bring Luminora to your editor"
             description="Luminora is available as a Visual Studio Code theme. Start with the free theme, choose Light or Dark, and keep the same calm syntax language."
           />
