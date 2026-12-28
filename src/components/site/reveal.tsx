@@ -1,4 +1,7 @@
-/** Convenience wrapper for scroll-reveal items. The observer hook lives in `@/hooks/use-scroll-reveal`. */
+import { useCallback, useState } from "react";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+
+/** Scroll-reveal wrapper: observes itself and fades/slides in on first view. */
 export function Reveal({
   children,
   className = "",
@@ -10,8 +13,16 @@ export function Reveal({
   delay?: number;
   as?: "div" | "section" | "article" | "li" | "figure";
 }) {
+  const [node, setNode] = useState<HTMLElement | null>(null);
+  const setRef = useCallback((el: HTMLElement | null) => setNode(el), []);
+  const visible = useScrollReveal(node);
+
   return (
-    <Tag className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+    <Tag
+      ref={setRef}
+      className={`reveal${visible ? " is-visible" : ""} ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
       {children}
     </Tag>
   );

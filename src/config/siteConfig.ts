@@ -27,7 +27,7 @@ export const siteConfig = {
       "https://marketplace.visualstudio.com/items?itemName=ukown812.luminora-theme",
   },
   contact: {
-    email: (env["VITE_CONTACT_EMAIL"] as string | undefined) || "info.canvasbuilds@gmail.com",
+    email: (env["VITE_CONTACT_EMAIL"] as string | undefined) || "work.jayjogane@gmail.com",
     formEndpoint: (env["VITE_CONTACT_FORM_ENDPOINT"] as string | undefined) || "",
   },
   newsletter: {
