@@ -1,15 +1,14 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useFocusTrap } from "@/hooks/use-focus-trap";
+import { siteConfig } from "@/config/siteConfig";
 
 const NAV_LINKS = [
-  { to: "/", label: "Home" },
   { to: "/features", label: "Features" },
   { to: "/themes", label: "Themes" },
   { to: "/comparisons", label: "Compare" },
   { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
 ] as const;
 
 export function Navbar() {
@@ -20,8 +19,10 @@ export function Navbar() {
   const closeMenu = useCallback(() => setOpen(false), []);
   useFocusTrap(headerRef, open, closeMenu);
 
+  const isPricing = pathname === "/pricing";
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -41,57 +42,74 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      className={`fixed inset-x-0 top-0 z-60 transition-all duration-300 ${
-        scrolled ? "lum-glass border-b border-border/60 shadow-sm" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+        isPricing
+          ? "h-[81px] border-b border-hairline bg-surface/95 backdrop-blur-md"
+          : scrolled
+            ? "h-20 border-b border-hairline bg-canvas/90 backdrop-blur-md"
+            : "h-20 bg-canvas"
       }`}
     >
       <nav
-        className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-full max-w-[1400px] items-center justify-between px-6 sm:px-8"
         aria-label="Primary"
       >
-        <Link to="/" className="group inline-flex items-center gap-2.5" aria-label="Luminora home">
-          <img
-            src="/icon.png"
-            alt=""
-            aria-hidden="true"
-            width={40}
-            height={40}
-            className="h-10 w-10 transition-transform duration-300 group-hover:scale-105"
-          />
-          <span className="font-display text-2xl font-semibold tracking-tight text-foreground">
-            Luminora
-          </span>
-        </Link>
+        <div className="flex items-center gap-10">
+          <Link
+            to="/"
+            className="group inline-flex items-center gap-2.5"
+            aria-label="Luminora home"
+          >
+            <img
+              src="/icon.png"
+              alt=""
+              aria-hidden="true"
+              width={30}
+              height={30}
+              className="h-7 w-7 rounded-lg transition-transform duration-200 group-hover:scale-105"
+            />
+            <span className="font-display text-xl font-medium tracking-[-0.02em] text-ink">
+              Luminora
+            </span>
+          </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.map((link) => {
-            const active = pathname === link.to;
-            return (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                  active
-                    ? "bg-lum-blue/20 text-foreground"
-                    : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+          <div className="hidden items-center gap-7 lg:flex">
+            {NAV_LINKS.map((link) => {
+              const active = pathname === link.to;
+              return (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className={`text-[16px] font-semibold leading-4 transition-colors ${
+                    active ? "text-ink" : "text-ink-soft hover:text-ink"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-5">
+          <a
+            href={siteConfig.links.marketplace}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="hidden text-[15px] font-medium text-ink-soft transition-colors hover:text-ink md:inline-flex"
+          >
+            Marketplace
+          </a>
           <Link
             to="/pricing"
-            className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition hover:scale-[1.02] md:inline-flex"
+            className="sketch-pill hidden h-[47px] items-center gap-2.5 rounded-[24px] pl-6 pr-4 text-[16px] font-semibold md:inline-flex"
           >
-            Get Started
+            <span>Get started</span>
+            <Download size={16} strokeWidth={2.2} aria-hidden="true" />
           </Link>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border/70 bg-background/60 text-foreground transition hover:bg-accent lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-surface text-ink transition hover:bg-mist lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -104,19 +122,19 @@ export function Navbar() {
 
       <div
         id="mobile-nav"
-        className={`lum-glass border-t border-border/50 lg:hidden ${open ? "block" : "hidden"}`}
+        className={`border-b border-hairline bg-surface px-6 py-5 shadow-lg lg:hidden ${
+          open ? "block" : "hidden"
+        }`}
       >
-        <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
-          {NAV_LINKS.map((link) => {
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-1">
+          {[...NAV_LINKS, { to: "/contact" as const, label: "Contact" }].map((link) => {
             const active = pathname === link.to;
             return (
               <Link
                 key={link.to}
                 to={link.to}
-                className={`rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
-                  active
-                    ? "bg-lum-blue/20 text-foreground"
-                    : "text-muted-foreground hover:bg-accent/60"
+                className={`rounded-xl px-4 py-3 text-[16px] font-semibold transition-colors ${
+                  active ? "bg-canvas text-ink" : "text-ink-soft hover:bg-canvas"
                 }`}
               >
                 {link.label}
@@ -125,9 +143,10 @@ export function Navbar() {
           })}
           <Link
             to="/pricing"
-            className="mt-2 inline-flex items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
+            className="sketch-pill mt-3 inline-flex h-[47px] items-center justify-center gap-2 rounded-[24px] px-6 text-[16px] font-semibold"
           >
-            Get Started
+            Get started
+            <Download size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>

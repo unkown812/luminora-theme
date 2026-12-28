@@ -14,6 +14,8 @@ export function BackToTop() {
 
   return (
     <button
+      type="button"
+      tabIndex={show ? 0 : -1}
       aria-label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       className={`fixed bottom-6 right-6 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-lum-indigo/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${

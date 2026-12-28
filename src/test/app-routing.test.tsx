@@ -14,4 +14,25 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  // Guards drift between the route files, public/sitemap.xml, and the footer/nav links.
+  it.each([
+    "/",
+    "/features",
+    "/themes",
+    "/comparisons",
+    "/about",
+    "/gallery",
+    "/pricing",
+    "/contact",
+    "/faq",
+    "/guides",
+    "/use-cases",
+  ])("matches a page for %s", (path) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes(path);
+
+    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  });
 });

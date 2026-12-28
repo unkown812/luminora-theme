@@ -4,14 +4,14 @@
 
 ## Implement Now (Codebase)
 
-| Opportunity | Intent | Target Page | Implementation | Priority |
-|---|---|---|---|---|
-| Canonical + OG URL metadata | Technical SEO | All routes | Add `canonical` and `og:url` using `siteConfig.siteUrl` | High |
-| JSON-LD structured data | AEO/GEO/SEO | Home, FAQ, Pricing | Add WebSite, SoftwareApplication, FAQPage schema | High |
-| Comparison page | Commercial/informational | `/comparisons` | Honest comparison vs popular themes; internal links | High |
-| FAQ expansion | Informational | `/faq` | Add readability, light/dark consistency, alternatives, accessibility-minded questions | High |
-| Sitemap update | Technical SEO | `public/sitemap.xml` | Add `/comparisons` | High |
-| Internal linking | SEO/UX | Home, Themes, FAQ, Footer/Nav as appropriate | Link to comparisons and key pages | Medium |
+| Opportunity                 | Intent                   | Target Page                                  | Implementation                                                                        | Priority |
+| --------------------------- | ------------------------ | -------------------------------------------- | ------------------------------------------------------------------------------------- | -------- |
+| Canonical + OG URL metadata | Technical SEO            | All routes                                   | Add `canonical` and `og:url` using `siteConfig.siteUrl`                               | High     |
+| JSON-LD structured data     | AEO/GEO/SEO              | Home, FAQ, Pricing                           | Add WebSite, SoftwareApplication, FAQPage schema                                      | High     |
+| Comparison page             | Commercial/informational | `/comparisons`                               | Honest comparison vs popular themes; internal links                                   | High     |
+| FAQ expansion               | Informational            | `/faq`                                       | Add readability, light/dark consistency, alternatives, accessibility-minded questions | High     |
+| Sitemap update              | Technical SEO            | `public/sitemap.xml`                         | Add `/comparisons`                                                                    | High     |
+| Internal linking            | SEO/UX                   | Home, Themes, FAQ, Footer/Nav as appropriate | Link to comparisons and key pages                                                     | Medium   |
 
 ## Future Opportunities (Content/Docs)
 

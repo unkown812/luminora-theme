@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-28T08:05:04.647Z",
+        "reason": "Required by sketch/DESIGN.md typography system"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "newsreader",
+        "createdAt": "2026-12-28T08:05:04.731Z",
+        "reason": "Recommended open-source Reckless substitute in sketch/DESIGN.md"
+      }
+    ]
+  }
+}

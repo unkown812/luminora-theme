@@ -88,8 +88,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Luminora is a carefully crafted Visual Studio Code theme pair designed for readability, accessibility, and a calm coding experience across Light and Dark modes.",
       },
       { name: "author", content: "Luminora" },
-      { name: "theme-color", content: "#9ECAD6" },
-      { name: "google-site-verification=iBa7wIDQ9dhwM98pkgWUoy_KQCMCNRap73qb5Tvsy8Y" },
+      { name: "theme-color", content: "#f5f5f5" },
+      { name: "google-site-verification", content: "iBa7wIDQ9dhwM98pkgWUoy_KQCMCNRap73qb5Tvsy8Y" },
       { property: "og:title", content: "Luminora — VS Code Themes" },
       {
         property: "og:description",
@@ -112,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap",
       },
     ],
   }),

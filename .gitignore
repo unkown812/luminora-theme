@@ -21,6 +21,14 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Env files (public placeholders live in .env.example)
+.env
+.env.*
+!.env.example
+
+# Generated video/marketing output
+brag-output/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

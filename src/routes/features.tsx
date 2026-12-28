@@ -1,8 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Accessibility, Eye, Layers, Palette, RefreshCcw, Zap } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ChevronRight } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
-import { SectionHeading } from "@/components/site/section-heading";
-import { StatCounter } from "@/components/site/stat-counter";
 import { siteConfig } from "@/config/siteConfig";
 
 export const Route = createFileRoute("/features")({
@@ -17,6 +15,8 @@ export const Route = createFileRoute("/features")({
             "Discover the features that make Luminora a calm, readable, and accessible VS Code theme pair.",
         },
         { property: "og:url", content: url },
+        { property: "og:image", content: `${siteConfig.siteUrl}/og-image.png` },
+        { name: "twitter:image", content: `${siteConfig.siteUrl}/og-image.png` },
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -24,62 +24,117 @@ export const Route = createFileRoute("/features")({
   component: FeaturesPage,
 });
 
-const FEATURES = [
+const HIGHLIGHTS = [
+  "Light & Dark pair",
+  "Unified syntax",
+  "Accessibility minded",
+  "Quiet editor chrome",
+  "Zero setup",
+  "Free on Marketplace",
+];
+
+const FEATURE_CELLS = [
   {
-    icon: Eye,
+    chip: "SYNTAX",
     title: "Readability tuned",
-    text: "Token colors are chosen for fast scanning, not just aesthetics. Structure pops, noise fades.",
+    text: "Token colors are chosen for fast scanning, so structure stands out and visual noise fades.",
   },
   {
-    icon: Palette,
+    chip: "PAIR",
     title: "Unified syntax language",
     text: "Light and Dark share the same semantic color mapping so your muscle memory stays intact.",
   },
   {
-    icon: Accessibility,
+    chip: "CONTRAST",
     title: "Accessibility minded",
-    text: "Contrast and color roles are balanced to support a wider range of visual needs.",
+    text: "Balanced foreground and background contrast supports comfortable reading across long sessions.",
   },
   {
-    icon: Layers,
+    chip: "WORKBENCH",
     title: "UI harmony",
-    text: "Editor chrome, panels, and syntax all belong to the same visual system — no clashing accents.",
+    text: "Activity bar, sidebar, status bar, and tabs belong to the same calm visual system.",
   },
   {
-    icon: RefreshCcw,
-    title: "Consistent updates",
-    text: "We refine Luminora based on real developer feedback and evolving VS Code UI patterns.",
+    chip: "WORKFLOW",
+    title: "Instant theme switching",
+    text: "Switch between Luminora Light and Dark in seconds with the VS Code theme picker.",
+    keys: ["⌘", "K", "⌘", "T"],
   },
   {
-    icon: Zap,
-    title: "Lightweight install",
-    text: "No setup rituals. Install, pick Light or Dark, and get back to building something great.",
+    chip: "INSTALL",
+    title: "Lightweight & free",
+    text: "No configuration files or companion extensions required. Install and start coding.",
   },
 ];
 
 function FeaturesPage() {
   return (
-    <div className="pb-20 sm:pb-28">
-      <section className="lum-gradient-soft py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="The details that make it feel right"
-            description="Luminora's magic is in the small, careful choices — the ones you feel after an hour of coding, not just in a screenshot."
-          />
-          <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {FEATURES.map((f, i) => (
-              <Reveal key={f.title} delay={i * 80}>
-                <article className="h-full rounded-[1.75rem] border border-border/60 bg-card/75 p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                  <f.icon
-                    size={24}
-                    strokeWidth={1.75}
-                    className="text-lum-indigo dark:text-lum-blue"
-                    aria-hidden="true"
-                  />
-                  <h3 className="mt-5 font-display text-xl font-semibold text-foreground">
-                    {f.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
+    <div className="bg-canvas-soft">
+      {/* Announcement Ribbon */}
+      <div className="flex min-h-[64px] items-center justify-center bg-ink px-6 py-3 text-center text-[15px] text-canvas-soft">
+        <p>
+          <strong className="font-semibold text-white">Luminora for VS Code:</strong> Two harmonized
+          themes with one shared syntax language.{" "}
+          <Link to="/themes" className="ml-1 underline underline-offset-4 hover:text-white">
+            Explore themes
+          </Link>
+        </p>
+      </div>
+
+      {/* Hero */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
+          <Reveal className="max-w-[780px]">
+            <h1 className="font-display text-[48px] font-medium leading-[1.02] tracking-[-1.5px] text-ink sm:text-[64px] lg:text-[76px] lg:leading-[76px]">
+              The details that make it feel right.
+            </h1>
+            <p className="mt-6 text-[18px] leading-[28px] text-ink-muted sm:text-[22px] sm:leading-[32px]">
+              Luminora&apos;s craft is in the small, deliberate choices — the ones you feel after an
+              hour of coding, not just in a quick preview.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-2.5">
+              <span className="mr-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+                Highlights:
+              </span>
+              {HIGHLIGHTS.map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex h-8 items-center rounded-full bg-chip-fill px-3 text-[14px] font-medium text-ink"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Hairline Feature Grid (right & bottom rules only) */}
+      <section className="border-t border-hairline">
+        <div className="mx-auto max-w-[1200px]">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3">
+            {FEATURE_CELLS.map((cell, i) => (
+              <Reveal key={cell.title} delay={i * 50}>
+                <article className="flex h-full flex-col justify-between border-b border-r border-hairline bg-canvas-soft px-8 py-9 sm:px-11 sm:py-10">
+                  <div>
+                    <span className="inline-flex h-5 items-center rounded-full bg-hairline px-2 text-[11px] font-semibold uppercase tracking-[0.04em] text-ink-soft">
+                      {cell.chip}
+                    </span>
+                    <h2 className="mt-4 flex items-center gap-1.5 font-sans text-[19px] font-semibold text-ink">
+                      {cell.title}
+                      <ChevronRight size={16} className="text-ink-muted" aria-hidden="true" />
+                    </h2>
+                    <p className="mt-2.5 text-[16px] leading-[24px] text-ink-muted">{cell.text}</p>
+                  </div>
+                  {cell.keys && (
+                    <div className="mt-5 flex items-center gap-1.5">
+                      {cell.keys.map((k, idx) => (
+                        <kbd key={`${k}-${idx}`} className="sketch-keycap font-sans">
+                          {k}
+                        </kbd>
+                      ))}
+                    </div>
+                  )}
                 </article>
               </Reveal>
             ))}
@@ -87,17 +142,27 @@ function FeaturesPage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
-          {[
-            { value: 2, suffix: "", label: "Theme modes" },
-            { value: 1, suffix: "", label: "Shared syntax language" },
-            { value: 0, prefix: "$", suffix: "", label: "To install" },
-          ].map((s) => (
-            <Reveal key={s.label}>
-              <StatCounter {...s} />
-            </Reveal>
-          ))}
+      {/* Closing Sunset Halo CTA */}
+      <section className="py-24 text-center">
+        <div className="mx-auto max-w-[680px] px-6">
+          <Reveal>
+            <h2 className="font-display text-[40px] font-medium leading-[1.05] tracking-[-1.2px] text-ink sm:text-[56px] sm:leading-[56px]">
+              Try Luminora in your editor.
+            </h2>
+            <p className="mt-4 text-[18px] leading-[28px] text-ink-muted">
+              Free on the Visual Studio Code Marketplace.
+            </p>
+            <div className="mt-8 flex justify-center">
+              <span className="sketch-halo-sunset">
+                <Link
+                  to="/pricing"
+                  className="sketch-pill inline-flex h-[47px] items-center rounded-[24px] px-7 text-[16px] font-semibold"
+                >
+                  Get started for free
+                </Link>
+              </span>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

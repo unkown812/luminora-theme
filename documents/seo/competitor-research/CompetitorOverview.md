@@ -15,20 +15,20 @@
 
 ## Competitor Database
 
-| Competitor | Website / Listing | Category | Target Audience | Main Offering | Relevance |
-|---|---|---|---|---|---|
-| One Dark Pro | https://marketplace.visualstudio.com/items?itemName=zhuangtongfa.Material-theme | Direct | General VS Code users | Atom One Dark-inspired dark theme family | High |
-| GitHub Theme | https://marketplace.visualstudio.com/items?itemName=GitHub.github-vscode-theme | Direct | GitHub/VS Code users, light+dark users | Official GitHub-looking light/dark themes | High |
-| Dracula Official | https://draculatheme.com/visual-studio-code | Direct | Developers wanting bold dark aesthetic | High-contrast purple/pink dark theme, broad ecosystem | High |
-| Catppuccin | https://catppuccin.com/ | Direct | Pastel/aesthetic theme users | Pastel theme flavors (Latte/Frappe/Macchiato/Mocha) | High |
-| Tokyo Night | https://marketplace.visualstudio.com/items?itemName=enkia.tokyo-night | Direct | Dark/modern aesthetic users | Blue/purple night-inspired theme variants | High |
-| Nord | https://www.nordtheme.com/ | Direct | Minimal/calm users | Arctic, muted blue-grey palette | High |
-| Night Owl | https://marketplace.visualstudio.com/items?itemName=sdras.night-owl | Direct | Night coding / accessibility-minded users | Dark/light theme designed for night use | High |
-| Rosé Pine | https://rosepinetheme.com/ | Direct | Aesthetic/minimal users | Muted rose/pine palette with variants | Medium-High |
-| Ayu | https://marketplace.visualstudio.com/items?itemName=teabyii.ayu | Direct | Minimal theme users | Light/dark/mirage minimal themes | Medium |
-| Gruvbox | https://marketplace.visualstudio.com/items?itemName=jdinhlife.gruvbox | Direct | Warm/retro theme users | Warm earthy dark/light variants | Medium |
-| Monokai Pro | https://monokai.pro/ | Direct/Commercial | Sublime/Monokai fans | Premium Monokai variants | Medium |
-| Solarized | https://ethanschoonover.com/solarized/ | Indirect/Classic | Readability/contrast-conscious users | Scientifically designed palette | Medium |
+| Competitor       | Website / Listing                                                               | Category          | Target Audience                           | Main Offering                                         | Relevance   |
+| ---------------- | ------------------------------------------------------------------------------- | ----------------- | ----------------------------------------- | ----------------------------------------------------- | ----------- |
+| One Dark Pro     | https://marketplace.visualstudio.com/items?itemName=zhuangtongfa.Material-theme | Direct            | General VS Code users                     | Atom One Dark-inspired dark theme family              | High        |
+| GitHub Theme     | https://marketplace.visualstudio.com/items?itemName=GitHub.github-vscode-theme  | Direct            | GitHub/VS Code users, light+dark users    | Official GitHub-looking light/dark themes             | High        |
+| Dracula Official | https://draculatheme.com/visual-studio-code                                     | Direct            | Developers wanting bold dark aesthetic    | High-contrast purple/pink dark theme, broad ecosystem | High        |
+| Catppuccin       | https://catppuccin.com/                                                         | Direct            | Pastel/aesthetic theme users              | Pastel theme flavors (Latte/Frappe/Macchiato/Mocha)   | High        |
+| Tokyo Night      | https://marketplace.visualstudio.com/items?itemName=enkia.tokyo-night           | Direct            | Dark/modern aesthetic users               | Blue/purple night-inspired theme variants             | High        |
+| Nord             | https://www.nordtheme.com/                                                      | Direct            | Minimal/calm users                        | Arctic, muted blue-grey palette                       | High        |
+| Night Owl        | https://marketplace.visualstudio.com/items?itemName=sdras.night-owl             | Direct            | Night coding / accessibility-minded users | Dark/light theme designed for night use               | High        |
+| Rosé Pine        | https://rosepinetheme.com/                                                      | Direct            | Aesthetic/minimal users                   | Muted rose/pine palette with variants                 | Medium-High |
+| Ayu              | https://marketplace.visualstudio.com/items?itemName=teabyii.ayu                 | Direct            | Minimal theme users                       | Light/dark/mirage minimal themes                      | Medium      |
+| Gruvbox          | https://marketplace.visualstudio.com/items?itemName=jdinhlife.gruvbox           | Direct            | Warm/retro theme users                    | Warm earthy dark/light variants                       | Medium      |
+| Monokai Pro      | https://monokai.pro/                                                            | Direct/Commercial | Sublime/Monokai fans                      | Premium Monokai variants                              | Medium      |
+| Solarized        | https://ethanschoonover.com/solarized/                                          | Indirect/Classic  | Readability/contrast-conscious users      | Scientifically designed palette                       | Medium      |
 
 ## Observed Positioning Patterns
 
@@ -39,4 +39,4 @@
 
 ## Strategic Takeaway
 
-Luminora should compete on **calm readability + consistent Light/Dark syntax language + pastel aesthetic**. It should not claim “best”, “most accessible”, or “eye-strain cure”. The best opportunity is to own clear, honest queries around *consistent light/dark VS Code theme*, *calm pastel VS Code theme*, *readable VS Code theme pair*, and comparison/alternative intent.
+Luminora should compete on **calm readability + consistent Light/Dark syntax language + pastel aesthetic**. It should not claim “best”, “most accessible”, or “eye-strain cure”. The best opportunity is to own clear, honest queries around _consistent light/dark VS Code theme_, _calm pastel VS Code theme_, _readable VS Code theme pair_, and comparison/alternative intent.

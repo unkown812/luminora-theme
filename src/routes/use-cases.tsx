@@ -16,6 +16,8 @@ export const Route = createFileRoute("/use-cases")({
             "See where Luminora fits: day/night coding, long sessions, readability-focused workflows, and developers who want consistent light and dark syntax.",
         },
         { property: "og:url", content: url },
+        { property: "og:image", content: `${siteConfig.siteUrl}/og-image.png` },
+        { name: "twitter:image", content: `${siteConfig.siteUrl}/og-image.png` },
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -52,6 +54,7 @@ function UseCasesPage() {
       <section className="lum-gradient-soft py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            as="h1"
             title="Where Luminora fits best"
             description="Common workflows and environments where a calm, consistent VS Code theme pair is useful."
           />
