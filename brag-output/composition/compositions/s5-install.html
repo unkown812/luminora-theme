@@ -1,0 +1,211 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #fefdfc;
+      overflow: hidden;
+    }
+    .s5-clip {
+      position: absolute;
+      inset: 0;
+    }
+    .s5-inner {
+      width: 100%;
+      height: 100%;
+    }
+    .s5-label {
+      position: absolute;
+      top: 310px;
+      left: 190px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #b83425;
+    }
+    .s5-title {
+      position: absolute;
+      top: 365px;
+      left: 190px;
+      width: 700px;
+      font-family: "Inter", sans-serif;
+      font-size: 52px;
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      color: #25221e;
+    }
+    .s5-steps {
+      position: absolute;
+      top: 580px;
+      left: 190px;
+      width: 700px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .s5-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+      padding: 20px 24px;
+      background: #ffffff;
+      border: 1px solid #e4e4e4;
+      border-radius: 8px;
+    }
+    .s5-num {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #b83425;
+      min-width: 52px;
+    }
+    .s5-step-title {
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: #25221e;
+      line-height: 1.25;
+    }
+    .s5-step-sub {
+      margin-top: 4px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      color: #6f6c69;
+      line-height: 1.35;
+    }
+    .s5-pill {
+      position: absolute;
+      top: 1150px;
+      left: 190px;
+      width: 700px;
+      display: flex;
+      justify-content: center;
+    }
+    .s5-pill-inner {
+      background: #cc4030;
+      color: #ffffff;
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+      padding: 18px 44px;
+      border-radius: 8px;
+    }
+  </style>
+  <div id="root" data-composition-id="s5-install" data-width="1080" data-height="1920">
+    <div
+      id="s5-label-clip"
+      class="clip s5-clip"
+      data-start="0"
+      data-duration="3.6"
+      data-track-index="1"
+    >
+      <div id="s5-label-inner" class="s5-inner">
+        <div class="s5-label">INSTALL FROM THE MARKETPLACE</div>
+      </div>
+    </div>
+    <div
+      id="s5-title-clip"
+      class="clip s5-clip"
+      data-start="0"
+      data-duration="3.6"
+      data-track-index="2"
+    >
+      <div id="s5-title-inner" class="s5-inner">
+        <h1 class="s5-title">Install Luminora in Visual Studio Code</h1>
+      </div>
+    </div>
+    <div
+      id="s5-steps-clip"
+      class="clip s5-clip"
+      data-start="0"
+      data-duration="3.6"
+      data-track-index="3"
+    >
+      <div id="s5-steps-inner" class="s5-inner">
+        <div class="s5-steps">
+          <div id="s5-step-1" class="s5-step">
+            <span class="s5-num">01</span>
+            <div>
+              <div class="s5-step-title">Open Extensions</div>
+              <div class="s5-step-sub">Ctrl+Shift+X / Cmd+Shift+X</div>
+            </div>
+          </div>
+          <div id="s5-step-2" class="s5-step">
+            <span class="s5-num">02</span>
+            <div><div class="s5-step-title">Search for Luminora</div></div>
+          </div>
+          <div id="s5-step-3" class="s5-step">
+            <span class="s5-num">03</span>
+            <div><div class="s5-step-title">Install the theme</div></div>
+          </div>
+          <div id="s5-step-4" class="s5-step">
+            <span class="s5-num">04</span>
+            <div>
+              <div class="s5-step-title">Preferences: Color Theme</div>
+              <div class="s5-step-sub">Luminora Light or Dark</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      id="s5-pill-clip"
+      class="clip s5-clip"
+      data-start="0"
+      data-duration="3.6"
+      data-track-index="4"
+    >
+      <div id="s5-pill-inner-clip" class="s5-inner">
+        <div class="s5-pill"><span class="s5-pill-inner">Install in VS Code</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#s5-label-inner",
+      { opacity: 0, filter: "blur(5px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" },
+      0.05,
+    );
+    tl.fromTo(
+      "#s5-title-inner",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power4.out" },
+      0.15,
+    );
+    tl.fromTo(
+      "#s5-step-1",
+      { opacity: 0, x: -20 },
+      { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" },
+      0.25,
+    );
+    tl.fromTo(
+      "#s5-step-2",
+      { opacity: 0, x: -20 },
+      { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" },
+      0.95,
+    );
+    tl.fromTo(
+      "#s5-step-3",
+      { opacity: 0, x: -20 },
+      { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" },
+      1.6,
+    );
+    tl.fromTo(
+      "#s5-step-4",
+      { opacity: 0, x: -20 },
+      { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" },
+      2.15,
+    );
+    tl.fromTo(
+      "#s5-pill-inner-clip",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" },
+      2.15,
+    );
+    window.__timelines["s5-install"] = tl;
+  </script>
+</template>

@@ -1,0 +1,139 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #fefdfc;
+      overflow: hidden;
+    }
+    .s3-clip {
+      position: absolute;
+      inset: 0;
+    }
+    .s3-inner {
+      width: 100%;
+      height: 100%;
+    }
+    .s3-label {
+      position: absolute;
+      top: 310px;
+      left: 190px;
+      width: 700px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #b83425;
+    }
+    .s3-title {
+      position: absolute;
+      top: 365px;
+      left: 190px;
+      width: 700px;
+      font-family: "Inter", sans-serif;
+      font-size: 50px;
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      color: #25221e;
+    }
+    .s3-plate {
+      position: absolute;
+      top: 480px;
+      left: 190px;
+      width: 700px;
+      height: 751px;
+      background: #ffffff;
+      border: 1px solid #e4e4e4;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .s3-swatches {
+      display: block;
+      width: 700px;
+      height: 751px;
+    }
+    .s3-scan {
+      position: absolute;
+      top: 480px;
+      left: 190px;
+      width: 700px;
+      height: 4px;
+      background: #cc4030;
+      border-radius: 2px;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s3-colorimetry" data-width="1080" data-height="1920">
+    <div
+      id="s3-label-clip"
+      class="clip s3-clip"
+      data-start="0"
+      data-duration="4.4"
+      data-track-index="1"
+    >
+      <div id="s3-label-inner" class="s3-inner">
+        <div class="s3-label">COLORIMETRY INDEX · SYNTAX SPECIMEN</div>
+      </div>
+    </div>
+    <div
+      id="s3-title-clip"
+      class="clip s3-clip"
+      data-start="0"
+      data-duration="4.4"
+      data-track-index="2"
+    >
+      <div id="s3-title-inner" class="s3-inner">
+        <h1 class="s3-title">Contrast &amp; color roles<br />(WCAG AA / AAA)</h1>
+      </div>
+    </div>
+    <div
+      id="s3-plate-clip"
+      class="clip s3-clip"
+      data-start="0"
+      data-duration="4.4"
+      data-track-index="3"
+    >
+      <div id="s3-plate-inner" class="s3-inner">
+        <div id="s3-plate" class="s3-plate">
+          <img
+            class="s3-swatches"
+            src="assets/images/swatches-cards.png"
+            alt="Luminora colorimetry index with WCAG contrast ratios"
+          />
+        </div>
+        <div id="s3-scan" class="s3-scan"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#s3-label-inner",
+      { opacity: 0, filter: "blur(5px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" },
+      0.1,
+    );
+    tl.fromTo(
+      "#s3-title-inner",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power4.out" },
+      0.25,
+    );
+    tl.fromTo(
+      "#s3-plate",
+      { opacity: 0, y: 36 },
+      { opacity: 1, y: 0, duration: 0.65, ease: "power4.out" },
+      0.55,
+    );
+    // beat-locked: 8.74s global = 1.14s local
+    tl.fromTo(
+      "#s3-scan",
+      { opacity: 0, y: 0 },
+      { opacity: 0.9, y: 720, duration: 2.6, ease: "power1.inOut", immediateRender: false },
+      1.14,
+    );
+    tl.to("#s3-scan", { opacity: 0, duration: 0.25, ease: "power2.out" }, 3.74);
+    window.__timelines["s3-colorimetry"] = tl;
+  </script>
+</template>

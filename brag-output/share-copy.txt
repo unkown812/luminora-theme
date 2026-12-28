@@ -1,0 +1,1 @@
+Your theme shouldn't change what a keyword means just because the sun went down. Luminora keeps one syntax color language across Light and Dark — with WCAG AA/AAA contrast ratios to prove it. Free on the VS Code Marketplace.
