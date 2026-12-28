@@ -135,14 +135,14 @@ Luminora is a product website for a **Visual Studio Code theme pair** built arou
 <details>
 <summary><strong>Browse full marketing asset kit (<code>marketing-assets/</code>)</strong></summary>
 
-| Category | Location | Highlights |
-|---|---|---|
-| **Screenshots** | [`marketing-assets/screenshots/`](./marketing-assets/screenshots/) | Desktop (`2880×1800`) &amp; mobile (`780×1688`) Light/Dark captures across all routes |
-| **Banners** | [`marketing-assets/banners/`](./marketing-assets/banners/) | Launch (`1920×1080`), Overview, Features, Problem–Solution, CTA, Product Hunt (`1270×760`), GitHub (`1280×640`) |
-| **Social Media** | [`marketing-assets/social/`](./marketing-assets/social/) | LinkedIn (`1200×627`, `1584×396`), Instagram (`1080×1080`, `1080×1350`, `1080×1920`), X (`1600×900`), Facebook (`1200×630`) |
-| **Feature Cards** | [`marketing-assets/feature-cards/`](./marketing-assets/feature-cards/) | 4 feature spotlight cards (`1200×900`) |
-| **Device Mockups** | [`marketing-assets/mockups/`](./marketing-assets/mockups/) | Desktop browser frames &amp; dual smartphone mockups |
-| **QR Codes &amp; Exports** | [`marketing-assets/qr-codes/`](./marketing-assets/qr-codes/) &amp; [`exports/`](./marketing-assets/exports/) | Verified QR codes (PNG/SVG), WebP exports, printable PDF kit, and HTML sources |
+| Category                   | Location                                                                                                     | Highlights                                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| **Screenshots**            | [`marketing-assets/screenshots/`](./marketing-assets/screenshots/)                                           | Desktop (`2880×1800`) &amp; mobile (`780×1688`) Light/Dark captures across all routes                                       |
+| **Banners**                | [`marketing-assets/banners/`](./marketing-assets/banners/)                                                   | Launch (`1920×1080`), Overview, Features, Problem–Solution, CTA, Product Hunt (`1270×760`), GitHub (`1280×640`)             |
+| **Social Media**           | [`marketing-assets/social/`](./marketing-assets/social/)                                                     | LinkedIn (`1200×627`, `1584×396`), Instagram (`1080×1080`, `1080×1350`, `1080×1920`), X (`1600×900`), Facebook (`1200×630`) |
+| **Feature Cards**          | [`marketing-assets/feature-cards/`](./marketing-assets/feature-cards/)                                       | 4 feature spotlight cards (`1200×900`)                                                                                      |
+| **Device Mockups**         | [`marketing-assets/mockups/`](./marketing-assets/mockups/)                                                   | Desktop browser frames &amp; dual smartphone mockups                                                                        |
+| **QR Codes &amp; Exports** | [`marketing-assets/qr-codes/`](./marketing-assets/qr-codes/) &amp; [`exports/`](./marketing-assets/exports/) | Verified QR codes (PNG/SVG), WebP exports, printable PDF kit, and HTML sources                                              |
 
 </details>
 
@@ -382,6 +382,11 @@ Recent validation snapshot (from the audit):
 - [TECHNICAL_ARCHITECTURE.md](./TECHNICAL_ARCHITECTURE.md) — Architecture summary
 - [DEPLOYMENT.md](./DEPLOYMENT.md) — Deployment checklist
 - [PROJECT_DESCRIPTION.md](./PROJECT_DESCRIPTION.md) — Product overview
+- [LICENSE](./LICENSE) — MIT License
+- [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) — Community standards
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Contribution guidelines
+- [SECURITY.md](./SECURITY.md) — Security policy and vulnerability reporting
+- [SUPPORT.md](./SUPPORT.md) — Support channels and getting help
 - [documents/CodebaseAudit.md](./documents/CodebaseAudit.md) — Audit report
 
 ---
