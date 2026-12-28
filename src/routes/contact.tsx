@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, MessageSquare, Send, MapPin } from "lucide-react";
+import { Mail, MessageSquare, Send, MapPin, Linkedin, Instagram, User } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
@@ -142,6 +142,21 @@ function ContactPage() {
                       : "Configure marketplace link",
                   },
                   { icon: MapPin, label: "Based", value: "Remote" },
+                  {
+                    icon: Linkedin,
+                    label: "LinkedIn",
+                    value: "linkedin.com/in/jay-jogane",
+                  },
+                  {
+                    icon: Instagram,
+                    label: "Instagram",
+                    value: "@jayjogane.official",
+                  },
+                  {
+                    icon: "User",
+                    label: "Name",
+                    value: "Jay Jogane",
+                  },
                 ].map((item) => (
                   <div key={item.label} className="flex items-start gap-3">
                     <item.icon

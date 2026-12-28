@@ -1,30 +1,47 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 /**
- * Observes elements with the `.reveal` class and adds `is-visible` when they enter
- * the viewport. Call once per page/layout; it re-runs on route changes via the key.
+ * Reports when an element enters the viewport, for scroll-reveal animations.
+ *
+ * Takes the mounted DOM node (via callback ref) rather than querying the
+ * document from a layout effect: a one-shot layout query races the router —
+ * on a cold load it can run before the route content mounts and observe
+ * nothing, leaving content stuck at opacity 0 until a refresh. Re-running
+ * when the node identity changes also covers the node being replaced after
+ * mount (e.g. streamed SSR swapped for the hydrated tree).
  */
-export function useScrollReveal(key?: string) {
+export function useScrollReveal(el: HTMLElement | null) {
+  const [visible, setVisible] = useState(false);
+
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
-    if (prefersReduced) {
-      els.forEach((el) => el.classList.add("is-visible"));
+    if (!el) return;
+    if (
+      typeof window === "undefined" ||
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setVisible(true);
+      return;
+    }
+    // Already on screen at mount: reveal now instead of waiting on the
+    // observer callback, which can lag a cold first paint.
+    const rect = el.getBoundingClientRect();
+    if (rect.bottom > 0 && rect.top < window.innerHeight - 40) {
+      setVisible(true);
       return;
     }
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
       },
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
     );
-    els.forEach((el) => observer.observe(el));
+    observer.observe(el);
     return () => observer.disconnect();
-  }, [key]);
+  }, [el]);
+
+  return visible;
 }

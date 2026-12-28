@@ -3,12 +3,10 @@ import { type ReactNode } from "react";
 import { Navbar } from "./navbar";
 import { Footer } from "./footer";
 import { BackToTop } from "./back-to-top";
-import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
-/** Shared site chrome: nav, footer, and route-change reveal. */
+/** Shared site chrome: nav and footer. Scroll-reveal is owned by `Reveal` itself. */
 export function SiteLayout({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  useScrollReveal(pathname);
 
   // Scroll position is owned by the router (scrollRestoration: true in
   // src/router.tsx): new navigations go to top, back/forward restore.
