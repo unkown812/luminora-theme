@@ -280,7 +280,7 @@ export function LiquidRefractor({
         refract
           ? {
               backdropFilter: dense
-                ? `url(#${filterId}) saturate(1.5) brightness(1.06) blur(5px)`
+                ? `url(#${filterId}) saturate(1.5) brightness(1.06) blur(0.2px)`
                 : `url(#${filterId}) saturate(1.35) brightness(1.05) blur(0.75px)`,
             }
           : undefined
