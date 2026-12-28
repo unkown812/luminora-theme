@@ -38,9 +38,17 @@ export function Footer() {
     }
 
     const endpoint = siteConfig.newsletter.endpoint;
+
+    // No backend — open a pre-filled mailto: so the subscription request lands in Jay's inbox
     if (!endpoint) {
-      setStatus("error");
-      setMessage("Newsletter signups aren’t available yet. Please check back soon.");
+      const subject = encodeURIComponent("Newsletter subscription request");
+      const body = encodeURIComponent(
+        `Hi Jay,\n\nPlease add me to the Luminora newsletter.\n\nEmail: ${email}`,
+      );
+      window.location.href = `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`;
+      setStatus("success");
+      setMessage("Your email client opened — just hit Send to subscribe.");
+      setEmail("");
       return;
     }
 
@@ -73,7 +81,7 @@ export function Footer() {
               Stay up to date with Luminora
             </h3>
             <p className="mt-1.5 text-[15px] leading-6 text-ink-soft">
-              Release notes, syntax refinements, and new editor themes — only when there’s something
+              Release notes, syntax refinements, and new editor themes — only when there's something
               worth sharing.
             </p>
           </div>
