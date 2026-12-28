@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, MessageSquare, Send, MapPin, Linkedin, Instagram, User } from "lucide-react";
+import { Mail, MessageSquare, Send, MapPin, Linkedin, Instagram, User, Github } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
@@ -151,6 +151,11 @@ function ContactPage() {
                     icon: Instagram,
                     label: "Instagram",
                     value: "@jayjogane.official",
+                  },
+                  {
+                    icon: Github,
+                    label: "GitHub",
+                    value: "github.com/unkown812",
                   },
                   {
                     icon: "User",
