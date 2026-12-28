@@ -89,6 +89,65 @@ Luminora is a product website for a **Visual Studio Code theme pair** built arou
 
 ---
 
+<h2 align="center">Visuals &amp; Marketing Assets</h2>
+
+<p align="center">
+  <img src="./marketing-assets/banners/overview/github-readme-banner.png" alt="Luminora — Calm, readable VS Code themes" width="92%" />
+</p>
+
+<p align="center">
+  <em>Authentic captures and promotional visuals from <a href="https://luminora-theme.netlify.app">luminora-theme.netlify.app</a>. Full asset kit documented in <a href="./marketing-assets/README.md">marketing-assets/README.md</a>.</em>
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./marketing-assets/banners/launch/product-launch-banner.png" alt="Luminora Product Launch Banner" width="100%" />
+      <br /><sub><strong>Product Launch Banner</strong> — Light Hero &amp; Dark Preview</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./marketing-assets/banners/overview/product-overview-banner.png" alt="Luminora Product Overview Banner" width="100%" />
+      <br /><sub><strong>Product Overview</strong> — Two Moods, One Syntax Language</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./marketing-assets/screenshots/features/code-preview-light.png" alt="Luminora Light interactive code preview" width="100%" />
+      <br /><sub><strong>Luminora Light</strong> — Live Interactive Editor Preview</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./marketing-assets/screenshots/features/code-preview-dark.png" alt="Luminora Dark interactive code preview" width="100%" />
+      <br /><sub><strong>Luminora Dark</strong> — Live Interactive Editor Preview</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./marketing-assets/mockups/mobile/mobile-smartphone-showcase.png" alt="Luminora Mobile Responsive Showcase" width="100%" />
+      <br /><sub><strong>Mobile Showcase</strong> — Responsive Desktop &amp; Mobile UI</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./marketing-assets/feature-cards/card-consistent-syntax.png" alt="Unified Syntax Language Feature Card" width="100%" />
+      <br /><sub><strong>Feature Spotlight</strong> — Unified Syntax Language</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>Browse full marketing asset kit (<code>marketing-assets/</code>)</strong></summary>
+
+| Category | Location | Highlights |
+|---|---|---|
+| **Screenshots** | [`marketing-assets/screenshots/`](./marketing-assets/screenshots/) | Desktop (`2880×1800`) &amp; mobile (`780×1688`) Light/Dark captures across all routes |
+| **Banners** | [`marketing-assets/banners/`](./marketing-assets/banners/) | Launch (`1920×1080`), Overview, Features, Problem–Solution, CTA, Product Hunt (`1270×760`), GitHub (`1280×640`) |
+| **Social Media** | [`marketing-assets/social/`](./marketing-assets/social/) | LinkedIn (`1200×627`, `1584×396`), Instagram (`1080×1080`, `1080×1350`, `1080×1920`), X (`1600×900`), Facebook (`1200×630`) |
+| **Feature Cards** | [`marketing-assets/feature-cards/`](./marketing-assets/feature-cards/) | 4 feature spotlight cards (`1200×900`) |
+| **Device Mockups** | [`marketing-assets/mockups/`](./marketing-assets/mockups/) | Desktop browser frames &amp; dual smartphone mockups |
+| **QR Codes &amp; Exports** | [`marketing-assets/qr-codes/`](./marketing-assets/qr-codes/) &amp; [`exports/`](./marketing-assets/exports/) | Verified QR codes (PNG/SVG), WebP exports, printable PDF kit, and HTML sources |
+
+</details>
+
+---
+
 <h2 align="center">Technology Stack</h2>
 
 <p align="center">

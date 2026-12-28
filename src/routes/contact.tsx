@@ -10,13 +10,25 @@ export const Route = createFileRoute("/contact")({
     const url = `${siteConfig.siteUrl}/contact`;
     return {
       meta: [
-        { title: "Contact — Luminora VS Code Themes" },
+        { title: "Contact Luminora — Theme Support, Contrast Feedback & Questions" },
         {
           name: "description",
-          content: "Get in touch with the Luminora team for support, feedback, or theme questions.",
+          content:
+            "Get in touch with the Luminora team for support, readability or contrast feedback, and theme questions. Include your editor, OS, and screenshots when reporting contrast issues.",
+        },
+        { property: "og:title", content: "Contact Luminora — Support & Feedback" },
+        {
+          property: "og:description",
+          content:
+            "Send theme support questions or readability/contrast feedback to the Luminora team.",
         },
         { property: "og:url", content: url },
         { property: "og:image", content: `${siteConfig.siteUrl}/og-image.png` },
+        { name: "twitter:title", content: "Contact Luminora" },
+        {
+          name: "twitter:description",
+          content: "Theme support and readability feedback for the Luminora VS Code theme pair.",
+        },
         { name: "twitter:image", content: `${siteConfig.siteUrl}/og-image.png` },
       ],
       links: [{ rel: "canonical", href: url }],

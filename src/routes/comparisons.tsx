@@ -9,11 +9,14 @@ export const Route = createFileRoute("/comparisons")({
     const url = `${siteConfig.siteUrl}/comparisons`;
     return {
       meta: [
-        { title: "Luminora vs Popular VS Code Themes — Honest Comparison" },
+        {
+          title:
+            "Luminora vs Catppuccin, Dracula, Tokyo Night & More — Honest VS Code Theme Comparison",
+        },
         {
           name: "description",
           content:
-            "Compare Luminora with popular VS Code themes like Catppuccin, Nord, GitHub Theme, and Night Owl. See differences in light/dark consistency, palette style, and readability focus.",
+            "Compare Luminora — a pastel Light/Dark pair with one shared syntax language — against Catppuccin, Nord, GitHub Theme, Night Owl, Dracula, Tokyo Night, and One Dark Pro by palette, variants, and readability focus.",
         },
         { property: "og:title", content: "Luminora vs Popular VS Code Themes" },
         {
@@ -86,6 +89,22 @@ const ROWS: ComparisonRow[] = [
     nord: true,
     github: true,
     nightOwl: true,
+  },
+  {
+    feature: "Light variant included",
+    luminora: true,
+    catppuccin: true,
+    nord: "Dark only",
+    github: true,
+    nightOwl: true,
+  },
+  {
+    feature: "Brightness steps in one family",
+    luminora: "Light + Dark pair",
+    catppuccin: "4 flavors",
+    nord: "Single dark palette",
+    github: "Multiple variants",
+    nightOwl: "Dark + Light Owl",
   },
 ];
 
@@ -228,6 +247,80 @@ function ComparisonsPage() {
                   </li>
                 </ul>
               </article>
+            </Reveal>
+          </div>
+
+          <div className="mt-10">
+            <Reveal>
+              <h2 className="font-display text-2xl font-semibold text-foreground">
+                Luminora vs Dracula, Tokyo Night, and One Dark Pro
+              </h2>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                Three of the most-searched VS Code themes are dark-first. Here is how Luminora
+                differs — and when one of them is the better fit.
+              </p>
+            </Reveal>
+            <div className="mt-6 grid gap-6 lg:grid-cols-3">
+              <Reveal>
+                <article className="h-full rounded-[1.75rem] border border-border/60 bg-card/70 p-7 shadow-sm">
+                  <h3 className="font-display text-xl font-semibold text-foreground">vs Dracula</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    Dracula is a vivid, high-saturation dark theme with purple and pink accents and
+                    ports for hundreds of apps, so one palette can cover your whole setup. The
+                    official VS Code experience is dark-focused. Luminora takes the opposite
+                    starting point: a calm pastel pair with a designed Light variant and one shared
+                    syntax language. Pick Dracula for energy and cross-app consistency; pick
+                    Luminora if you code in both daylight and at night.
+                  </p>
+                </article>
+              </Reveal>
+              <Reveal delay={80}>
+                <article className="h-full rounded-[1.75rem] border border-border/60 bg-card/70 p-7 shadow-sm">
+                  <h3 className="font-display text-xl font-semibold text-foreground">
+                    vs Tokyo Night
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    Tokyo Night is a muted navy dark theme (with Storm and lighter variants) built
+                    around low-saturation blues and purples. It suits late-night work and a quiet,
+                    city-lights feel. Luminora Dark is softer and pastel-leaning, and Luminora Light
+                    is a first-class partner rather than a lighter afterthought. If you want one
+                    dark mood, Tokyo Night fits; if you switch modes with the time of day,
+                    Luminora’s pair is the point.
+                  </p>
+                </article>
+              </Reveal>
+              <Reveal delay={160}>
+                <article className="h-full rounded-[1.75rem] border border-border/60 bg-card/70 p-7 shadow-sm">
+                  <h3 className="font-display text-xl font-semibold text-foreground">
+                    vs One Dark Pro
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    One Dark Pro ports Atom’s classic One Dark palette to VS Code, with Darker,
+                    Flat, and Mix variants — a familiar, safe dark default for many developers. It
+                    is dark-only in the extension, so daylight work means a second theme family.
+                    Luminora ships Light and Dark together with the same token meanings, so
+                    switching (manually or via your OS color scheme) does not mean relearning
+                    colors.
+                  </p>
+                </article>
+              </Reveal>
+            </div>
+            <Reveal className="mt-6">
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                <strong className="font-semibold text-foreground">
+                  A note on readability tests:
+                </strong>{" "}
+                independent testing published in December 2026 found that most popular themes fall
+                below WCAG AA (4.5:1) on comment contrast, and that light variants are the weakest
+                spot overall. Whatever you choose, check comments first in your usual lighting — our{" "}
+                <Link
+                  to="/guides"
+                  className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+                >
+                  readability guide
+                </Link>{" "}
+                explains how.
+              </p>
             </Reveal>
           </div>
 

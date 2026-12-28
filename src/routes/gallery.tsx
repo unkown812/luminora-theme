@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
 import { siteConfig } from "@/config/siteConfig";
@@ -8,13 +8,30 @@ export const Route = createFileRoute("/gallery")({
     const url = `${siteConfig.siteUrl}/gallery`;
     return {
       meta: [
-        { title: "Gallery — Luminora VS Code Themes" },
+        {
+          title: "Luminora Gallery — Illustrated Pastel Light & Dark VS Code Theme Moods",
+        },
         {
           name: "description",
-          content: "Explore Luminora color moods and visual inspiration in an illustrated gallery.",
+          content:
+            "Illustrated glimpses of the Luminora mood: calm pastel Light and Dark editor workspaces, shared syntax language, and low visual noise.",
+        },
+        {
+          property: "og:title",
+          content: "Luminora Gallery — Calm Pastel Light & Dark Moods (Illustrated)",
+        },
+        {
+          property: "og:description",
+          content:
+            "Illustrated Luminora workspace moods: airy Light surfaces and a quieter Dark editor.",
         },
         { property: "og:url", content: url },
         { property: "og:image", content: `${siteConfig.siteUrl}/og-image.png` },
+        { name: "twitter:title", content: "Luminora Gallery — Pastel VS Code Theme Moods" },
+        {
+          name: "twitter:description",
+          content: "Illustrated Light/Dark workspace moods behind the Luminora VS Code theme pair.",
+        },
         { name: "twitter:image", content: `${siteConfig.siteUrl}/og-image.png` },
       ],
       links: [{ rel: "canonical", href: url }],
@@ -140,6 +157,32 @@ function GalleryPage() {
               </Reveal>
             ))}
           </div>
+          <Reveal className="mt-10 text-center">
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              These are illustrated moods, not screenshots. Explore the{" "}
+              <Link
+                to="/themes"
+                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+              >
+                Light and Dark themes
+              </Link>{" "}
+              and the published{" "}
+              <Link
+                to="/comparisons"
+                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+              >
+                theme comparison
+              </Link>
+              , then{" "}
+              <Link
+                to="/pricing"
+                className="font-medium text-lum-indigo underline decoration-lum-blue/50 underline-offset-4 dark:text-lum-blue"
+              >
+                install Luminora free
+              </Link>
+              .
+            </p>
+          </Reveal>
         </div>
       </section>
     </div>

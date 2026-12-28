@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Code2, Laptop, MoonStar, SunMedium } from "lucide-react";
+import { ArrowRight, BookOpen, Code2, Laptop, MoonStar, RefreshCw, SunMedium } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
 import { siteConfig } from "@/config/siteConfig";
@@ -9,14 +9,31 @@ export const Route = createFileRoute("/use-cases")({
     const url = `${siteConfig.siteUrl}/use-cases`;
     return {
       meta: [
-        { title: "VS Code Theme Use Cases — Luminora" },
+        {
+          title: "Luminora Use Cases — Bright Rooms, Night Coding & Automatic Light/Dark Switching",
+        },
         {
           name: "description",
           content:
-            "See where Luminora fits: day/night coding, long sessions, readability-focused workflows, and developers who want consistent light and dark syntax.",
+            "Where a consistent VS Code theme pair helps: coding in bright rooms, night sessions, long workdays, and automatic switching between Luminora Light and Dark based on your OS color scheme.",
+        },
+        {
+          property: "og:title",
+          content: "Luminora Use Cases — Bright Rooms to Night Coding, Automatically",
+        },
+        {
+          property: "og:description",
+          content:
+            "Daylight, night work, long sessions, and OS-based auto switching with one shared syntax language.",
         },
         { property: "og:url", content: url },
         { property: "og:image", content: `${siteConfig.siteUrl}/og-image.png` },
+        { name: "twitter:title", content: "Luminora Use Cases — Light & Dark Workflows" },
+        {
+          name: "twitter:description",
+          content:
+            "Bright-room Light, night Dark, and automatic OS-based switching with a consistent syntax language.",
+        },
         { name: "twitter:image", content: `${siteConfig.siteUrl}/og-image.png` },
       ],
       links: [{ rel: "canonical", href: url }],
@@ -45,6 +62,16 @@ const CASES = [
     icon: Laptop,
     title: "Switching between devices or lighting conditions",
     text: "Because Light and Dark share a syntax language, switching modes doesn’t force you to relearn token colors.",
+  },
+  {
+    icon: RefreshCw,
+    title: "Automatic day/night switching with your OS",
+    text: "Set window.autoDetectColorScheme with Luminora Light and Luminora Dark as your preferred themes, then your OS appearance picks the matching variant — morning Light, evening Dark, same syntax meanings. See the step-by-step guide.",
+  },
+  {
+    icon: BookOpen,
+    title: "New to VS Code customization",
+    text: "One free install gives you both variants — no hunting through flavor packs. Install, preview with Preferences: Color Theme (Ctrl+K Ctrl+T), and keep the variant that reads best in your room.",
   },
 ];
 
@@ -77,12 +104,26 @@ function UseCasesPage() {
             ))}
           </div>
           <Reveal className="mt-10 text-center">
-            <Link
-              to="/pricing"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5"
-            >
-              Install Luminora <ArrowRight size={16} aria-hidden="true" />
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link
+                to="/pricing"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5"
+              >
+                Install Luminora <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/guides"
+                className="inline-flex items-center rounded-full border border-border px-7 py-3.5 text-sm font-semibold text-foreground transition hover:bg-accent"
+              >
+                Auto-switch &amp; readability guides
+              </Link>
+              <Link
+                to="/faq"
+                className="inline-flex items-center rounded-full border border-border px-7 py-3.5 text-sm font-semibold text-foreground transition hover:bg-accent"
+              >
+                FAQ &amp; troubleshooting
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>

@@ -8,14 +8,32 @@ export const Route = createFileRoute("/features")({
     const url = `${siteConfig.siteUrl}/features`;
     return {
       meta: [
-        { title: "Features — Luminora VS Code Themes" },
+        {
+          title:
+            "Luminora Features — Readable Light & Dark VS Code Theme Pair with WCAG AA Design Principles",
+        },
         {
           name: "description",
           content:
-            "Discover the features that make Luminora a calm, readable, and accessible VS Code theme pair.",
+            "Features of Luminora, a free VS Code theme pair: one shared syntax color language across Light and Dark, readability-tuned tokens, complete workbench theming, and contrast designed around WCAG AA principles.",
+        },
+        {
+          property: "og:title",
+          content: "Luminora Features — Readable Light & Dark VS Code Theme Pair",
+        },
+        {
+          property: "og:description",
+          content:
+            "One shared syntax language across Light and Dark, readability-tuned tokens, and WCAG AA contrast design principles.",
         },
         { property: "og:url", content: url },
         { property: "og:image", content: `${siteConfig.siteUrl}/og-image.png` },
+        { name: "twitter:title", content: "Luminora Features — Readable VS Code Theme Pair" },
+        {
+          name: "twitter:description",
+          content:
+            "Consistent Light/Dark syntax mapping, complete workbench theming, and accessibility-minded contrast.",
+        },
         { name: "twitter:image", content: `${siteConfig.siteUrl}/og-image.png` },
       ],
       links: [{ rel: "canonical", href: url }],
@@ -47,7 +65,7 @@ const FEATURE_CELLS = [
   {
     chip: "CONTRAST",
     title: "Accessibility minded",
-    text: "Balanced foreground and background contrast supports comfortable reading across long sessions.",
+    text: "Designed around WCAG AA principles — a minimum 4.5:1 text-contrast target, comfortable comment visibility, and balanced saturation across both modes.",
   },
   {
     chip: "WORKBENCH",
@@ -162,6 +180,25 @@ function FeaturesPage() {
                 </Link>
               </span>
             </div>
+            <p className="mt-8 text-[15px] leading-6 text-ink-muted">
+              See the pair in{" "}
+              <Link to="/themes" className="font-medium text-ink underline underline-offset-4">
+                Light and Dark
+              </Link>
+              , check contrast with the{" "}
+              <Link to="/guides" className="font-medium text-ink underline underline-offset-4">
+                readability guide
+              </Link>
+              ,{" "}
+              <Link to="/comparisons" className="font-medium text-ink underline underline-offset-4">
+                compare against popular themes
+              </Link>
+              , or browse the{" "}
+              <Link to="/faq" className="font-medium text-ink underline underline-offset-4">
+                FAQ
+              </Link>
+              .
+            </p>
           </Reveal>
         </div>
       </section>

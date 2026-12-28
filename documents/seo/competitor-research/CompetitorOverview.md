@@ -1,42 +1,44 @@
 # Competitor Overview
 
-**Project:** Luminora — VS Code theme pair (Light + Dark)  
-**Live URL:** https://luminora-theme.netlify.app  
-**Marketplace:** https://marketplace.visualstudio.com/items?itemName=ukown812.luminora-theme  
-**Research date:** 2026-12-02  
-**Method:** Public web search observation (Bing-indexed results), competitor site/documentation positioning review, and codebase/content audit. No paid SEO tools were used; ranking claims below are labeled as observed/targeting, not verified rank positions.
+**Project:** Luminora — VS Code theme pair (Light + Dark)
+**Live URL:** https://luminora-theme.netlify.app
+**Marketplace:** https://marketplace.visualstudio.com/items?itemName=ukown812.luminora-theme (77 installs, 1 rating, Free — observed 2026-12-28)
+**Updated:** 2026-12-28 (refresh of 2026-12-02 edition)
+**Method:** Public web-search observation, direct inspection of official competitor sites (2026-12-28), Marketplace listing review, and codebase audit. No paid SEO tools; ranking statements are labeled observed/targeting, never verified positions.
 
 ## Product Snapshot (Luminora)
-
-- **Category:** Visual Studio Code color theme / developer tooling aesthetic.
-- **Core value:** Calm, readable, accessibility-minded theme pair with consistent syntax color language across Light and Dark modes.
-- **Audience:** Developers who want a comfortable, low-noise coding environment; users switching between light/dark contexts.
-- **Differentiators (evidence-based):** Consistent Light/Dark syntax mapping, pastel brand palette, free Marketplace install, calm visual positioning.
+- **Category:** Visual Studio Code color theme (single extension, two variants).
+- **Core value:** Calm, readable, accessibility-minded theme pair; one semantic syntax language across Light and Dark.
+- **Published palette (Marketplace listing):** Periwinkle `#A2B4EB`, Aqua `#B1E3E0`, Cream `#F5ECCB`, Rose `#B564B4`, Deep Purple `#844EA6`; Cream↔Deep Purple editor pair computes ≈4.9:1 (WCAG formula, Phase 18). Listing states WCAG AA design intent, minimum 4.5:1 text-contrast principle, semantic token support, Git decorations, terminal styling, Markdown optimization.
+- **Audience:** Developers wanting a comfortable low-noise editor in both daylight and night work.
+- **Note:** The deployed homepage content observed 2026-12-28 differs from this repo’s `src/` — confirm the canonical build before attributing content performance.
 
 ## Competitor Database
 
-| Competitor       | Website / Listing                                                               | Category          | Target Audience                           | Main Offering                                         | Relevance   |
-| ---------------- | ------------------------------------------------------------------------------- | ----------------- | ----------------------------------------- | ----------------------------------------------------- | ----------- |
-| One Dark Pro     | https://marketplace.visualstudio.com/items?itemName=zhuangtongfa.Material-theme | Direct            | General VS Code users                     | Atom One Dark-inspired dark theme family              | High        |
-| GitHub Theme     | https://marketplace.visualstudio.com/items?itemName=GitHub.github-vscode-theme  | Direct            | GitHub/VS Code users, light+dark users    | Official GitHub-looking light/dark themes             | High        |
-| Dracula Official | https://draculatheme.com/visual-studio-code                                     | Direct            | Developers wanting bold dark aesthetic    | High-contrast purple/pink dark theme, broad ecosystem | High        |
-| Catppuccin       | https://catppuccin.com/                                                         | Direct            | Pastel/aesthetic theme users              | Pastel theme flavors (Latte/Frappe/Macchiato/Mocha)   | High        |
-| Tokyo Night      | https://marketplace.visualstudio.com/items?itemName=enkia.tokyo-night           | Direct            | Dark/modern aesthetic users               | Blue/purple night-inspired theme variants             | High        |
-| Nord             | https://www.nordtheme.com/                                                      | Direct            | Minimal/calm users                        | Arctic, muted blue-grey palette                       | High        |
-| Night Owl        | https://marketplace.visualstudio.com/items?itemName=sdras.night-owl             | Direct            | Night coding / accessibility-minded users | Dark/light theme designed for night use               | High        |
-| Rosé Pine        | https://rosepinetheme.com/                                                      | Direct            | Aesthetic/minimal users                   | Muted rose/pine palette with variants                 | Medium-High |
-| Ayu              | https://marketplace.visualstudio.com/items?itemName=teabyii.ayu                 | Direct            | Minimal theme users                       | Light/dark/mirage minimal themes                      | Medium      |
-| Gruvbox          | https://marketplace.visualstudio.com/items?itemName=jdinhlife.gruvbox           | Direct            | Warm/retro theme users                    | Warm earthy dark/light variants                       | Medium      |
-| Monokai Pro      | https://monokai.pro/                                                            | Direct/Commercial | Sublime/Monokai fans                      | Premium Monokai variants                              | Medium      |
-| Solarized        | https://ethanschoonover.com/solarized/                                          | Indirect/Classic  | Readability/contrast-conscious users      | Scientifically designed palette                       | Medium      |
+| Competitor | Website / Listing | Category | Target Audience | Main Offering | Relevance |
+|---|---|---|---|---|---|
+| One Dark Pro | marketplace…zhuangtongfa.Material-theme | Direct | General VS Code users | Atom One Dark port; Darker/Flat/Mix | High |
+| GitHub Theme | marketplace…GitHub.github-vscode-theme | Direct | GitHub-centric users | Official GitHub light/dark + high-contrast/colorblind variants | High |
+| Catppuccin | https://catppuccin.com | Direct | Pastel/ecosystem users | 4 flavors, accent overrides, many ports | High |
+| Dracula | https://draculatheme.com/visual-studio-code | Direct | Bold dark aesthetic fans | Vivid dark; hundreds of app ports | High |
+| Tokyo Night | marketplace…enkia.tokyo-night | Direct | Night/muted-blue users | Navy dark family (Night/Storm/Light) | High |
+| Nord | https://www.nordtheme.com | Direct | Minimal/calm users | Arctic blue-grey palette, ports, swatches | High |
+| Night Owl | marketplace…sdras.night-owl | Direct | Night coders | Deep-blue dark + Light Owl; accessibility-minded | High |
+| Rosé Pine | https://rosepinetheme.com | Direct | Muted minimalist users | Rose/pine palette, 240+ ports | Medium-High |
+| Ayu | marketplace…teabyii.ayu / ayutheme.com | Direct | Bright minimal users | Light/Mirage/Dark trio | Medium |
+| Gruvbox | marketplace…jdinhlife.gruvbox | Direct | Warm/retro users | Hard/Medium/Soft × Light/Dark | Medium |
+| Winter is Coming | marketplace…johnpapa.winterst | Direct | Deep-navy readable-dark users | High comment contrast in Dec 2026 test | Medium |
+| Monokai Pro | https://monokai.pro | Direct/Commercial | Monokai fans | Premium variants, paid license | Medium |
+| Solarized | https://ethanschoonover.com/solarized | Indirect/Classic | Contrast-conscious users | Scientifically designed palette; built into VS Code | Medium |
+| VS Code built-ins (Dark/Light 2026) | ships with VS Code | Indirect | Everyone | Zero-install defaults; pass AA in Dec 2026 test | High (silent competitor) |
+| Clearsight / Mediterranea / Kvile et al. | clearsight-vscode (GitHub), mediterranea.dev, kvile.dev | Emerging niche | Evidence-first readers | Measured WCAG AA + colorblind-simulation-checked themes | Medium (format threat/opportunity) |
+| Sydra / Omi / Macaron Dream packs | Marketplace/GitHub | Emerging | Variant-hunters | 16–50 pastel variants in one extension | Low-Medium |
 
-## Observed Positioning Patterns
-
-- **Popularity/trust:** GitHub Theme, One Dark Pro, Dracula leverage familiarity and install base.
-- **Aesthetic identity:** Catppuccin, Tokyo Night, Rosé Pine, Dracula use strong visual identity and community.
-- **Calm/readability:** Nord, Night Owl, Solarized, Catppuccin Latte often appear in “easy on eyes/readable” contexts (observed in search snippets).
-- **Ecosystem:** Dracula/Catppuccin/Nord extend beyond VS Code, increasing branded search demand.
+## Observed Positioning Patterns (2026-12-28)
+- **Measured readability is the new SERP currency:** Dec 2026 independent testing (20 most-installed themes) found only GitHub Dark Default, Catppuccin Mocha, and Winter is Coming Dark Blue pass WCAG AA on *every* role by default; comments fail first; light variants are weakest. See SERPAnalysis.md.
+- **Popularity/trust:** GitHub Theme, One Dark Pro, Dracula lead on familiarity and reported install counts.
+- **Aesthetic identity:** Catppuccin, Tokyo Night, Rosé Pine, Dracula own recognizable palettes + ports.
+- **Pair coverage:** GitHub Theme, Catppuccin, Night Owl, Ayu, Gruvbox ship credible light+dark; Dracula/One Dark Pro/Nord are dark-first or dark-only in VS Code — Luminora’s pair-first opening.
 
 ## Strategic Takeaway
-
-Luminora should compete on **calm readability + consistent Light/Dark syntax language + pastel aesthetic**. It should not claim “best”, “most accessible”, or “eye-strain cure”. The best opportunity is to own clear, honest queries around _consistent light/dark VS Code theme_, _calm pastel VS Code theme_, _readable VS Code theme pair_, and comparison/alternative intent.
+Compete on **calm readability + consistent Light/Dark syntax + pastel pair + honest guidance** (auto-switching, comments-first checking, troubleshooting). Do not claim “best”, measured AA compliance for every token, colorblind safety, or eye-health benefits without shipping evidence.

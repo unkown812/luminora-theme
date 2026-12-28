@@ -8,14 +8,27 @@ export const Route = createFileRoute("/")({
   head: () => {
     const softwareSchema = {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "Luminora",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "Windows, macOS, Linux",
-      description: siteConfig.description,
-      url: siteConfig.siteUrl,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      downloadUrl: siteConfig.links.marketplace,
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": `${siteConfig.siteUrl}/#website`,
+          name: "Luminora",
+          url: siteConfig.siteUrl,
+          description: siteConfig.description,
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": `${siteConfig.siteUrl}/#software`,
+          name: "Luminora",
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "Windows, macOS, Linux",
+          description: siteConfig.description,
+          url: siteConfig.siteUrl,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          downloadUrl: siteConfig.links.marketplace,
+          isPartOf: { "@id": `${siteConfig.siteUrl}/#website` },
+        },
+      ],
     };
     return {
       meta: [
@@ -33,6 +46,15 @@ export const Route = createFileRoute("/")({
         },
         { property: "og:url", content: siteConfig.siteUrl },
         { property: "og:image", content: `${siteConfig.siteUrl}/og-image.png` },
+        {
+          name: "twitter:title",
+          content: "Luminora — Calm, Readable Light & Dark VS Code Themes",
+        },
+        {
+          name: "twitter:description",
+          content:
+            "A calm, accessible VS Code theme pair with a consistent syntax color language across Light and Dark modes.",
+        },
         { name: "twitter:image", content: `${siteConfig.siteUrl}/og-image.png` },
       ],
       links: [{ rel: "canonical", href: siteConfig.siteUrl }],
@@ -558,6 +580,25 @@ function HomePage() {
                 </Link>
               </span>
             </div>
+            <p className="mt-8 text-[15px] leading-6 text-ink-muted">
+              New to Luminora?{" "}
+              <Link to="/comparisons" className="font-medium text-ink underline underline-offset-4">
+                Compare it with Catppuccin, Dracula, and more
+              </Link>
+              , read the{" "}
+              <Link to="/guides" className="font-medium text-ink underline underline-offset-4">
+                readability and auto-switching guides
+              </Link>
+              , see{" "}
+              <Link to="/use-cases" className="font-medium text-ink underline underline-offset-4">
+                where a theme pair fits
+              </Link>
+              , or start with the{" "}
+              <Link to="/faq" className="font-medium text-ink underline underline-offset-4">
+                FAQ
+              </Link>
+              .
+            </p>
           </Reveal>
         </div>
       </section>
